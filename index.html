@@ -972,6 +972,34 @@ button.link:hover{color:#ffe14a}
 }
 @media (min-width:1000px) and (min-height:680px) and (max-height:820px){.hero .ptile{width:38px}.hero .ptile .pkg,.hero .ptile .pres{font-size:7px}}
 @media (min-width:1000px) and (min-height:680px) and (max-height:760px){.table{gap:4px;padding:6px 14px}.env{height:30px}.pond .ptile{width:50px}}
+.trn{display:inline-block;vertical-align:middle;font:400 8px/1 'Press Start 2P',monospace;color:#ffe07a;background:rgba(0,0,0,.35);border:2px solid #05080c;padding:3px 5px 2px;margin-left:4px;letter-spacing:.5px}
+.trn.last{color:#fff;background:#c62a1e;animation:pulse .9s ease-in-out infinite}
+.turnflag.last{color:#fff;background:#c62a1e;animation:pulse .9s ease-in-out infinite}
+.banner small{display:block;font-size:.45em;margin-top:8px;letter-spacing:1px}
+.ngrd{font-size:15px;filter:drop-shadow(1px 1px 0 #000);cursor:help}
+@media (min-width:1000px) and (min-height:680px){.trn{font-size:9px}.turnflag{font-size:12px;padding:6px 12px}}
+
+.pgrp{flex-direction:column;align-items:center;gap:3px}
+.prow{display:flex;align-items:center;gap:8px}
+.pondlab.top{writing-mode:horizontal-tb;transform:none;letter-spacing:1px;white-space:nowrap}
+.pondlab.sm{max-width:none;white-space:nowrap}
+.env small.envb{display:flex;flex-direction:column;align-items:flex-end;gap:2px;line-height:1}
+.env small.envb img{width:9px;height:9px;image-rendering:pixelated;vertical-align:-1px;margin-right:2px}
+.t-env .big .bshield{width:7cqw;height:7cqw;image-rendering:pixelated;vertical-align:-1cqw;margin-right:1cqw}
+
+.bsec{font:400 11px/1.4 'Press Start 2P',monospace;color:#ffe14a;margin:22px 0 12px;text-shadow:2px 2px 0 #0a1a26}
+.bsec small{color:#cfe6ef;font-size:9px;margin-left:6px}
+.bsec:first-of-type{margin-top:8px}
+.colhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:#fff;font-size:14px;margin:4px 0 6px}
+.bgrid.colg{--cw:150px;gap:34px 14px}
+@media (max-width:600px){.bgrid.colg{--cw:120px}}
+.pondlab.top{margin-bottom:7px}
+.env small.envb span{white-space:nowrap}
+@media (max-width:600px){.env small.envb{font-size:6px}.env small.envb img{width:7px;height:7px}}
+
+.tabs.top .tab{font-size:12px;padding:8px 14px}
+#bDeckHead{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+#bDeckHead[hidden]{display:none}
 
 </style>
 </head>
@@ -983,8 +1011,8 @@ button.link:hover{color:#ffe14a}
   <header class="hero" id="hero1">
     <div class="heart kgh" id="hpn1">0</div>
     <div class="hpwrap">
-      <div style="display:flex;align-items:center;gap:8px"><div class="who"><span id="oppName">Rywal</span> <small id="deck1"></small></div><div class="traps" id="traps1"></div><div class="backs" id="backs"></div></div>
-      <div class="hpbar"><i class="kgbar" id="hp1"></i><span class="goal">20 KG</span></div>
+      <div style="display:flex;align-items:center;gap:8px"><div class="who"><span id="oppName">Rywal</span> <span class="trn" id="trn1"></span> <small id="deck1"></small></div><div class="traps" id="traps1"></div><div class="backs" id="backs"></div></div>
+      <div class="hpbar"><i class="kgbar" id="hp1"></i><span class="goal">15 KG</span></div>
     </div>
     <div class="mana" id="mana1"></div>
     <div class="netrow" id="net1"></div>
@@ -1001,8 +1029,8 @@ button.link:hover{color:#ffe14a}
   <footer class="hero" id="hero0">
     <div class="heart kgh" id="hpn0">0</div>
     <div class="hpwrap">
-      <div style="display:flex;align-items:center;gap:8px"><div class="who">Ty <small id="deck0"></small></div><div class="traps" id="traps0"></div></div>
-      <div class="hpbar"><i class="kgbar" id="hp0"></i><span class="goal">20 KG</span></div>
+      <div style="display:flex;align-items:center;gap:8px"><div class="who">Ty <span class="trn" id="trn0"></span> <small id="deck0"></small></div><div class="traps" id="traps0"></div></div>
+      <div class="hpbar"><i class="kgbar" id="hp0"></i><span class="goal">15 KG</span></div>
     </div>
     <div class="mana" id="mana0"></div>
     <div class="netrow" id="net0"></div>
@@ -1013,6 +1041,22 @@ button.link:hover{color:#ffe14a}
   <div class="hand" id="hand"></div>
   <button class="act pb" id="act" disabled>Koniec tury</button>
 </div>
+<div class="screen hidden" id="builder">
+  <header class="bhead">
+    <div class="brow"><div class="tabs top"><button class="tab" id="tab_col">📖 Kolekcja</button><button class="tab" id="tab_build">🃏 Talia</button></div><button class="act pb small" id="bDone">Gotowe</button></div>
+    <div id="bDeckHead">
+      <div class="decksel" id="bDeckSel"></div>
+      <div class="brow"><span class="bcount" id="bCount"></span><span class="bwat" id="bWaters"></span></div>
+      <div class="bmsg" id="bMsg"></div>
+      <div class="brow"><div class="tabs"><button class="tab" id="tab_deck">Podsumowanie</button><button class="tab" id="tab_pred">Drapieżniki i sztuczki</button><button class="tab" id="tab_prey">Rybki</button></div>
+        <button class="chip" id="bAuto">✨ Uzupełnij</button><button class="chip" id="bClear">Wyczyść</button></div>
+    </div>
+    <div id="bFilters"></div>
+  </header>
+  <div class="bbody" id="bBody"></div>
+  <label class="btest"><input type="checkbox" id="bAll"> Tryb testowy: wszystkie karty odblokowane</label>
+</div>
+<div class="screen hidden" id="packs"><div class="pbody" id="packsBody"></div></div>
 <svg class="arrow" id="arrow"><path id="arrowPath"/><circle id="arrowEnd" r="12"/></svg>
 
 <div class="overlay" id="start">
@@ -1020,27 +1064,39 @@ button.link:hover{color:#ffe14a}
   <div class="parade" id="parade"></div>
   <div class="rules">
     <ul>
-      <li>🧺 Wygrywa, kto pierwszy ma w siatce <b>20 kg</b> rybek. Po 12 rundach wygrywa cięższa siatka.</li>
+      <li>🧺 Wygrywa, kto pierwszy ma w siatce <b>15 kg</b> rybek. Każdy gracz ma <b>12 tur</b>; potem wygrywa cięższa siatka.</li>
       <li>🎣 <b>Rybki</b> łowisz z własnej kupki: widzisz 2 na wierzchu, płacisz przynętą, maks. 2 połowy na turę.</li>
-      <li>🦈 <b>Drapieżniki</b> walczą ze sobą albo <b>zjadają rybki z siatki rywala</b> (atak ≥ opór rybki). Najedzony drapieżnik jest syty i odpoczywa turę.</li>
-      <li>🪱 Co turę +1 przynęty (maks. 8). Otoczenia wzmacniają drapieżniki i rybki ze swojej wody. Pogoda działa na obu graczy.</li>
+      <li>🦈 <b>Drapieżniki</b> walczą ze sobą albo <b>zjadają rybki z siatki rywala</b> (atak ≥ opór rybki).</li>
+      <li>🛡️ Dopóki rywal ma <b>Strażnika</b>, nie zjesz jego rybki, zanim nie zaatakujesz strażnika w swojej turze.</li>
+      <li>🪱 Co turę +1 przynęty (maks. 8). Otoczenia dają drapieżnikom ze swojej wody +1 ataku, a rybkom +1 oporu. Pogoda działa na obu graczy.</li>
     </ul>
   </div>
   <div class="stats" id="stats"></div>
   <aside class="menuside">
+    <div class="px-pnl" id="menuStat"></div>
     <div class="px-pnlp rules"><div class="pnlh">JAK GRAĆ</div><ul>
       <li>Kliknij swoją widoczną rybkę, żeby ją złowić do siatki.</li>
       <li>Przeciągnij kartę na stół, a drapieżnika na cel: drapieżnika albo rybkę w siatce rywala.</li>
       <li>Rybki z <b>Osłoną</b> trzeba zjeść najpierw. Zjedzona rybka wraca na spód kupki właściciela.</li>
-      <li>Za 2 🪱 możesz raz na turę zmienić pogodę na tę z prognozy.</li></ul></div>
+      <li>Strażnik rywala pilnuje jego siatki: zaatakuj go, a w tej turze możesz zjadać.</li>
+      <li>Za 2 🪱 możesz raz na turę zmienić pogodę na tę z prognozy.</li>
+      <li>🃏 Własna talia: 25 kart (drapieżniki, sztuczki, otoczenia) + kupka 12 rybek do 26 kg. Nowe karty zdobywasz z paczek.</li></ul></div>
   </aside>
   <div class="btns">
-    <div class="decksel" id="deckSel"></div>
     <p class="rules" id="deckInfo" style="text-align:center;font-size:13px;max-width:520px;margin:4px auto"></p>
     <button class="act pb" id="go">Graj z komputerem</button>
+    <div class="menu-row"><button class="act pb alt" id="onlBtn">🌐 Online</button></div>
+    <div class="menu-row"><button class="act pb alt" id="deckBtn">🃏 Talia</button><button class="act pb alt" id="packBtn">🎁 Paczki</button></div>
+    <div class="menucoins" id="menuCoins"></div>
   </div>
 </div>
 
+<div class="overlay hidden" id="online">
+  <h2 class="ovtitle">🌐 Gra online</h2>
+  <p class="rules" style="text-align:center">Zagraj ze znajomym przez internet. Jeden gracz tworzy pokój i podaje kod, drugi go wpisuje. Każdy gra swoją talią.</p>
+  <div class="onl" id="onlBody"></div>
+  <div class="btns"><button class="link" id="onlBack">Wróć do menu</button></div>
+</div>
 <div class="overlay hidden" id="mull">
   <p class="endtxt" style="font-size:18px">Wymiana kart</p>
   <p class="rules" id="mullInfo" style="text-align:center"></p>
@@ -1052,119 +1108,109 @@ button.link:hover{color:#ffe14a}
   <div class="parade" id="parade2"></div>
   <p class="rules" id="endSub" style="text-align:center"></p>
   <div class="stats" id="stats2"></div>
+  <p class="reward" id="reward"></p>
   <div class="btns">
     <button class="act pb" id="again">Zagraj ponownie</button>
+    <button class="act pb alt" id="openPack" hidden>🎁 Otwórz paczkę</button>
     <button class="link" id="menu">Wróć do menu</button>
   </div>
 </div>
 
 <script>
 /* ================= FISHEZZ v2: drapieżniki i rybki ================= */
-const TARGET=20,MAXMANA=8,BOARD=5,HANDMAX=8,TRAPMAX=2,CATCHES=2,WXCOST=2,VIS=2,ENVMAX=2;
+const TARGET=15,MAXMANA=8,BOARD=5,HANDMAX=8,TRAPMAX=2,CATCHES=2,WXCOST=2,VIS=2,ENVMAX=2;
 const HABS=c=>c.hab2?[c.hab,c.hab2]:[c.hab];
 const inHab=(c,h)=>c.hab===h||c.hab2===h;
 const HABN={rafa:'Rafa',glebiny:'Głębiny',rzeka:'Rzeka',jezioro:'Jezioro',spec:'Sztuczka'};
 
 const CARDS=[
  // ---------- DRAPIEŻNIKI: rafa ----------
- {id:'murena',type:'fish',name:'Murena',hab:'rafa',cost:2,atk:2,hp:3,rar:1,tags:['Łup'],txt:'Łup: +1 przynęty.',
+ {id:'murena',type:'fish',name:'Murena',hab:'rafa',cost:2,atk:3,hp:2,rar:1,tags:['Łup'],txt:'Łup: +1 przynęty.',
   s:{rx:11,ry:2,m:'#6a7a2a',b:'#c8c86a',f:'#4a5a1a',o:'#1a200a',spots:1,teeth:1}},
- {id:'tunczyk',type:'fish',name:'Tuńczyk',hab:'rafa',cost:3,atk:3,hp:2,rar:1,rush:1,tags:['Pęd'],txt:'Pęd: może atakować i zjadać od razu.'},
- {id:'barrakuda',type:'fish',name:'Barrakuda',hab:'rafa',cost:3,atk:4,hp:1,rar:1,rush:1,tags:['Pęd'],txt:'Pęd: może atakować i zjadać od razu.'},
- {id:'napoleon',type:'fish',name:'Napoleon',hab:'rafa',cost:5,atk:4,hp:5,rar:3,tags:['Król rafy'],txt:'Król rafy: twoje inne drapieżniki z rafy mają +1 ataku.'},
- {id:'rekin',type:'fish',name:'Rekin',hab:'rafa',cost:5,atk:5,hp:5,rar:2,tags:['Szał'],txt:'Szał: po Łupie może zaatakować jeszcze raz.'},
- {id:'manta',type:'fish',name:'Manta',hab:'rafa',cost:5,atk:3,hp:7,rar:3,guard:1,tags:['Strażnik','Opiekunka'],txt:'Strażnik. Opiekunka: ataki na twoje inne drapieżniki są słabsze o 1.'},
- {id:'rekin_mlot',type:'fish',name:'Rekin młot',hab:'rafa',cost:5,atk:5,hp:6,rar:2,tags:['Tropiciel'],txt:'Tropiciel: ignoruje Strażników, Osłonę i Kamuflaż.'},
+ {id:'tunczyk',type:'fish',name:'Tuńczyk',hab:'rafa',cost:3,atk:3,hp:3,rar:1,rush:1,tags:['Pęd'],txt:'Pęd: może atakować i zjadać od razu.'},
+ {id:'barrakuda',type:'fish',name:'Barrakuda',hab:'rafa',cost:3,atk:4,hp:3,rar:1,tags:[],txt:''},
+ {id:'napoleon',type:'fish',name:'Napoleon',hab:'rafa',cost:5,atk:5,hp:4,rar:3,tags:['Król rafy'],txt:'Król rafy: twoje inne drapieżniki z rafy mają +1 ataku.'},
+ {id:'rekin',type:'fish',name:'Rekin',hab:'rafa',cost:5,atk:4,hp:3,rar:2,tags:['Szał'],txt:'Szał: po Łupie może zaatakować jeszcze raz.'},
+ {id:'manta',type:'fish',name:'Manta',hab:'rafa',cost:5,atk:3,hp:6,rar:3,guard:1,tags:['Strażnik'],txt:'Strażnik: rywal musi najpierw atakować tę mantę. Zanim jej nie zaatakuje w swojej turze, nie zje twojej rybki.'},
+ {id:'rekin_mlot',type:'fish',name:'Rekin młot',hab:'rafa',cost:5,atk:5,hp:4,rar:2,tags:['Tropiciel'],txt:'Tropiciel: ignoruje Strażników, Osłonę i Kamuflaż.'},
  // ---------- głębiny ----------
- {id:'latarnik',type:'fish',name:'Latarnik',hab:'glebiny',cost:2,atk:2,hp:3,rar:1,tags:['Wejście'],txt:'Wejście: najsilniejszy drapieżnik rywala traci następny atak.'},
+ {id:'latarnik',type:'fish',name:'Latarnik',hab:'glebiny',cost:2,atk:2,hp:2,rar:1,tags:['Wejście'],txt:'Wejście: najsilniejszy drapieżnik rywala traci następny atak.'},
  {id:'matwa',type:'fish',name:'Mątwa',hab:'glebiny',cost:3,atk:3,hp:2,rar:1,ink:1,tags:['Atrament'],txt:'Atrament: pierwsze obrażenia w każdej turze znikają.'},
- {id:'kalmar',type:'fish',name:'Kałamarnica',hab:'glebiny',cost:4,atk:3,hp:5,rar:2,guard:1,tags:['Strażnik'],txt:'Strażnik: rywal musi najpierw atakować tego drapieżnika.'},
- {id:'wielkogeb',type:'fish',name:'Wielkogęb',hab:'glebiny',cost:4,atk:3,hp:4,rar:2,tags:['Wejście'],txt:'Wejście: zjada rybkę rywala z oporem 1.'},
- {id:'rekin_wielkogeb',type:'fish',name:'Rekin wielkogębowy',hab:'glebiny',cost:4,atk:3,hp:6,rar:2,tags:['Filtrator'],txt:'Filtrator: na początku twojej tury najcięższa widoczna rybka rywala idzie na spód jego kupki.'},
- {id:'wampirzyca',type:'fish',name:'Wampirzyca',hab:'glebiny',cost:4,atk:3,hp:5,rar:3,tags:['Łup'],txt:'Łup: w następnej turze masz +2 przynęty.'},
- {id:'latimeria',type:'fish',name:'Latimeria',hab:'glebiny',cost:5,atk:4,hp:6,rar:3,tags:['Wejście'],txt:'Wejście: górna rybka z twojej kupki trafia do siatki.'},
- {id:'rekin_goblin',type:'fish',name:'Rekin goblin',hab:'glebiny',cost:5,atk:5,hp:4,rar:2,tags:['Wyrzut szczęk'],txt:'Wyrzut szczęk: atakując drapieżnika, nie obrywa.'},
+ {id:'kalmar',type:'fish',name:'Kałamarnica',hab:'glebiny',cost:4,atk:2,hp:5,rar:2,guard:1,tags:['Strażnik'],txt:'Strażnik: rywal musi najpierw atakować tego drapieżnika. Zanim go nie zaatakuje w swojej turze, nie zje twojej rybki.'},
+ {id:'wielkogeb',type:'fish',name:'Wielkogęb',hab:'glebiny',cost:3,atk:3,hp:3,rar:2,tags:['Wejście'],txt:'Wejście: zjada rybkę rywala z oporem 1.'},
+ {id:'rekin_wielkogeb',type:'fish',name:'Rekin wielkogębowy',hab:'glebiny',cost:4,atk:4,hp:4,rar:2,tags:['Filtrator'],txt:'Filtrator: na początku twojej tury najcięższa widoczna rybka rywala idzie na spód jego kupki.'},
+ {id:'wampirzyca',type:'fish',name:'Wampirzyca',hab:'glebiny',cost:4,atk:5,hp:4,rar:3,tags:['Łup'],txt:'Łup: w następnej turze masz +2 przynęty.'},
+ {id:'latimeria',type:'fish',name:'Latimeria',hab:'glebiny',cost:5,atk:4,hp:4,rar:3,tags:['Wejście'],txt:'Wejście: górna rybka z twojej kupki trafia do siatki.'},
+ {id:'rekin_goblin',type:'fish',name:'Rekin goblin',hab:'glebiny',cost:5,atk:5,hp:4,rar:2,tags:[],txt:''},
  // ---------- rzeka ----------
- {id:'pirania',type:'fish',name:'Pirania',hab:'rzeka',cost:1,atk:1,hp:2,rar:1,tags:['Ławica'],txt:'Ławica: +1 ataku za każdą inną twoją piranię.'},
+ {id:'pirania',type:'fish',name:'Pirania',hab:'rzeka',cost:1,atk:2,hp:2,rar:1,tags:[],txt:''},
  {id:'pstrag',type:'fish',name:'Pstrąg',hab:'rzeka',cost:2,atk:2,hp:2,rar:1,rushF:1,tags:['Skok'],txt:'Skok: od razu może atakować drapieżniki (ale nie zjadać).'},
- {id:'bojownik',type:'fish',name:'Bojownik',hab:'rzeka',cost:2,atk:4,hp:2,rar:1,noEat:1,tags:['Pojedynek'],txt:'Pojedynek: atakuje tylko drapieżniki, nie zjada rybek.'},
- {id:'strzelczyk',type:'fish',name:'Strzelczyk',hab:'rzeka',cost:2,atk:1,hp:2,rar:1,tags:['Wejście'],txt:'Wejście: 2 obrażeń drapieżnikowi rywala.'},
- {id:'niszczuka',type:'fish',name:'Niszczuka',hab:'rzeka',cost:3,atk:3,hp:3,rar:1,rushF:1,tags:['Skok'],txt:'Skok: od razu może atakować drapieżniki (ale nie zjadać).'},
+ {id:'bojownik',type:'fish',name:'Bojownik',hab:'rzeka',cost:2,atk:3,hp:2,rar:1,noEat:1,tags:['Pojedynek'],txt:'Pojedynek: atakuje tylko drapieżniki, nie zjada rybek.'},
+ {id:'strzelczyk',type:'fish',name:'Strzelczyk',hab:'rzeka',cost:2,atk:2,hp:1,rar:1,tags:['Wejście'],txt:'Wejście: 2 obrażeń drapieżnikowi rywala.'},
+ {id:'niszczuka',type:'fish',name:'Niszczuka',hab:'rzeka',cost:3,atk:4,hp:2,rar:1,tags:[],txt:''},
  {id:'potokowy',type:'fish',name:'Pstrąg potokowy',hab:'rzeka',cost:3,atk:3,hp:3,rar:1,tags:['Łup'],txt:'Łup: dobierz kartę.'},
- {id:'wegorz',type:'fish',name:'Węgorz',hab:'rzeka',cost:3,atk:2,hp:4,rar:2,tags:['Prąd'],txt:'Prąd: atakując drapieżnika, razi też inne drapieżniki rywala za 1.'},
- {id:'wegorz_w',type:'fish',name:'Węgorz wędrowny',hab:'rzeka',hab2:'glebiny',cost:3,atk:2,hp:4,rar:1,tags:['Gdy zginie'],txt:'Gdy zginie: wtasuj go do swojej talii.'},
+ {id:'wegorz',type:'fish',name:'Węgorz',hab:'rzeka',cost:3,atk:3,hp:3,rar:2,tags:['Prąd'],txt:'Prąd: atakując drapieżnika, razi też inne drapieżniki rywala za 1.'},
+ {id:'wegorz_w',type:'fish',name:'Węgorz wędrowny',hab:'rzeka',hab2:'glebiny',cost:3,atk:4,hp:3,rar:1,tags:[],txt:''},
  {id:'plaszczka',type:'fish',name:'Płaszczka',hab:'rzeka',cost:3,atk:2,hp:2,rar:2,tags:['Jad'],txt:'Jad: drapieżnik, którego zrani, ginie.'},
- {id:'szczupak',type:'fish',name:'Szczupak',hab:'rzeka',hab2:'jezioro',cost:4,atk:4,hp:4,rar:2,tags:['Łowca'],txt:'Łowca: +2 obrażeń przeciw drapieżnikom z atakiem do 3.'},
- {id:'arapaima',type:'fish',name:'Arapaima',hab:'rzeka',cost:5,atk:5,hp:5,rar:3,rushF:1,imm:1,tags:['Skok','Łuska'],txt:'Skok. Łuska: odporna na sztuczki i zasadzki rywala.'},
- {id:'arowana',type:'fish',name:'Arowana',hab:'rzeka',cost:5,atk:4,hp:6,rar:3,tags:['Wejście','Gdy zginie'],txt:'Wejście: dobierz kartę. Gdy zginie: wraca na rękę.'},
- {id:'jesiotr',type:'fish',name:'Jesiotr',hab:'rzeka',cost:6,atk:5,hp:8,rar:3,tags:['Pancerz'],txt:'Pancerz: dostaje o 1 mniej obrażeń.'},
+ {id:'szczupak',type:'fish',name:'Szczupak',hab:'rzeka',hab2:'jezioro',cost:4,atk:5,hp:3,rar:2,tags:[],txt:''},
+ {id:'arapaima',type:'fish',name:'Arapaima',hab:'rzeka',cost:5,atk:5,hp:4,rar:3,imm:1,tags:['Łuska'],txt:'Łuska: odporna na sztuczki i zasadzki rywala.'},
+ {id:'arowana',type:'fish',name:'Arowana',hab:'rzeka',cost:5,atk:5,hp:4,rar:3,tags:['Wejście'],txt:'Wejście: dobierz kartę.'},
+ {id:'jesiotr',type:'fish',name:'Jesiotr',hab:'rzeka',cost:6,atk:5,hp:5,rar:3,tags:['Pancerz'],txt:'Pancerz: dostaje o 1 mniej obrażeń.'},
  // ---------- jezioro ----------
- {id:'okon',type:'fish',name:'Okoń',hab:'jezioro',cost:2,atk:2,hp:3,rar:1,tags:['Kumpel'],txt:'Kumpel: +1 ataku, jeśli masz w siatce rybkę z jeziora.'},
- {id:'bolen',type:'fish',name:'Boleń',hab:'jezioro',hab2:'rzeka',cost:2,atk:2,hp:2,rar:1,rush:1,tags:['Pęd'],txt:'Pęd: może atakować i zjadać od razu.',
+ {id:'okon',type:'fish',name:'Okoń',hab:'jezioro',cost:2,atk:3,hp:2,rar:1,tags:[],txt:''},
+ {id:'bolen',type:'fish',name:'Boleń',hab:'jezioro',hab2:'rzeka',cost:2,atk:3,hp:2,rar:1,tags:[],txt:'',
   s:{rx:10,ry:3,m:'#7a8a9a',b:'#e8eef2',f:'#5a6a7a',o:'#1a2228',fin:2,teeth:1}},
- {id:'mietus',type:'fish',name:'Miętus',hab:'jezioro',cost:4,atk:3,hp:5,rar:2,tags:['Nocny łowca'],txt:'Nocny łowca: przy Pełni, Mgle i Burzy ma +2 ataku.'},
- {id:'sum',type:'fish',name:'Sum',hab:'jezioro',hab2:'rzeka',cost:5,atk:4,hp:6,rar:2,tags:['Łup'],txt:'Łup: złów za darmo swoją widoczną rybkę o koszcie do 2.'},
- {id:'sandacz',type:'fish',name:'Sandacz',hab:'jezioro',cost:5,atk:5,hp:5,rar:3,tags:['Łup'],txt:'Łup: górna rybka z twojej kupki trafia do siatki.'},
- {id:'sum_olbrzym',type:'fish',name:'Sum olbrzym',hab:'jezioro',cost:6,atk:5,hp:7,rar:3,tags:['Wejście'],txt:'Wejście: złów za darmo najcięższą swoją widoczną rybkę.'},
- {id:'okon_nil',type:'fish',name:'Okoń nilowy',hab:'jezioro',cost:6,atk:6,hp:6,rar:2,tags:['Żarłok'],txt:'Żarłok: po zjedzeniu rybki może od razu zjeść drugą.',
+ {id:'mietus',type:'fish',name:'Miętus',hab:'jezioro',cost:4,atk:4,hp:4,rar:2,tags:[],txt:''},
+ {id:'sum',type:'fish',name:'Sum',hab:'jezioro',hab2:'rzeka',cost:5,atk:4,hp:4,rar:2,tags:['Łup'],txt:'Łup: złów za darmo swoją widoczną rybkę o koszcie do 2.'},
+ {id:'sandacz',type:'fish',name:'Sandacz',hab:'jezioro',cost:5,atk:4,hp:4,rar:3,tags:['Łup'],txt:'Łup: górna rybka z twojej kupki trafia do siatki.'},
+ {id:'sum_olbrzym',type:'fish',name:'Sum olbrzym',hab:'jezioro',cost:6,atk:5,hp:4,rar:3,tags:['Wejście'],txt:'Wejście: złów za darmo najcięższą swoją widoczną rybkę.'},
+ {id:'okon_nil',type:'fish',name:'Okoń nilowy',hab:'jezioro',cost:6,atk:5,hp:4,rar:2,tags:[],txt:'',
   s:{rx:10,ry:4,m:'#8a8a5a',b:'#e8e4c0',f:'#5a5a3a',st:'#c8c080',o:'#1e1e10',fin:3,spots:1}},
- {id:'blystka_t',type:'fish',token:1,art:'blystka',name:'Błystka',hab:'spec',cost:0,atk:0,hp:4,rar:1,guard:1,noEat:1,tags:['Strażnik'],txt:'Strażnik: rywal musi najpierw atakować ją.'},
+ {id:'blystka_t',type:'fish',token:1,art:'blystka',name:'Błystka',hab:'spec',cost:0,atk:0,hp:3,rar:1,guard:1,noEat:1,tags:['Strażnik'],txt:'Strażnik: rywal musi najpierw atakować ją.'},
 
  // ---------- RYBKI (do łowienia) ----------
  {id:'plotka',type:'prey',name:'Płotka',hab:'jezioro',cost:1,kg:1,res:1,rar:1,eff:'back_top',tags:['Drobnica'],txt:'Drobnica: gdy zjedzona, wraca na wierzch twojej kupki.'},
  {id:'kielb',type:'prey',name:'Kiełb',hab:'rzeka',cost:1,kg:1,res:1,rar:1,eff:'refund',tags:['Połów'],txt:'Połów: +1 przynęty.'},
  {id:'sielawa',type:'prey',name:'Sielawa',hab:'jezioro',cost:1,kg:1,res:1,rar:1,eff:'extra',tags:['Połów'],txt:'Połów: w tej turze możesz złowić o 1 rybkę więcej.'},
  {id:'topor',type:'prey',name:'Ryba-topór',hab:'glebiny',cost:1,kg:1,res:1,rar:1,eff:'camo',tags:['Kamuflaż'],txt:'Kamuflaż: nie można jej zjeść, dopóki masz w siatce rybkę innego gatunku.'},
- {id:'blazenek',type:'prey',name:'Błazenek',hab:'rafa',cost:1,kg:1,res:1,rar:1,eff:'friend',tags:['Przyjaciel'],txt:'Przyjaciel: twoje drapieżniki z rafy mają +1 życia.'},
- {id:'sledz',type:'prey',name:'Śledź',hab:'rafa',cost:2,kg:2,res:1,rar:1,eff:'pair',tags:['Połów'],txt:'Połów: jeśli drugi śledź jest widoczny, łowisz go za darmo.'},
+ {id:'blazenek',type:'prey',name:'Błazenek',hab:'rafa',cost:1,kg:1,res:2,rar:1,eff:'none',tags:[],txt:''},
+ {id:'sledz',type:'prey',name:'Śledź',hab:'rafa',cost:2,kg:2,res:2,rar:1,eff:'none',tags:[],txt:''},
  {id:'fugu',type:'prey',name:'Fugu',hab:'rafa',cost:2,kg:2,res:1,rar:1,eff:'poison',tags:['Trucizna'],txt:'Trucizna: drapieżnik, który ją zje, ginie.'},
- {id:'rozdymka',type:'prey',name:'Rozdymka',hab:'rafa',cost:2,kg:2,res:2,rar:1,eff:'spikes',tags:['Kolce'],txt:'Kolce: drapieżnik, który ją zje, dostaje 2 obrażeń.'},
- {id:'losos',type:'prey',name:'Łosoś',hab:'rzeka',cost:2,kg:2,res:2,rar:1,eff:'draw',tags:['Połów'],txt:'Połów: dobierz kartę.'},
- {id:'leszcz',type:'prey',name:'Leszcz',hab:'jezioro',cost:2,kg:2,res:2,rar:1,eff:'school',tags:['Ławica'],txt:'Ławica: +1 kg, jeśli masz w siatce 2 inne rybki z jeziora.'},
- {id:'dumbo',type:'prey',name:'Dumbo',hab:'glebiny',cost:3,kg:3,res:2,rar:1,eff:'eaten_draw',tags:['Gdy zjedzona'],txt:'Gdy zjedzona: dobierz 2 karty.'},
- {id:'brzana',type:'prey',name:'Brzana',hab:'rzeka',cost:3,kg:3,res:2,rar:1,eff:'cover',tags:['Osłona'],txt:'Osłona: rywal musi najpierw zjeść tę rybkę.'},
- {id:'lin',type:'prey',name:'Lin',hab:'jezioro',cost:3,kg:3,res:3,rar:1,eff:'none',tags:[],txt:'Gruba skóra: opór 3 już za 3 przynęty.'},
- {id:'koi',type:'prey',name:'Złota koi',hab:'rzeka',cost:3,kg:3,res:2,rar:2,eff:'bait',tags:['Szczęście'],txt:'Szczęście: na początku twojej tury +1 przynęty.'},
- {id:'karp',type:'prey',name:'Karp',hab:'jezioro',cost:4,kg:4,res:3,rar:1,eff:'cover',tags:['Osłona'],txt:'Osłona: rywal musi najpierw zjeść tę rybkę.'},
- {id:'zloty_karp',type:'prey',name:'Złoty karp',hab:'jezioro',cost:5,kg:5,res:2,rar:3,eff:'tick',tags:['Szczęście'],txt:'Szczęście: na koniec twojej tury +1 kg.'},
+ {id:'rozdymka',type:'prey',name:'Rozdymka',hab:'rafa',cost:2,kg:2,res:1,rar:1,eff:'spikes',tags:['Kolce'],txt:'Kolce: drapieżnik, który ją zje, dostaje 2 obrażeń.'},
+ {id:'losos',type:'prey',name:'Łosoś',hab:'rzeka',cost:2,kg:2,res:1,rar:1,eff:'draw',tags:['Połów'],txt:'Połów: dobierz kartę.'},
+ {id:'leszcz',type:'prey',name:'Leszcz',hab:'jezioro',cost:2,kg:2,res:2,rar:1,eff:'none',tags:[],txt:''},
+ {id:'dumbo',type:'prey',name:'Dumbo',hab:'glebiny',cost:3,kg:3,res:1,rar:1,eff:'eaten_draw',tags:['Gdy zjedzona'],txt:'Gdy zjedzona: dobierz 2 karty.'},
+ {id:'brzana',type:'prey',name:'Brzana',hab:'rzeka',cost:3,kg:3,res:1,rar:1,eff:'cover',tags:['Osłona'],txt:'Osłona: rywal musi najpierw zjeść tę rybkę.'},
+ {id:'lin',type:'prey',name:'Lin',hab:'jezioro',cost:3,kg:3,res:2,rar:1,eff:'none',tags:[],txt:''},
+ {id:'koi',type:'prey',name:'Złota koi',hab:'rzeka',cost:3,kg:3,res:2,rar:2,eff:'none',tags:[],txt:''},
+ {id:'karp',type:'prey',name:'Karp',hab:'jezioro',cost:4,kg:4,res:1,rar:1,eff:'cover',tags:['Osłona'],txt:'Osłona: rywal musi najpierw zjeść tę rybkę.'},
+ {id:'zloty_karp',type:'prey',name:'Złoty karp',hab:'jezioro',cost:5,kg:5,res:2,rar:3,eff:'draw',tags:['Połów'],txt:'Połów: dobierz kartę.'},
 
  // ---------- OTOCZENIA ----------
- {id:'env_rafa',type:'env',name:'Rafa',hab:'rafa',cost:2,rar:1,txt:'Twoje drapieżniki z rafy: +1 ataku i +1 życia. Twoje rybki z rafy: +1 oporu (nie sumuje się).'},
- {id:'env_glebiny',type:'env',name:'Głębiny',hab:'glebiny',cost:2,rar:1,txt:'Twoje drapieżniki z głębin: +1 ataku i +1 życia. Twoje rybki z głębin: +1 oporu (nie sumuje się).'},
- {id:'env_rzeka',type:'env',name:'Rzeka',hab:'rzeka',cost:2,rar:1,txt:'Twoje drapieżniki z rzeki: +1 ataku i +1 życia. Twoje rybki z rzeki: +1 oporu (nie sumuje się).'},
- {id:'env_jezioro',type:'env',name:'Jezioro',hab:'jezioro',cost:2,rar:1,txt:'Twoje drapieżniki z jeziora: +1 ataku i +1 życia. Twoje rybki z jeziora: +1 oporu (nie sumuje się).'},
+ {id:'env_rafa',type:'env',name:'Rafa',hab:'rafa',cost:2,rar:1,txt:'Twoje drapieżniki z rafy: +1 ataku. Twoje rybki z rafy: +1 oporu (nie sumuje się).'},
+ {id:'env_glebiny',type:'env',name:'Głębiny',hab:'glebiny',cost:2,rar:1,txt:'Twoje drapieżniki z głębin: +1 ataku. Twoje rybki z głębin: +1 oporu (nie sumuje się).'},
+ {id:'env_rzeka',type:'env',name:'Rzeka',hab:'rzeka',cost:2,rar:1,txt:'Twoje drapieżniki z rzeki: +1 ataku. Twoje rybki z rzeki: +1 oporu (nie sumuje się).'},
+ {id:'env_jezioro',type:'env',name:'Jezioro',hab:'jezioro',cost:2,rar:1,txt:'Twoje drapieżniki z jeziora: +1 ataku. Twoje rybki z jeziora: +1 oporu (nie sumuje się).'},
 
  // ---------- SZTUCZKI ----------
  {id:'zaneta',type:'spell',name:'Zanęta',hab:'spec',cost:0,rar:1,txt:'Twój następny połów w tej turze kosztuje 1 mniej.'},
  {id:'siec',type:'spell',name:'Sieć',hab:'spec',cost:1,rar:1,tgt:'enemy',txt:'Drapieżnik rywala nie zaatakuje w jego następnej turze.'},
  {id:'haczyk',type:'spell',name:'Ostry haczyk',hab:'spec',cost:1,rar:1,tgt:'own',txt:'Twój drapieżnik ma +2 ataku do końca tury.'},
- {id:'ciezarek',type:'spell',name:'Ciężarek',hab:'spec',cost:1,rar:1,tgt:'own',txt:'Twój drapieżnik ma na stałe +3 życia.'},
- {id:'boja',type:'spell',name:'Boja',hab:'spec',cost:1,rar:1,tgt:'own',tags:['Strażnik'],txt:'Twój drapieżnik zostaje Strażnikiem.'},
+ {id:'ciezarek',type:'spell',name:'Ciężarek',hab:'spec',cost:1,rar:1,tgt:'own',txt:'Twój drapieżnik ma na stałe +2 życia.'},
  {id:'podbierak',type:'spell',name:'Podbierak',hab:'spec',cost:1,rar:1,tgt:'own',txt:'Weź swojego drapieżnika na rękę. Dobierz kartę.'},
  {id:'sloik',type:'spell',name:'Słoik robaków',hab:'spec',cost:1,rar:1,txt:'W następnej turze masz +2 przynęty.'},
- {id:'echosonda',type:'spell',name:'Echosonda',hab:'spec',cost:1,rar:1,tgt:'vis',txt:'Dobierz kartę. Twoja widoczna rybka idzie na spód kupki, wypływa następna.'},
- {id:'splawik',type:'spell',name:'Spławik',hab:'spec',cost:2,rar:1,tgt:'enemy',txt:'Drapieżnik rywala z życiem do 5 ginie na początku twojej następnej tury.'},
- {id:'blystka',type:'spell',name:'Błystka',hab:'spec',cost:2,rar:1,txt:'Wystaw Błystkę 0/4 ze Strażnikiem.'},
  {id:'halas',type:'spell',name:'Hałas na wodzie',hab:'spec',cost:2,rar:1,txt:'Obie widoczne rybki rywala idą na spód jego kupki.'},
  {id:'sadzyk',type:'spell',name:'Sadzyk',hab:'spec',cost:2,rar:2,txt:'Górna rybka z twojej kupki trafia prosto do siatki.'},
  {id:'nocne',type:'spell',name:'Nocne łowy',hab:'spec',cost:2,rar:2,txt:'Dobierz kartę. Twój następny połów w tej turze kosztuje 1 mniej.'},
- {id:'kopanie',type:'spell',name:'Kopanie robaków',hab:'spec',cost:2,rar:1,txt:'Na stałe +1 maks. przynęty (do 10). Dobierz kartę.'},
- {id:'ciemnosc',type:'spell',name:'Ciemność',hab:'spec',cost:2,rar:2,txt:'Do twojej następnej tury nie można zjadać twoich rybek.'},
- {id:'siec_ryb',type:'spell',name:'Sieć rybacka',hab:'spec',cost:2,rar:2,txt:'Drapieżniki rywala z atakiem do 2 tracą następny atak.'},
- {id:'sztorm',type:'spell',name:'Sztorm',hab:'spec',cost:3,rar:2,tgt:'env',txt:'Zniszcz otoczenie rywala.'},
- {id:'wedka',type:'spell',name:'Wędka',hab:'spec',cost:3,rar:2,tgt:'enemy',txt:'Zniszcz drapieżnika rywala z atakiem 3 lub mniej.'},
- {id:'tarlo',type:'spell',name:'Tarło',hab:'spec',cost:3,rar:2,tgt:'own',txt:'Wystaw kopię swojego drapieżnika kosztującego 3 lub mniej.'},
- {id:'monsun',type:'spell',name:'Monsun',hab:'spec',cost:3,rar:2,txt:'Do twojej następnej tury twoje drapieżniki dostają o 1 mniej obrażeń, a twoje rybki mają +1 oporu.'},
+ {id:'ciemnosc',type:'spell',name:'Ciemność',hab:'spec',cost:1,rar:2,txt:'Do twojej następnej tury nie można zjadać twoich rybek.'},
+ {id:'wedka',type:'spell',name:'Wędka',hab:'spec',cost:2,rar:2,tgt:'enemy',txt:'Zniszcz drapieżnika rywala z atakiem 3 lub mniej.'},
  {id:'harpun',type:'spell',name:'Harpun',hab:'spec',cost:3,rar:2,tgt:'enemy',txt:'Zadaj 5 obrażeń drapieżnikowi rywala.'},
- {id:'trolling',type:'spell',name:'Trolling',hab:'spec',cost:5,rar:3,tgt:'enemy',txt:'Przejmij drapieżnika rywala z atakiem 3 lub mniej.'},
+ {id:'trolling',type:'spell',name:'Trolling',hab:'spec',cost:4,rar:3,tgt:'enemy',txt:'Przejmij drapieżnika rywala z atakiem 3 lub mniej.'},
  // ---------- ZASADZKI ----------
  {id:'cisza',type:'spell',trap:1,ev:'eat',name:'Cisza',hab:'spec',cost:1,rar:1,txt:'Gdy drapieżnik rywala chce zjeść twoją rybkę: nie udaje mu się.'},
  {id:'wiecierz',type:'spell',trap:1,ev:'eat',name:'Więcierz',hab:'spec',cost:3,rar:2,txt:'Gdy drapieżnik rywala chce zjeść twoją rybkę: zostaje złowiony i ginie.'},
- {id:'zastawka',type:'spell',trap:1,ev:'attack',name:'Zastawka',hab:'spec',cost:2,rar:1,txt:'Gdy drapieżnik rywala zaatakuje twojego drapieżnika: atak przepada, a on traci następny atak.'},
- {id:'ukryty_haczyk',type:'spell',trap:1,ev:'summon',name:'Ukryty haczyk',hab:'spec',cost:2,rar:1,txt:'Gdy rywal wystawi drapieżnika: dostaje on 3 obrażeń.'},
- {id:'straz',type:'spell',trap:1,ev:'spell',name:'Straż rybacka',hab:'spec',cost:1,rar:2,txt:'Gdy rywal zagra sztuczkę: nie działa.'},
- {id:'kotwica',type:'spell',trap:1,ev:'env',name:'Kotwica',hab:'spec',cost:2,rar:1,txt:'Gdy rywal zagra otoczenie: idzie na dno.'},
- {id:'metna',type:'spell',trap:1,ev:'death',name:'Mętna woda',hab:'spec',cost:2,rar:1,txt:'Gdy twój drapieżnik miałby zginąć: przeżywa z 1 życiem.'},
+ {id:'zastawka',type:'spell',trap:1,ev:'attack',name:'Zastawka',hab:'spec',cost:1,rar:1,txt:'Gdy drapieżnik rywala zaatakuje twojego drapieżnika: atak przepada, a on traci następny atak.'},
+ {id:'ukryty_haczyk',type:'spell',trap:1,ev:'summon',name:'Ukryty haczyk',hab:'spec',cost:1,rar:1,txt:'Gdy rywal wystawi drapieżnika: dostaje on 3 obrażeń.'},
  {id:'klusownik',type:'spell',trap:1,ev:'catch',art:'podbierak',name:'Kłusownik',hab:'spec',cost:2,rar:2,txt:'Gdy rywal złowi rybkę: wraca ona na spód jego kupki.'},
 
  // ---------- POGODA (wspólna) ----------
@@ -1178,13 +1224,15 @@ const CARDS=[
  {id:'w_ulewa',type:'weather',name:'Ulewa',hab:'spec',cost:0,rar:1,txt:'Sztuczki i zasadzki kosztują 1 przynętę więcej.'},
 ];
 const CARD=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+CARDS.forEach(c=>{c.pack=c.type==='spell'?'sklep':c.hab});
+const PLAYABLE=CARDS.filter(c=>!c.token&&c.type!=='weather');
 const isPrey=id=>CARD[id]&&CARD[id].type==='prey';
 
 /* talie startowe: 25 kart + kupka 12 rybek (zawsze 26 kg) */
 const STARTERS=[
  {n:'Rafa i jezioro',ico:'🪸🪷',
   d:['env_rafa','env_rafa','env_jezioro','murena','murena','tunczyk','tunczyk','barrakuda','okon','okon','bolen','bolen','rekin','napoleon','sandacz','mietus','okon_nil',
-     'zaneta','haczyk','halas','wedka','cisza','zastawka','sloik','kopanie'],
+     'harpun','haczyk','halas','wedka','cisza','zastawka','sloik','siec'],
   pile:['plotka','blazenek','losos','fugu','rozdymka','sledz','sledz','leszcz','leszcz','brzana','karp','lin']},
  {n:'Głębiny i rzeka',ico:'🌑🌿',
   d:['env_glebiny','env_glebiny','env_rzeka','latarnik','latarnik','matwa','kalmar','potokowy','rekin_wielkogeb','wampirzyca','bolen','bolen','niszczuka','latimeria','szczupak','arowana','rekin_goblin',
@@ -1192,23 +1240,25 @@ const STARTERS=[
   pile:['topor','topor','kielb','kielb','losos','losos','dumbo','dumbo','brzana','brzana','lin','koi']},
  {n:'Rafa i rzeka',ico:'🪸🌿',
   d:['env_rafa','env_rzeka','env_rzeka','pirania','pirania','strzelczyk','potokowy','tunczyk','murena','niszczuka','barrakuda','wegorz','szczupak','rekin_mlot','manta','arapaima','sum',
-     'siec_ryb','splawik','sadzyk','haczyk','metna','ukryty_haczyk','zaneta','sztorm'],
+     'siec','wedka','sadzyk','haczyk','zastawka','ukryty_haczyk','zaneta','sloik'],
   pile:['sledz','sledz','plotka','fugu','rozdymka','rozdymka','blazenek','kielb','brzana','brzana','karp','koi']},
  {n:'Głębiny i jezioro',ico:'🌑🪷',
   d:['env_glebiny','env_jezioro','env_jezioro','latarnik','okon','okon','bolen','kalmar','wielkogeb','wegorz_w','sum','sum_olbrzym','rekin_wielkogeb','mietus','matwa',
-     'ciezarek','podbierak','tarlo','monsun','straz','kotwica','trolling','sloik','nocne','wampirzyca'],
+     'ciezarek','podbierak','wedka','ciemnosc','cisza','klusownik','trolling','sloik','nocne','wampirzyca'],
   pile:['topor','topor','plotka','plotka','kielb','leszcz','leszcz','losos','dumbo','lin','karp','zloty_karp']},
 ];
 
 /* ================= silnik ================= */
 let G=null;
-const RULES={sated:true,rounds:12,eaten:'bottom',fh:3,sh:5,catches:CATCHES,secondBait:1};
+/* karty bez efektów (vanilla) i usunięte efekty */
+let NOFX={pirania:1,okon:1,manta:1,szczupak:1,rekin_goblin:1,mietus:1,okon_nil:1,wegorz_w:1,arowana_esc:1,blazenek:1,leszcz:1,koi:1,zloty_karp:1};const on=id=>!NOFX[id];
+const RULES={belly:0,target:0,guardNet:'once',trophy:'',envHp:false,sated:false,rounds:12,eaten:'bottom',fh:3,sh:5,catches:CATCHES,secondBait:0,firstBait:1,ciez:2};
 let RNG=Math.random;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(RNG()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 function mkPlayer(si){
-  const S=STARTERS[si];
-  return {si,deck:shuffle(S.d.slice()),pile:shuffle(S.pile.slice()),vis:[],net:[],hand:[],board:[],env:[],traps:[],grave:[],
+  const S=typeof si==='number'?STARTERS[si]:si;
+  return {si:typeof si==='number'?si:-1,ico:S.ico||'🃏',deck:shuffle(S.d.slice()),pile:shuffle(S.pile.slice()),vis:[],net:[],hand:[],board:[],env:[],traps:[],grave:[],
     mana:0,max:0,ramp:0,nextBait:0,disc:0,catches:0,catchMax:CATCHES,wx:false,bonuskg:0,dark:false,monsun:false};
 }
 function newGame(d0,d1,o={}){
@@ -1230,22 +1280,22 @@ function find(uid){for(const p of [0,1]){const f=G.p[p].board.find(x=>x.uid===ui
 function fAtk(f,p){
   const c=CARD[f.id];if(c.token)return Math.max(0,c.atk+(f.ta||0));
   const w=WX();let a=c.atk+envF(p,c)+(f.ta||0)+(w==='w_upal'?1:0);
-  if(f.id==='mietus'&&(w==='w_pelnia'||w==='w_mgla'||w==='w_burza'))a+=2;
-  if(f.id==='pirania')a+=alive(p).filter(x=>x!==f&&x.id==='pirania').length;
-  if(f.id==='okon'&&G.p[p].net.some(id=>CARD[id].hab==='jezioro'))a+=1;
-  if(f.id!=='napoleon'&&inHab(c,'rafa')&&alive(p).some(x=>x!==f&&x.id==='napoleon'))a+=1;
+  if(f.id==='mietus'&&on('mietus')&&(w==='w_pelnia'||w==='w_mgla'||w==='w_burza'))a+=2;
+  if(f.id==='pirania'&&on('pirania'))a+=alive(p).filter(x=>x!==f&&x.id==='pirania').length;
+  if(f.id==='okon'&&on('okon')&&G.p[p].net.some(id=>CARD[id].hab==='jezioro'))a+=1;
+  if(on('napoleon')&&f.id!=='napoleon'&&inHab(c,'rafa')&&alive(p).some(x=>x!==f&&x.id==='napoleon'))a+=1;
   return Math.max(0,a);
 }
 function fMax(f,p){
   const c=CARD[f.id];if(c.token)return c.hp+(f.hb||0);
-  return c.hp+envF(p,c)+(f.hb||0)+(inHab(c,'rafa')?G.p[p].net.filter(id=>id==='blazenek').length:0);
+  return c.hp+(RULES.envHp?envF(p,c):0)+(f.hb||0)+(inHab(c,'rafa')&&on('blazenek')?G.p[p].net.filter(id=>id==='blazenek').length:0);
 }
 const fHp=(f,p)=>fMax(f,p)-f.dmg;
 const isGuard=f=>!!(CARD[f.id].guard||f.grd);
 function preyRes(p,id){const c=CARD[id];return c.res+Math.min(1,envN(p,c.hab))+(WX()==='w_mgla'?1:0)+(G.p[p].monsun?1:0)}
 function kg(p){
   const pl=G.p[p],lake=pl.net.filter(id=>CARD[id].hab==='jezioro').length;
-  let t=pl.bonuskg;pl.net.forEach(id=>{t+=CARD[id].kg;if(id==='leszcz'&&lake>=3)t+=1});return t;
+  let t=pl.bonuskg;pl.net.forEach(id=>{t+=CARD[id].kg;if(id==='leszcz'&&on('leszcz')&&lake>=3)t+=1});return t;
 }
 const catchCost=(p,id)=>Math.max(0,CARD[id].cost-G.p[p].disc-(WX()==='w_flauta'?1:0)+(WX()==='w_burza'?1:0));
 const canCatch=(p,i)=>{const pl=G.p[p],id=pl.vis[i];return !!id&&G.turn===p&&!G.over&&pl.catches<pl.catchMax&&catchCost(p,id)<=pl.mana};
@@ -1285,8 +1335,8 @@ function markDead(){
       if(!f.dr&&!CARD[f.id].token&&trapFire(p,'death')){f.dead=false;f.dmg=fMax(f,p)-1;fx('f'+f.uid,'mętna woda!','i');say(`${nm(f.id)} przeżywa z 1 życiem.`,f.id);return}
       f.dead=true;any=true;
       if(!f.dr){f.dr=true;G.st.kills++;
-        if(f.id==='wegorz_w'){f.reshuffle=true;say(`${nm(f.id)} wraca do talii.`,f.id)}
-        if(f.id==='arowana'){f.escape=true;say(`${nm(f.id)} ucieka i wraca na rękę.`,f.id)}}
+        if(f.id==='wegorz_w'&&on('wegorz_w')){f.reshuffle=true;say(`${nm(f.id)} wraca do talii.`,f.id)}
+        if(f.id==='arowana'&&on('arowana_esc')){f.escape=true;say(`${nm(f.id)} ucieka i wraca na rękę.`,f.id)}}
     }
   });
   return any;
@@ -1301,18 +1351,18 @@ function sweep(){
 }
 function checkWin(){
   if(G.over)return true;
-  const a=kg(0)>=TARGET,b=kg(1)>=TARGET;
+  const T=RULES.target||TARGET,a=kg(0)>=T,b=kg(1)>=T;
   if(a||b){G.over=true;G.win=a&&b?(kg(0)===kg(1)?G.turn:(kg(0)>kg(1)?0:1)):(a?0:1);return true}
   return false;
 }
 
 /* ---------- tura ---------- */
 function startTurn(p){
-  G.turn=p;G.n++;G.banner=p;
+  G.turn=p;G.n++;G.banner=p;G.guardHit=false;
   const pl=G.p[p],o=1-p;
   pl.max=Math.min(MAXMANA+pl.ramp,pl.max+1);
-  const koi=pl.net.filter(id=>id==='koi').length;
-  pl.mana=pl.max+(G.n===2?RULES.secondBait:0)+pl.nextBait+koi;
+  const koi=on('koi')?pl.net.filter(id=>id==='koi').length:0;
+  pl.mana=pl.max+(G.n===2?RULES.secondBait:0)+(G.n===1?(RULES.firstBait||0):0)+pl.nextBait+koi;
   if(pl.nextBait)say(`${p===0?'Masz':'Rywal ma'} +${pl.nextBait} przynęty z poprzedniej tury.`);
   if(koi)say(`Złota koi: ${p===0?'masz':'rywal ma'} +${koi} przynęty.`,'koi');
   pl.nextBait=0;pl.disc=0;pl.catches=0;pl.catchMax=RULES.catches;pl.wx=false;pl.dark=false;pl.monsun=false;
@@ -1326,7 +1376,7 @@ function startTurn(p){
 }
 function endTurn(p){
   const pl=G.p[p];
-  const zk=pl.net.filter(id=>id==='zloty_karp').length;
+  const zk=on('zloty_karp')?pl.net.filter(id=>id==='zloty_karp').length:0;
   if(zk){pl.bonuskg+=zk;fx('net'+p,`+${zk} kg`,'h');say(`Złoty karp: ${p===0?'twoja':'rywala'} siatka +${zk} kg.`,'zloty_karp')}
   pl.board.forEach(f=>{f.frozen=false;f.ta=0;if(f.net){f.net=false;f.frozen=true}});
   for(const q of [0,1])G.p[q].board.forEach(f=>{f.dmg=0;f.ink=!!CARD[f.id].ink});
@@ -1375,8 +1425,13 @@ function attackTargets(p,f){
     const b=alive(o),g=f.id==='rekin_mlot'?[]:b.filter(isGuard);
     (g.length?g:b).forEach(x=>keys.push('f'+x.uid));
   }
-  if(!c.noEat&&!fresh(f))eatTargets(p,f,fAtk(f,p)).forEach(i=>keys.push('n'+o+'_'+i));
+  if(!c.noEat&&!fresh(f)&&!netGuarded(p,f))eatTargets(p,f,fAtk(f,p)).forEach(i=>keys.push('n'+o+'_'+i));
   return keys;
+}
+function netGuarded(p,f){
+  if(RULES.guardNet==='off'||f.id==='rekin_mlot')return false;
+  if(!alive(1-p).some(isGuard))return false;
+  return RULES.guardNet==='block'||!G.guardHit;
 }
 function canAtk(f,p){
   if(G.turn!==p||G.over||f.attacked||f.frozen||f.dead||fAtk(f,p)<=0)return false;
@@ -1385,8 +1440,8 @@ function canAtk(f,p){
 }
 function predict(A,p,T,o){
   const aa=fAtk(A,p),ta=fAtk(T,o);
-  let dT=aa+(A.id==='szczupak'&&ta<=3?2:0),dA=A.id==='rekin_goblin'?0:ta;
-  if(T.id!=='manta'&&alive(o).some(x=>x.id==='manta'))dT=Math.max(0,dT-1);
+  let dT=aa+(A.id==='szczupak'&&on('szczupak')&&ta<=3?2:0),dA=A.id==='rekin_goblin'&&on('rekin_goblin')?0:ta;
+  if(on('manta')&&T.id!=='manta'&&alive(o).some(x=>x.id==='manta'))dT=Math.max(0,dT-1);
   return{dT,dA};
 }
 function outcome(A,p,T,o){
@@ -1409,6 +1464,7 @@ function attack(p,uid,key){
   const T=find(+key.slice(1)).f;if(!T)return;
   const tr=imm?null:trapFire(o,'attack');
   if(tr){A.net=true;fx('f'+A.uid,'zastawka!','i');say(`Atak przepada: ${nm(A.id)} wpada w zastawkę i traci następny atak.`,'zastawka');return}
+  if(isGuard(T))G.guardHit=true;G.st.fights=(G.st.fights||0)+1;
   const pr=predict(A,p,T,o);
   say(`${nm(A.id)} atakuje ${nm(T.id)}.`,A.id);
   const dealt=dmgFish(T,o,pr.dT),taken=dmgFish(A,p,pr.dA);
@@ -1416,6 +1472,9 @@ function attack(p,uid,key){
   if(dealt>0&&A.id==='plaszczka')kill(T,'jad!');
   if(taken>0&&T.id==='plaszczka')kill(A,'jad!');
   markDead();
+  if(T.dead&&RULES.trophy&&!CARD[T.id].token){G.st.troph=(G.st.troph||0)+1;
+    if(RULES.trophy==='draw'){draw(p,1);say(`Trofeum: ${p===0?'dobierasz':'rywal dobiera'} kartę.`)}
+    else{G.p[p].nextBait++;fx('mana'+p,'+1 🪱 za turę','h');say(`Trofeum: ${p===0?'masz':'rywal ma'} +1 przynęty w następnej turze.`)}}
   if(T.dead&&!A.dead)loot(p,A,false);
 }
 function eatPrey(p,A,o,i){
@@ -1430,12 +1489,14 @@ function eatPrey(p,A,o,i){
   if(c.eff==='eaten_draw'){draw(o,2);say(`Dumbo: ${o===0?'dobierasz':'rywal dobiera'} 2 karty.`,id)}
   markDead();
   if(!A.dead)loot(p,A,true);
+  if(RULES.belly&&!A.dead){A.meals=(A.meals||0)+1;
+    if(A.meals>=RULES.belly){A.dead=true;A.dr=true;A.escape=true;fx('f'+A.uid,'pełny brzuch!','h');say(`Pełny brzuch: ${nm(A.id)} odpływa i wraca na rękę.`,A.id)}}
 }
 function loot(p,A,ate){
   const pl=G.p[p],o=1-p;
   if(A.id==='murena'){pl.mana++;fx('mana'+p,'+1 🪱','h')}
   if(A.id==='rekin'&&!A.again){A.again=true;A.attacked=false;fx('f'+A.uid,'szał!','h')}
-  if(A.id==='okon_nil'&&ate&&!A.feastUsed){A.feastUsed=true;A.feast=true;A.attacked=false;fx('f'+A.uid,'żarłok!','h')}
+  if(A.id==='okon_nil'&&on('okon_nil')&&ate&&!A.feastUsed){A.feastUsed=true;A.feast=true;A.attacked=false;fx('f'+A.uid,'żarłok!','h')}
   if(A.id==='wampirzyca'){pl.nextBait+=2;fx('mana'+p,'+2 🪱 za turę','h')}
   if(A.id==='sandacz')toNet(p,'Sandacz łowi','sandacz');
   if(A.id==='potokowy')draw(p,1);
@@ -1522,7 +1583,7 @@ function playCard(p,hi,t){
     case 'nocne':draw(p,1);pl.disc+=1;say(`${W} <b>Nocne łowy</b>: karta i tańszy połów.`,id);break;
     case 'siec':T.frozen=true;fx('f'+T.uid,'sieć!','i');say(`${W} <b>Sieć</b> na ${tn}: nie zaatakuje w następnej turze.`,id);break;
     case 'haczyk':T.ta+=2;fx('f'+T.uid,'+2 atk','h');say(`${W} <b>Ostry haczyk</b>: ${tn} ma +2 ataku w tej turze.`,id);break;
-    case 'ciezarek':T.hb+=3;fx('f'+T.uid,'+3 życia','h');say(`${W} <b>Ciężarek</b>: ${tn} ma +3 życia.`,id);break;
+    case 'ciezarek':{const hb=RULES.ciez||3;T.hb+=hb;fx('f'+T.uid,`+${hb} życia`,'h');say(`${W} <b>Ciężarek</b>: ${tn} ma +${hb} życia.`,id);break}
     case 'boja':T.grd=true;fx('f'+T.uid,'strażnik!','h');say(`${W} <b>Boję</b>: ${tn} zostaje Strażnikiem.`,id);break;
     case 'podbierak':pl.board=pl.board.filter(x=>x!==T);if(pl.hand.length<HANDMAX)pl.hand.push(T.id);draw(p,1);say(`${W} <b>Podbierak</b>: ${tn} wraca na rękę.`,id);break;
     case 'sloik':pl.nextBait+=2;fx('mana'+p,'+2 🪱 za turę','h');say(`${W} <b>Słoik robaków</b>: w następnej turze +2 przynęty.`,id);break;
@@ -1567,7 +1628,7 @@ function execRaw(a){
 function execA(a){execRaw(a);markDead();sweep();checkWin()}
 
 /* ================= komputer (zachłanny, ocenia skutki każdego ruchu na kopii stołu) ================= */
-const AIW={kg:2.6,kq:.09,thr:.9,mythr:1,atk:1,hp:.5,guard:1.2,cost:.25,hand:.8,ohand:.5,env:1,trap:1.3,otrap:1,ramp:1,bait:.45,disc:.5,koi:.7};
+const AIW={kg:2.6,kq:.09,thr:.9,mythr:1,atk:1.8,hp:.9,guard:1.2,cost:.45,hand:.8,ohand:.5,env:1,trap:1.3,otrap:1,ramp:1,bait:.45,disc:.5,koi:0};
 function cloneFor(p){
   const c=structuredClone({...G,logs:[],fx:[],sfx:[],sprung:[],entered:[]});
   c.silent=true;c.p[1-p].traps=[];return c;
@@ -1577,6 +1638,10 @@ function threat(att,def,ready){
   const D=G.p[def];if(D.dark&&!ready)return 0;if(!D.net.length)return 0;
   const preds=alive(att).filter(f=>!CARD[f.id].noEat&&(ready?!f.net:(!f.frozen&&!f.net))).map(f=>({f,pw:fAtk(f,att)-(f.ta||0)})).filter(x=>x.pw>0).sort((a,b)=>b.pw-a.pw);
   if(!preds.length)return 0;
+  if(RULES.guardNet!=='off'&&alive(def).some(isGuard)&&!(ready&&G.turn===att&&G.guardHit)){
+    const ml=preds.filter(x=>x.f.id==='rekin_mlot');
+    if(RULES.guardNet==='block'){preds.length=0;preds.push(...ml)}else preds.shift();
+    if(!preds.length)return 0}
   const net=D.net.slice();let tot=0;
   for(const {f,pw} of preds){
     if(!net.length)break;
@@ -1852,7 +1917,7 @@ const FLV={
  straz:['Zasadzka','Kontrola! Sprzęt do sprawdzenia.'],
 };
 CARDS.forEach(c=>{if(typeof FLV!=='undefined'&&FLV[c.id])c.fl=FLV[c.id][1]});
-const KW={'Strażnik':'Rywal musi najpierw atakować tego drapieżnika (nie chroni rybek).','Pęd':'Może atakować i zjadać już w turze wejścia.','Skok':'W turze wejścia może atakować drapieżniki, ale jeszcze nie zjada.',
+const KW={'Strażnik':'Rywal musi najpierw atakować tego drapieżnika. Dopóki strażnik żyje, rywal nie zje twojej rybki, zanim nie zaatakuje strażnika w swojej turze.','Pęd':'Może atakować i zjadać już w turze wejścia.','Skok':'W turze wejścia może atakować drapieżniki, ale jeszcze nie zjada.',
   'Łuska':'Odporna na sztuczki i zasadzki rywala.','Wejście':'Działa raz, gdy drapieżnika wystawisz na stół.','Gdy zginie':'Działa, gdy ten drapieżnik zginie.',
   'Łup':'Działa, gdy ten drapieżnik zje rybkę albo zabije drapieżnika.','Ławica':'Liczy twoje inne pasujące ryby.','Kamuflaż':'Nie można jej zjeść, dopóki masz w siatce rybkę innego gatunku.',
   'Jad':'Drapieżnik, którego zrani, ginie.','Trucizna':'Drapieżnik, który ją zje, ginie.','Osłona':'Rywal musi najpierw zjeść tę rybkę.','Kolce':'Drapieżnik, który ją zje, dostaje 2 obrażeń.',
@@ -1860,7 +1925,7 @@ const KW={'Strażnik':'Rywal musi najpierw atakować tego drapieżnika (nie chro
   'Tropiciel':'Ignoruje Strażników, Osłonę i Kamuflaż.','Filtrator':'Na początku twojej tury płoszy najcięższą widoczną rybkę rywala.','Pancerz':'Dostaje o 1 mniej obrażeń.',
   'Atrament':'Pierwsze obrażenia w każdej turze znikają.','Prąd':'Razi inne drapieżniki rywala za 1.','Kumpel':'+1 ataku, gdy masz w siatce rybkę z jeziora.','Opiekunka':'Ataki na twoje inne drapieżniki są słabsze o 1.',
   'Łowca':'+2 obrażeń przeciw drapieżnikom z atakiem do 3.','Pojedynek':'Atakuje tylko drapieżniki.','Wyrzut szczęk':'Atakując drapieżnika, nie obrywa.','Król rafy':'Twoje inne drapieżniki z rafy mają +1 ataku.',
-  'Nocny łowca':'Przy Pełni, Mgle i Burzy ma +2 ataku.','Przyjaciel':'Twoje drapieżniki z rafy mają +1 życia.','Szczęście':'Daje coś co turę.','Gdy zjedzona':'Działa, gdy rywal zje tę rybkę.','Syty':'Drapieżnik, który zjadł rybkę, nie atakuje w następnej turze.'};
+  'Nocny łowca':'Przy Pełni, Mgle i Burzy ma +2 ataku.','Przyjaciel':'Twoje drapieżniki z rafy mają +1 życia.','Szczęście':'Daje coś co turę.','Gdy zjedzona':'Działa, gdy rywal zje tę rybkę.'};
 const KWRE=new RegExp('('+Object.keys(KW).sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}])','gu');
 const kwHtml=t=>t.replace(KWRE,'<b class="kwb">$1</b>');
 function kwGloss(c){const t=(c.tags||[]).filter(k=>KW[k]);return t.length?`<div class="pvst kwg">${t.map(k=>`<b>${k}</b>: ${KW[k]}`).join('<br>')}</div>`:''}
@@ -1895,14 +1960,14 @@ function cardHtml(c,i,st){
   if(st.f){
     const f=st.f,p=st.p,mx=fMax(f,p),s=[];
     a=fAtk(f,p);h=Math.max(0,fHp(f,p));ac=a>c.atk?'up':a<c.atk?'dn':'';hc=h<mx?'dn':mx>c.hp?'up':'';
-    HABS(c).forEach(hb=>{const n=envN(p,hb);if(n)s.push(`${ICON[hb]} otoczenie ${HABN[hb]}: +${n}/+${n}`)});
+    HABS(c).forEach(hb=>{const n=envN(p,hb);if(n)s.push(`${ICON[hb]} otoczenie ${HABN[hb]}: +${n} ataku`)});
     if(WX()==='w_upal'&&!c.token)s.push('☀️ upał: +1 ataku');
     if(f.dmg>0)s.push(`rany: −${f.dmg} (znikają na koniec tury)`);
     if(f.hb)s.push(`+${f.hb} życia (ciężarek)`);
     if(f.grd)s.push('🛡️ Strażnik (boja)');
     if(f.sick&&fresh(f))s.push(CARD[f.id].rushF?'🎯 w tej turze tylko walczy z drapieżnikami':'💤 atakuje od następnej tury');
     if(f.frozen)s.push('🕸️ w tej turze nie zaatakuje');
-    if(f.net)s.push('😴 syty: nie zaatakuje w następnej turze');
+    if(f.net)s.push('⛔ traci następny atak');
     if(f.ink)s.push('💧 atrament gotowy');
     if(f.markBy!=null)s.push('🎣 spławik: zginie, jeśli ma do 5 życia');
     if(f.ta)s.push(`⚡ +${f.ta} ataku do końca tury`);
@@ -1916,7 +1981,7 @@ function cardHtml(c,i,st){
     :prey?`<div class="bd atk kgb"><span class="kgi">KG</span><b>${c.kg}</b></div><div class="bd hpb resb"><img src="${ART.ico_shield}" alt="opór"><b>${st.p!=null?preyRes(st.p,c.id):c.res}</b></div>`:'';
   const nmStyle=c.name.length>11?' style="font-size:5.8cqw"':c.name.length>8?' style="font-size:6.6cqw"':'';
   const cost=st.cc!=null?st.cc:i>=0?costOf(0,c):c.cost;
-  const big=c.type==='env'?`<div class="big">+1/+1 · 🛡+1</div>`:'';
+  const big=c.type==='env'?`<div class="big">+1 atk<br><img class="bshield" src="${ART.ico_shield}" alt="opór">+1</div>`:'';
   const tags=c.type!=='env'&&!c.trap&&c.tags&&c.tags.length?`<div class="ab tg">${c.tags.map(k=>`<span>${k.toUpperCase()}</span>`).join('')}</div>`:'';
   return `<div class="${cls}"><div class="cf">${RIV}<div class="plate"><span class="nm"${nmStyle}>${c.name}</span><span class="gems">${gems}</span></div><span class="cost">${cost}</span><div class="win"><img src="${art(c)}" alt=""></div>${stats}<div class="tbox">${big}${tags}<div class="ds">${kwHtml(c.txt)}</div>${c.fl?`<div class="fl">${c.fl}</div>`:''}</div><div class="foot"><span>${foot[0]}</span><span class="ri">${prey?'🪱 '+c.cost:''}</span><span>${foot[1]}</span></div></div></div>${extra}`;
 }
@@ -2000,7 +2065,6 @@ let busy=false;
 const UI={sel:null,tgt:null,info:null,drag:null};
 const tk=k=>!!(UI.tgt&&UI.tgt.keys.includes(k));
 const keyEl=k=>document.querySelector(`[data-key="${k}"]`);
-let PLAYER_DECK=0;try{PLAYER_DECK=+(localStorage.getItem('fishezz-v2-deck')||0)||0}catch(e){}
 
 async function act(fn){
   busy=true;G.fx=[];G.sfx=[];G.lunge=null;G.banner=null;G.entered=[];G.sprung=[];
@@ -2019,7 +2083,7 @@ async function act(fn){
   if(G.over){render();setTimeout(showEnd,900);return}
   render();
 }
-const doAct=a=>act(()=>execRaw(a));
+const doAct=a=>G&&G.online?onlineAct(a):act(()=>execRaw(a));
 
 /* ---------- rysowanie ---------- */
 function fishHtml(f,p){
@@ -2037,7 +2101,7 @@ function fishHtml(f,p){
   if(f.ink)kw+='💧';
   if(f.markBy!=null)kw+='🎣';
   if(f.ta)kw+='⚡';
-  if(f.net)kw+='😴';
+  if(f.net)kw+='⛔';
   else if(f.sick&&fresh(f))kw+=c.rushF?'🎯':'💤';
   if(c.imm)kw+='✨';
   if(!c.noEat&&!c.token)kw+='';
@@ -2059,8 +2123,8 @@ function renderBoard(p){
 function renderEnv(p){
   const e=G.p[p].env;let h='';
   for(let i=0;i<ENVMAX;i++){
-    if(e[i]){const c=CARD[e[i]],n=envN(p,c.hab);
-      h+=`<div class="env ${c.hab}${tk('e'+p+i)?' tgt':''}" data-key="e${p}${i}" tabindex="0" role="button"><img src="${art(c)}" alt="">${ICON[c.hab]} ${c.name}<small>+${n}/+${n} · 🛡+1</small></div>`}
+    if(e[i]){const c=CARD[e[i]];
+      h+=`<div class="env ${c.hab}${tk('e'+p+i)?' tgt':''}" data-key="e${p}${i}" tabindex="0" role="button"><img src="${art(c)}" alt="">${ICON[c.hab]} ${c.name}<small class="envb"><span>+1 atk</span><span><img src="${ART.ico_shield}" alt="opór">+1</span></small></div>`}
     else h+=`<div class="env empty" id="es${p}-${i}">otoczenie</div>`;
   }
   $('#env'+p).innerHTML=h;
@@ -2073,12 +2137,13 @@ function renderNet(p){
   const pl=G.p[p],k=kg(p);
   $('#hpn'+p).textContent=k;
   $('#hp'+p).style.width=Math.min(100,k/TARGET*100)+'%';
-  $('#net'+p).innerHTML=`<span class="netlab" data-key="t${p}">🧺 ${k}/${TARGET} kg${pl.bonuskg?` <small>(+${pl.bonuskg} bonus)</small>`:''}${pl.dark?' 🌑':''}${pl.monsun?' 🌧️':''}</span>`+
+  $('#net'+p).innerHTML=`<span class="netlab" data-key="t${p}">🧺 ${k}/${TARGET} kg${pl.bonuskg?` <small>(+${pl.bonuskg} bonus)</small>`:''}${pl.dark?' 🌑':''}${pl.monsun?' 🌧️':''}</span>`+(alive(p).some(isGuard)?`<span class="ngrd" title="Strażnik pilnuje siatki">🛡️</span>`:'')+
     (pl.net.length?pl.net.map((id,i)=>preyTile(p,id,'n'+p+'_'+i,{cls:tk('n'+p+'_'+i)?' tgt':''})).join(''):'<span class="netempty">siatka pusta</span>');
 }
 function renderHero(p){
   const pl=G.p[p];
-  if(p===1)$('#oppName').textContent=`Rywal · ${STARTERS[pl.si].ico}`;
+  if(p===1)$('#oppName').textContent=`${G.oppName||'Rywal'} · ${pl.ico||''}`;
+  {const t=G.n<1?0:(p===G.first?Math.ceil(G.n/2):Math.floor(G.n/2)),last=t>=RULES.rounds;$('#trn'+p).textContent=`TURA ${Math.max(1,Math.min(RULES.rounds,t))}/${RULES.rounds}`;$('#trn'+p).classList.toggle('last',last&&!G.over)}
   $('#deck'+p).innerHTML=`talia ${pl.deck.length} · ręka ${pl.hand.length} · rybki ${pl.pile.length+pl.vis.length}`;
   let m='';for(let i=0;i<Math.max(pl.max,1);i++)m+=`<i class="${i<pl.mana?'on':''}"></i>`;
   $('#mana'+p).innerHTML=m+`<span data-key="mana${p}">${pl.mana}/${pl.max}</span>`;
@@ -2090,9 +2155,9 @@ function renderPond(){
   const mine=pl.vis.map((id,i)=>{const cc=catchCost(0,id),ok=my&&canCatch(0,i);return preyTile(0,id,'v0_'+i,{vis:1,cost:cc,cls:(ok?' can':'')+(tk('v0_'+i)?' tgt':'')})}).join('');
   const theirs=op.vis.map((id,i)=>preyTile(1,id,'v1_'+i,{vis:1,cost:CARD[id].cost,cls:' opv'})).join('');
   const W=G.weather;
-  $('#pond').innerHTML=`<div class="pgrp"><span class="pondlab">TWOJE RYBKI</span>${mine||'<span class="netempty">pusto</span>'}<span class="pondlab sm">łowy ${pl.catches}/${pl.catchMax}<br>kupka ${pl.pile.length}</span></div>`+
+  $('#pond').innerHTML=`<div class="pgrp"><span class="pondlab top">TWOJE RYBKI</span><div class="prow">${mine||'<span class="netempty">pusto</span>'}<span class="pondlab sm">połowy<br>${pl.catches}/${pl.catchMax}<br>w kupce:<br>${pl.pile.length} rybek</span></div></div>`+
     `<span class="wxbox"><div class="wxc" data-key="x0" role="button" tabindex="0" aria-label="Pogoda: ${CARD[W.cur].name}"><img src="${art(CARD[W.cur])}" alt=""><span class="wxn">${CARD[W.cur].name}</span></div><span class="wxar">▸</span><div class="wxc next${my&&canWx(0)?' can':''}" data-key="x1" role="button" tabindex="0" aria-label="Prognoza: ${CARD[W.next].name}, zmiana za ${WXCOST}"><img src="${art(CARD[W.next])}" alt=""><span class="wc">${WXCOST}</span><span class="wxn">${CARD[W.next].name}</span></div></span>`+
-    `<div class="pgrp pgop"><span class="pondlab">RYWALA</span>${theirs||'<span class="netempty">pusto</span>'}<span class="pondlab sm">kupka ${op.pile.length}</span></div>`;
+    `<div class="pgrp pgop"><span class="pondlab top">RYBKI RYWALA</span><div class="prow">${theirs||'<span class="netempty">pusto</span>'}<span class="pondlab sm">w kupce:<br>${op.pile.length} rybek</span></div></div>`;
 }
 function renderHand(){
   const el=$('#hand'),hand=G.p[0].hand,n=hand.length;
@@ -2160,7 +2225,7 @@ function render(){
     const th=l.c&&CARD[l.c]?`<img class="lth" src="${art(CARD[l.c])}" alt="" data-card="${l.c}">`:'';
     return `<div class="lg ${who}${rec}">${th}<span>${logHtml(l)}</span></div>`}).join('');j.scrollTop=j.scrollHeight;
   const rd=Math.min(RULES.rounds,Math.ceil(Math.max(1,G.n)/2));
-  $('#turnflag').textContent=G.over?'KONIEC ZAWODÓW':(G.turn===0?'▼ TWOJA TURA ▼':'▲ TURA RYWALA ▲')+(RULES.rounds?` · RUNDA ${rd}/${RULES.rounds}`:'');
+  const lastR=!G.over&&rd>=RULES.rounds;$('#turnflag').textContent=G.over?'KONIEC ZAWODÓW':(G.turn===0?'▼ TWOJA TURA ▼':'▲ TURA RYWALA ▲')+(lastR?' · OSTATNIA RUNDA!':` · RUNDA ${rd}/${RULES.rounds}`);$('#turnflag').classList.toggle('last',lastR);
   renderPiles();renderHand();renderDetail();renderButton();
   if(PV&&!document.body.contains(PV.anchor))hidePreview();
 }
@@ -2226,7 +2291,8 @@ function burstDead(){
 }
 function banner(p){
   const b=document.createElement('div');b.className='banner '+(p===0?'me':'op');
-  b.innerHTML=`<span>${p===0?'TWOJA TURA':'TURA RYWALA'}</span>`;
+  const rd=Math.ceil(G.n/2),lt=rd>=RULES.rounds?(G.n>=RULES.rounds*2?'Ostatnia tura gry!':'Ostatnia runda!'):`Runda ${rd}/${RULES.rounds}`;
+  b.innerHTML=`<span>${p===0?'TWOJA TURA':'TURA RYWALA'}<small>${lt}</small></span>`;
   document.body.appendChild(b);setTimeout(()=>b.remove(),1400);
 }
 function fly(el,toRect,dur,scale){
@@ -2271,7 +2337,6 @@ async function cpuTurn(){
     await doAct(a);await sleep(a.k==='attack'?420:520);
   }
   if(!G.over)await doAct({k:'end',p:1});
-  if(!G.over&&G.turn===0)setTimeout(showTurnSum,350);
 }
 
 /* ---------- klikanie ---------- */
@@ -2306,7 +2371,8 @@ function onHand(i){
 }
 function attackMode(f){
   const keys=attackTargets(0,f),eat=keys.some(k=>k[0]==='n'),pr=keys.some(k=>k[0]==='f');
-  return{mode:'attack',uid:f.uid,keys,prompt:`<b>${CARD[f.id].name}</b> (${fAtk(f,0)} atk): wskaż ${pr?'drapieżnika rywala':''}${pr&&eat?' albo ':''}${eat?'rybkę w siatce rywala (opór ≤ '+fAtk(f,0)+')':''}.${!eat&&!CARD[f.id].noEat?' Żadnej rybki nie da się teraz zjeść.':''}`};
+  const why=!eat&&!CARD[f.id].noEat&&G.p[1].net.length?(netGuarded(0,f)?' Strażnik rywala pilnuje siatki: zaatakuj go najpierw, wtedy w tej turze możesz zjadać rybki.':fresh(f)?' Świeżo wystawiony drapieżnik jeszcze nie zjada.':' Żadna rybka nie ma oporu ≤ '+fAtk(f,0)+'.'):'';
+  return{mode:'attack',uid:f.uid,keys,prompt:`<b>${CARD[f.id].name}</b> (${fAtk(f,0)} atk): wskaż ${pr?'drapieżnika rywala':''}${pr&&eat?' albo ':''}${eat?'rybkę w siatce rywala (opór ≤ '+fAtk(f,0)+')':''}.${why}`};
 }
 function onKey(key){
   if(!G||G.over)return;
@@ -2379,7 +2445,7 @@ $('#act').addEventListener('click',async()=>{
   if(UI.sel!=null){tryPlay(UI.sel);return}
   closeCatch();
   await doAct({k:'end',p:0});
-  if(!G.over&&G.turn===1)cpuTurn();
+  if(!G.over&&G.turn===1&&!G.online)cpuTurn();
 });
 
 /* ---------- podgląd kart ---------- */
@@ -2551,19 +2617,12 @@ function endFishDrag(pd,e){
 /* ---------- menu, wymiana kart, koniec ---------- */
 function loadStats(){try{return JSON.parse(localStorage.getItem('fishezz-v2-stats'))||{w:0,l:0}}catch(e){return{w:0,l:0}}}
 function saveStats(s){try{localStorage.setItem('fishezz-v2-stats',JSON.stringify(s))}catch(e){}}
-function renderDeckSel(){
-  $('#deckSel').innerHTML='<span class="dslab">Twoja talia:</span>'+STARTERS.map((s,i)=>`<button class="chip${i===PLAYER_DECK?' on':''}" data-ds="${i}">${s.ico} ${s.n}</button>`).join('');
-  const s=STARTERS[PLAYER_DECK],fish=s.d.filter(id=>CARD[id].type==='fish');
-  $('#deckInfo').innerHTML=`<b>${s.ico} ${s.n}</b>: ${fish.length} drapieżników, ${s.d.length-fish.length-s.d.filter(id=>CARD[id].type==='env').length} sztuczek i zasadzek, ${s.d.filter(id=>CARD[id].type==='env').length} otoczenia. Kupka rybek: ${s.pile.map(id=>CARD[id].name).join(', ')} (razem 26 kg).`;
-  const st=loadStats();$('#stats').textContent=st.w+st.l?`Wygrane: ${st.w} · porażki: ${st.l}`:'';
-}
-$('#deckSel').addEventListener('click',e=>{const b=e.target.closest('[data-ds]');if(!b)return;PLAYER_DECK=+b.dataset.ds;try{localStorage.setItem('fishezz-v2-deck',PLAYER_DECK)}catch(er){}renderDeckSel()});
 function begin(){
-  $('#start').classList.add('hidden');$('#end').classList.add('hidden');
-  UI.sel=null;UI.tgt=null;UI.info=null;UI.drag=null;busy=false;
-  const others=[0,1,2,3].filter(i=>i!==PLAYER_DECK),opp=others[Math.floor(Math.random()*others.length)];
-  const first=newGame(PLAYER_DECK,opp,{human:true});
-  G.logs=[{h:first===0?'Zaczynasz! Masz 3 karty i w pierwszej turze nie dobierasz. Rywal ma 5 kart i +1 przynętę w swojej pierwszej turze.':'Zaczyna rywal. Masz 5 kart i w swojej pierwszej turze +1 przynętę.',t:-1}];
+  ['#start','#end','#builder','#packs','#online'].forEach(s=>$(s).classList.add('hidden'));
+  UI.sel=null;UI.tgt=null;UI.info=null;UI.drag=null;busy=false;MODE={kind:'cpu'};
+  const opp=Math.floor(Math.random()*STARTERS.length);
+  const first=newGame(playDeck(),opp,{human:true});G.oppName='Komputer';
+  G.logs=[{h:first===0?'Zaczynasz! Masz 3 karty i +1 przynętę w pierwszej turze. Rywal ma 5 kart.':'Zaczyna rywal, więc masz 5 kart.',t:-1}];
   const cm=cpuMull(1);if(cm)say(`Rywal wymienia kart: ${cm}.`);
   render();showMull(first);
 }
@@ -2582,13 +2641,19 @@ $('#mull').addEventListener('click',e=>{
   const i=+m.dataset.mull;MULL.has(i)?MULL.delete(i):MULL.add(i);hidePreview();renderMull();
 });
 $('#mullGo').addEventListener('click',async()=>{
-  hidePreview();const n=mulligan(0,[...MULL]);
+  hidePreview();
+  if(G&&G.online){const idx=[...MULL];$('#mull').classList.add('hidden');
+    if(NET.role==='host'){const n=mulligan(0,idx);say(n?`Wymieniasz kart: ${n}.`:'Zostawiasz karty startowe.');NET.mull[0]=true;if(NET.tx)NET.tx.send({t:'sync',s:snap()});say('Czekasz na rywala…');render();await maybeStart()}
+    else{say(idx.length?`Wymieniasz kart: ${idx.length}.`:'Zostawiasz karty startowe.');say('Czekasz na rywala…');busy=true;render();NET.tx.send({t:'req',a:{k:'mull',p:0,idx}})}
+    return}
+  const n=mulligan(0,[...MULL]);
   $('#mull').classList.add('hidden');
   say(n?`Wymieniasz kart: ${n}.`:'Zostawiasz karty startowe.');
   await act(()=>{startTurn(G.first)});
   if(G.first===1&&!G.over)cpuTurn();
 });
 function showEnd(){
+  if(!G||G.endShown)return;G.endShown=true;
   closeTurnSum();closeCatch();hidePreview();
   const won=G.win===0,draw=G.win==null,st=loadStats();
   sfx(won?'win':'lose');if(!draw){if(won)st.w++;else st.l++;saveStats(st)}
@@ -2596,18 +2661,921 @@ function showEnd(){
   const a=kg(0),b=kg(1);
   $('#endSub').textContent=G.byTime?`Koniec zawodów po ${RULES.rounds} rundach. Twoja siatka: ${a} kg, rywala: ${b} kg.`:(won?`Twoja siatka waży ${a} kg. Rekordowy połów!`:`Siatka rywala waży ${b} kg. Spróbuj jeszcze raz.`);
   $('#stats2').textContent=`Wygrane: ${st.w} · porażki: ${st.l}`;
+  const mu=won?40:draw?20:10;addCoins(mu);
+  let pk=0;if(won&&MODE.kind==='cpu'){COL.wins=(COL.wins||0)+1;if(COL.wins%3===0){COL.packs++;pk=1;saveCol()}}
+  $('#reward').textContent=(won?`🐚 Nagroda: ${MU(mu)}.`:`Za udział: ${MU(mu)}.`)+(pk?' 🎁 Za co trzecią wygraną dostajesz paczkę!':won&&MODE.kind==='cpu'?` Do paczki: ${3-COL.wins%3} ${COL.wins%3===2?'wygrana':'wygrane'}.`:'');
+  $('#again').hidden=false;$('#menu').textContent='Wróć do menu';$('#again').textContent='Zagraj ponownie';
+  $('#openPack').hidden=!COL.packs||MODE.kind==='online';$('#openPack').textContent=`🎁 Otwórz paczkę (${COL.packs})`;
+  if(MODE.kind==='online'){if(NET.role==='host')$('#again').textContent='Rewanż';else{$('#again').hidden=true;$('#reward').textContent+=' Rewanż może zacząć gospodarz pokoju.'}$('#menu').textContent='Wyjdź z pokoju'}
   $('#end').classList.remove('hidden');
 }
 function parade(el,ids){el.innerHTML=ids.map(id=>`<img src="${art(CARD[id])}" alt="">`).join('')}
 recolorArt().then(()=>{parade($('#parade'),['karp','okon_nil','koi']);if(G)render()});parade($('#parade2'),['sum','plotka','zloty_karp']);
 (function(){let h='';for(let i=0;i<14;i++){const s=6+Math.random()*14;h+=`<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s"></i>`}$('#bubbles').innerHTML=h})();
 {const i=$('#logoImg');if(i&&typeof ART!=='undefined')i.src=ART.logo}
-$('#go').addEventListener('click',begin);
-$('#again').addEventListener('click',begin);
-$('#menu').addEventListener('click',()=>{$('#end').classList.add('hidden');$('#start').classList.remove('hidden');renderDeckSel()});
 $('#sndBtn').addEventListener('click',e=>{e.stopPropagation();toggleSound()});
 $('#sndBtn').textContent=SND.on?'🔊':'🔇';
-renderDeckSel();
+
+/* ================= kolekcja, własne talie, paczki ================= */
+const DECK_N=25,PILE_N=12,PILE_KG=26;
+const REG={rafa:{n:'Rafa',ico:'🪸',d:'Drapieżniki, rybki i otoczenie rafy koralowej.'},
+  glebiny:{n:'Głębiny',ico:'🌑',d:'Strażnicy, atrament i ryby z ciemnej toni.'},
+  rzeka:{n:'Rzeka',ico:'🌿',d:'Szybkie drapieżniki i rybki z rwącej wody.'},
+  jezioro:{n:'Jezioro',ico:'🪷',d:'Ciężkie rybki i wielkie drapieżniki jezior.'},
+  sklep:{n:'Sklep wędkarski',ico:'🎣',d:'Sztuczki i zasadzki: sprzęt, pułapki, przynęty.'}};
+const PACKCOL={rafa:'#ff7a6b',glebiny:'#5b5bd6',rzeka:'#3fae6a',jezioro:'#d0943a',sklep:'#b08a4a'};
+const PACKART={rafa:'blazenek',glebiny:'dumbo',rzeka:'losos',jezioro:'sandacz',sklep:'podbierak'};
+const PACK_PRICE=100;
+const MU=n=>`${n} 🐚`;
+const maxCopies=c=>c.rar===3?1:2;
+const ownedN=(id,c)=>{c=c||COL;return c.all?maxCopies(CARD[id]):(c.owned[id]||0)};
+const countIn=(a,id)=>a.filter(x=>x===id).length;
+const envWaters=d=>[...new Set(d.filter(id=>CARD[id].type==='env').map(id=>CARD[id].hab))];
+const pileKg=p=>p.reduce((a,id)=>a+CARD[id].kg,0);
+const kart=n=>n===1?'karta':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'karty':'kart';
+
+function canAddD(d,id,c){
+  const card=CARD[id],k=countIn(d,id);
+  if(card.type==='prey')return 'Rybki dodajesz w zakładce „Rybki”.';
+  if(d.length>=DECK_N)return `Talia jest pełna (${DECK_N} kart).`;
+  if(k>=maxCopies(card))return card.rar===3?'Karta legendarna: tylko 1 kopia w talii.':'Maksymalnie 2 kopie tej samej karty.';
+  if(k>=ownedN(id,c))return 'Nie masz więcej kopii tej karty.';
+  if(card.type==='env'){const w=envWaters(d);if(!w.includes(card.hab)&&w.length>=2)return `Masz już otoczenia dwóch wód (${w.map(h=>ICON[h]+' '+HABN[h]).join(', ')}). Trzecia woda nie wejdzie.`}
+  return null;
+}
+function canAddP(p,id,c){
+  const card=CARD[id],k=countIn(p,id);
+  if(card.type!=='prey')return 'Na kupkę trafiają tylko rybki.';
+  if(p.length>=PILE_N)return `Kupka jest pełna (${PILE_N} rybek).`;
+  if(k>=maxCopies(card))return card.rar===3?'Rybka legendarna: tylko 1 kopia.':'Maksymalnie 2 kopie tej samej rybki.';
+  if(k>=ownedN(id,c))return 'Nie masz więcej kopii tej rybki.';
+  if(pileKg(p)+card.kg>PILE_KG)return `Kupka może ważyć najwyżej ${PILE_KG} kg (teraz ${pileKg(p)} kg).`;
+  return null;
+}
+function validDeck(D,c){
+  if(D.d.length!==DECK_N)return{ok:false,msg:`Talia musi mieć ${DECK_N} kart: drapieżniki, sztuczki i otoczenia (teraz: ${D.d.length}).`};
+  if(D.pile.length!==PILE_N)return{ok:false,msg:`Kupka musi mieć ${PILE_N} rybek (teraz: ${D.pile.length}).`};
+  const a=[];for(const id of D.d){const e=canAddD(a,id,c);if(e)return{ok:false,msg:e};a.push(id)}
+  const b=[];for(const id of D.pile){const e=canAddP(b,id,c);if(e)return{ok:false,msg:e};b.push(id)}
+  return{ok:true};
+}
+/* uzupełnia talię i kupkę kartami z puli (id -> liczba) */
+function autoDeck(pool,base){
+  const D={d:(base&&base.d||[]).filter(id=>CARD[id]&&CARD[id].type!=='prey'),pile:(base&&base.pile||[]).filter(id=>CARD[id]&&CARD[id].type==='prey')};
+  const left=Object.assign({},pool);[...D.d,...D.pile].forEach(id=>{if(left[id])left[id]--});
+  const tmp={owned:pool,all:false},habs=['rafa','glebiny','rzeka','jezioro'],waters=envWaters(D.d);
+  const avail=h=>Object.keys(left).filter(id=>left[id]>0&&CARD[id].type==='fish'&&inHab(CARD[id],h)).length;
+  const lean=h=>[...D.d,...D.pile].filter(id=>inHab(CARD[id],h)).length;
+  while(waters.length<2){
+    const r=habs.filter(h=>!waters.includes(h)&&avail(h)>0).map(h=>({h,v:lean(h)*2+avail(h)*.3+Math.random()*3})).sort((a,b)=>b.v-a.v);
+    if(!r.length)break;waters.push(r[0].h);
+  }
+  const list=k=>Object.keys(left).filter(id=>CARD[id].type!=='prey'===(k==='d')).flatMap(id=>Array(left[id]).fill(id));
+  const sc=id=>{const c=CARD[id];let s=Math.random()*3-Math.max(0,c.cost-5)*1.2+(c.rar-1)*.8;
+    if(c.type==='env')s+=waters.includes(c.hab)?5:-99;
+    if(c.type==='fish')s+=HABS(c).some(h=>waters.includes(h))?4:-3;
+    if(c.type==='spell')s+=3;return s};
+  const L=list('d').map(id=>({id,s:sc(id)})).sort((a,b)=>b.s-a.s);
+  const n=t=>D.d.filter(id=>CARD[id].type===t).length;
+  for(const {id,s} of L){
+    if(D.d.length>=DECK_N)break;const c=CARD[id];
+    if(s<-50||(c.type==='env'&&n('env')>=3)||(c.type==='spell'&&n('spell')>=8)||(c.type==='fish'&&n('fish')>=14)||canAddD(D.d,id,tmp))continue;
+    D.d.push(id);
+  }
+  for(const {id} of L){if(D.d.length>=DECK_N)break;if(!canAddD(D.d,id,tmp))D.d.push(id)}
+  const P=list('p').map(id=>({id,s:Math.random()*3+(waters.includes(CARD[id].hab)?3:0)+(CARD[id].eff!=='none'?1:0)})).sort((a,b)=>b.s-a.s);
+  for(const {id} of P){
+    if(D.pile.length>=PILE_N)break;
+    const room=PILE_KG-pileKg(D.pile)-CARD[id].kg,need=PILE_N-D.pile.length-1;
+    if(room<need||canAddP(D.pile,id,tmp))continue;D.pile.push(id);
+  }
+  for(const {id} of P.sort((a,b)=>CARD[a.id].kg-CARD[b.id].kg)){if(D.pile.length>=PILE_N)break;if(!canAddP(D.pile,id,tmp))D.pile.push(id)}
+  return D;
+}
+function ownedPool(c){const pool={};PLAYABLE.forEach(x=>{const n=Math.min(maxCopies(x),ownedN(x.id,c));if(n>0)pool[x.id]=n});return pool}
+let COL=null;
+function loadCol(){
+  let c=null;try{c=JSON.parse(localStorage.getItem('fishezz-v2-col'))}catch(e){}
+  if(!c||!c.owned){
+    c={owned:{},deck:{d:[],pile:[]},packs:3,coins:100,all:false,sel:0,v:1};
+    let old=0;try{old=+(localStorage.getItem('fishezz-v2-deck')||0)||0}catch(e){}c.sel=STARTERS[old]?old:0;
+    PLAYABLE.forEach(x=>{if(x.rar===1)c.owned[x.id]=2});
+  }
+  Object.keys(c.owned).forEach(id=>{if(!CARD[id])delete c.owned[id]});
+  if(!c.deck||!c.deck.d)c.deck={d:[],pile:[]};
+  c.deck.d=c.deck.d.filter(id=>CARD[id]&&CARD[id].type!=='prey');c.deck.pile=c.deck.pile.filter(id=>CARD[id]&&CARD[id].type==='prey');
+  if(c.deck.d.length+c.deck.pile.length===0)c.deck=autoDeck(ownedPool(c),null);
+  if(!Number.isInteger(c.sel)||(c.sel>=0&&!STARTERS[c.sel]))c.sel=0;
+  return c;
+}
+function saveCol(){try{localStorage.setItem('fishezz-v2-col',JSON.stringify(COL))}catch(e){}}
+COL=loadCol();
+function addCoins(n){COL.coins=(COL.coins||0)+n;saveCol()}
+function coinBar(){return `<span class="coinbar">🐚 <b>${COL.coins||0}</b></span>`}
+function buyPack(){if((COL.coins||0)<PACK_PRICE){sfx('deny');return false}COL.coins-=PACK_PRICE;COL.packs++;saveCol();sfx('catch');return true}
+
+const selStarter=()=>{const k=COL.sel;return Number.isInteger(k)&&STARTERS[k]?k:-1};
+function playDeck(){const k=selStarter();
+  if(k>=0){const s=STARTERS[k];return{d:s.d.slice(),pile:s.pile.slice(),ico:s.ico,n:s.n}}
+  const w=envWaters(COL.deck.d);return{d:COL.deck.d.slice(),pile:COL.deck.pile.slice(),ico:w.map(h=>ICON[h]).join('')||'🃏',n:'Moja talia'}}
+const deckCheck=()=>selStarter()>=0?{ok:true}:validDeck(COL.deck,COL);
+const deckWaters=d=>envWaters(d).map(h=>ICON[h]).join('');
+function deckSelHtml(lab){const k=selStarter();
+  return `${lab?`<span class="dslab">${lab}</span>`:''}<button class="chip dk${k<0?' on':''}" data-ds="-1">🃏 Moja talia<i>${deckWaters(COL.deck.d)}</i></button>`
+    +STARTERS.map((s,i)=>`<button class="chip dk${k===i?' on':''}" data-ds="${i}" title="Talia startowa">${s.n}<i>${s.ico}</i></button>`).join('')}
+function renderDeckSel(){
+  const D=playDeck(),v=deckCheck(),t=k=>D.d.filter(id=>CARD[id].type===k).length;
+  $('#deckInfo').innerHTML=v.ok?`Grasz talią <b>${D.ico} ${D.n}</b>. Zmienisz ją w „🃏 Talia”.<br>`+`${t('fish')} drapieżników, ${t('spell')} sztuczek i zasadzek, ${t('env')} otoczenia. Kupka: ${D.pile.length} rybek, razem ${pileKg(D.pile)} kg.`
+    :`<span class="warn">Twoja talia nie jest gotowa: ${v.msg}</span>`;
+  const st=loadStats();$('#stats').textContent=st.w+st.l?`Wygrane: ${st.w} · porażki: ${st.l}`:'';
+  renderMenuStat();
+}
+function renderMenuStat(){
+  const el=$('#menuStat');if(!el)return;
+  const own=PLAYABLE.filter(c=>ownedN(c.id)).length,st=loadStats();
+  const bar=(v,m)=>`<div class="bar"><i style="width:${Math.round(Math.min(1,v/m)*100)}%"></i></div>`;
+  el.innerHTML=`<div class="pnlh">TWÓJ WĘDKARZ</div><div class="menustat">
+    <div>🐚 Muszelki<b>${COL.coins||0}</b></div><div>🎁 Paczki<b>${COL.packs||0}</b></div>
+    <div>🃏 Kolekcja<b>${own}/${PLAYABLE.length}</b>${bar(own,PLAYABLE.length)}</div><div>⚔️ Mecze<b>${st.w}W · ${st.l}P</b></div></div>`;
+  $('#menuCoins').innerHTML=coinBar();
+  $('#packBtn').textContent=COL.packs?`🎁 Paczki (${COL.packs})`:'🎁 Paczki';$('#packBtn').classList.toggle('pulse',COL.packs>0);
+}
+function toMenu(){
+  ['#end','#builder','#packs','#online','#mull'].forEach(s=>$(s).classList.add('hidden'));
+  closeTurnSum();closeCatch();hidePreview();
+  renderDeckSel();$('#start').classList.remove('hidden');
+}
+function tryBegin(){const v=deckCheck();if(!v.ok){openBuilder('Najpierw popraw talię: '+v.msg);return}begin()}
+
+/* ---------- budowanie talii ---------- */
+const BV={tab:'col',msg:'',warn:false,f:{},mine:false};
+const BFILT=[
+  ['type','Rodzaj',[['fish','🦈 Drapieżniki'],['spell','✨ Sztuczki'],['trap','🪤 Zasadzki'],['env','🌊 Otoczenia']],(c,v)=>v==='trap'?!!c.trap:v==='spell'?c.type==='spell'&&!c.trap:c.type===v,'pred'],
+  ['hab','Woda',[['rafa','🪸 Rafa'],['glebiny','🌑 Głębiny'],['rzeka','🌿 Rzeka'],['jezioro','🪷 Jezioro']],(c,v)=>inHab(c,v)],
+  ['cost','Koszt 🪱',[['0','0'],['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['6','6+']],(c,v)=>v==='6'?c.cost>=6:c.cost==+v],
+  ['rar','Rzadkość',[['1','Zwykła'],['2','Rzadka'],['3','Legendarna']],(c,v)=>c.rar==+v],
+  ['eff','Efekt',[['yes','Z efektem'],['no','Bez efektu']],(c,v)=>v==='yes'?!!c.txt:!c.txt],
+  ['own','Kolekcja',[['own','Tylko moje'],['miss','Brakujące']],(c,v)=>v==='own'?ownedN(c.id)>0:!ownedN(c.id)]];
+const FDEF={type:'Wszystko',hab:'Każda',rar:'Każda',own:'Wszystkie',eff:'Wszystkie'};
+function renderFilters(){
+  const F=BV.f,el=$('#bFilters');
+  el.innerHTML=`<div class="fgrid">${BFILT.filter(x=>!x[4]||x[4]===BV.tab).map(([k,l,opts])=>`<label class="fsel">${l}<select data-fk="${k}" class="${F[k]?'on':''}"><option value="">${FDEF[k]||'Dowolny'}</option>${opts.map(([v,t])=>`<option value="${v}"${F[k]===v?' selected':''}>${t}</option>`).join('')}</select></label>`).join('')}
+    <label class="fsel">Nazwa / opis<input type="search" data-fk="q" placeholder="szukaj…" value="${(F.q||'').replace(/"/g,'&quot;')}" class="${F.q?'on':''}"></label></div>
+    <div class="frow"><span class="muted" id="bFound"></span>${Object.values(F).some(Boolean)?'<button class="chip" data-fclear="1">✖ Wyczyść filtry</button>':''}</div>`;
+}
+function cardMatches(c){const F=BV.f;
+  if((c.type==='prey')!==(BV.tab==='prey'))return false;
+  for(const [k,,,fn,tab] of BFILT)if(F[k]&&(!tab||tab===BV.tab)&&!fn(c,F[k]))return false;
+  if(F.q){const q=F.q.toLowerCase();if(!(c.name.toLowerCase().includes(q)||c.txt.toLowerCase().includes(q)))return false}
+  return true}
+const sortCards=(a,b)=>CARD[a].cost-CARD[b].cost||CARD[a].name.localeCompare(CARD[b].name,'pl');
+function openBuilder(msg){
+  hidePreview();BV.msg=msg||'';BV.warn=!!msg;
+  ['#start','#end','#packs'].forEach(s=>$(s).classList.add('hidden'));
+  $('#builder').classList.remove('hidden');renderFilters();renderBuilder();
+}
+function closeBuilder(){hidePreview();$('#builder').classList.add('hidden');toMenu()}
+function bmsg(t,warn){BV.msg=t;BV.warn=!!warn}
+function bcard(id,lab,attrs,cls){return `<div class="bc${cls||''}" ${attrs} data-card="${id}" role="button" tabindex="0" aria-label="${CARD[id].name}">${cardHtml(CARD[id],-1)}<span class="bcnt${/×|\d\/\d/.test(lab)&&!/^0\//.test(lab)?' in':''}">${lab}</span>${/data-rm/.test(attrs)?'<span class="rmx">−</span>':''}</div>`}
+function renderBuilder(){
+  const sk=selStarter(),D=sk>=0?STARTERS[sk]:COL.deck,v=sk>=0?{ok:true}:validDeck(D,COL),w=envWaters(D.d);
+  const col=BV.tab==='col';$('#bDeckHead').hidden=col;$('#tab_col').classList.toggle('on',col);$('#tab_build').classList.toggle('on',!col);
+  $('#bDeckSel').innerHTML=deckSelHtml('Wybierz talię:');$('#bAuto').hidden=$('#bClear').hidden=sk>=0;
+  $('#bCount').innerHTML=`🦈✨ ${D.d.length}/${DECK_N} · 🐟 ${D.pile.length}/${PILE_N} <small>(${pileKg(D.pile)}/${PILE_KG} kg)</small>`;$('#bCount').classList.toggle('ok',v.ok);
+  $('#bWaters').innerHTML=`Otoczenia: ${w.length?w.map(h=>`<span class="wtag ${h}">${ICON[h]} ${HABN[h]}</span>`).join(' '):'<span class="muted">brak</span>'} <span class="muted">(${w.length}/2 wody)</span>`;
+  const m=$('#bMsg');m.innerHTML=BV.msg||(sk>=0?`✅ Grasz talią startową ${STARTERS[sk].ico} ${STARTERS[sk].n}. Żeby budować swoją, wybierz „Moja talia”.`:v.ok?'✅ Talia gotowa do gry.':v.msg);m.classList.toggle('warn',BV.warn||(!BV.msg&&!v.ok));
+  ['pred','prey','deck'].forEach(t=>$('#tab_'+t).classList.toggle('on',BV.tab===t));
+  $('#tab_pred').textContent=`🦈 Drapieżniki i sztuczki (${D.d.length}/${DECK_N})`;$('#tab_prey').textContent=`🐟 Rybki (${D.pile.length}/${PILE_N})`;
+  $('#bAll').checked=!!COL.all;
+  $('#bFilters').hidden=BV.tab==='deck'||BV.tab==='col';
+  const body=$('#bBody');
+  if(BV.tab==='col'){
+    const own=PLAYABLE.filter(c=>ownedN(c.id)).length,cp=PLAYABLE.reduce((a,c)=>a+Math.min(maxCopies(c),ownedN(c.id)),0);
+    const G2=[['🦈 Drapieżniki: Rafa',c=>c.type==='fish'&&c.hab==='rafa'],['🦈 Drapieżniki: Głębiny',c=>c.type==='fish'&&c.hab==='glebiny'],['🦈 Drapieżniki: Rzeka',c=>c.type==='fish'&&c.hab==='rzeka'],['🦈 Drapieżniki: Jezioro',c=>c.type==='fish'&&c.hab==='jezioro'],
+      ['🐟 Rybki do łowienia',c=>c.type==='prey'],['✨ Sztuczki',c=>c.type==='spell'&&!c.trap],['🪤 Zasadzki',c=>!!c.trap],['🌊 Otoczenia',c=>c.type==='env']];
+    body.innerHTML=`<div class="colhead"><span>📖 Masz <b>${own}</b> z ${PLAYABLE.length} kart (${cp} sztuk). Najedź na kartę albo przytrzymaj, żeby ją powiększyć.</span>
+      <button class="chip${BV.mine?' on':''}" data-mine="1">${BV.mine?'✔ ':''}Tylko moje karty</button></div>`+
+      G2.map(([t,fn])=>{const all=PLAYABLE.filter(fn),ids=all.filter(c=>!BV.mine||ownedN(c.id)).map(c=>c.id).sort(sortCards),got=all.filter(c=>ownedN(c.id)).length;
+        return ids.length?`<h3 class="bsec">${t} <small>${got}/${all.length}</small></h3><div class="bgrid colg">${ids.map(id=>{const c=CARD[id],n=Math.min(ownedN(id),maxCopies(c));
+          return `<div class="bc${n?'':' locked'}" data-ro="1" data-card="${id}" role="button" tabindex="0" aria-label="${c.name}">${cardHtml(c,-1)}<span class="bcnt${n?' in':''}">${n?'masz ×'+n:'🔒 brak · '+REG[c.pack].ico+' '+REG[c.pack].n}</span></div>`}).join('')}</div>`:''}).join('');
+  }else if(BV.tab!=='deck'){
+    const prey=BV.tab==='prey',arr=prey?D.pile:D.d;
+    const ids=PLAYABLE.filter(cardMatches).map(c=>c.id).sort(sortCards);
+    const fd=$('#bFound');if(fd)fd.textContent=`Pasuje: ${ids.length} ${kart(ids.length)}`;
+    body.innerHTML=(prey?`<p class="stnote">🐟 Kupka to <b>${PILE_N} rybek</b>, które łowisz do siatki. Razem mogą ważyć najwyżej <b>${PILE_KG} kg</b> (teraz: ${pileKg(D.pile)} kg). Cięższe rybki kosztują więcej przynęty.</p>`
+      :`<p class="stnote">🦈 Talia to <b>${DECK_N} kart</b>: drapieżniki, sztuczki, zasadzki i otoczenia (najwyżej 2 wody). Z niej dobierasz na rękę.</p>`)
+      +(sk>=0?`<p class="stnote">Grasz teraz talią startową. Dodanie karty przełączy cię na twoją talię.</p>`:'')
+      +(ids.length?'':'<p class="muted dhint">Żadna karta nie pasuje do filtrów.</p>')
+      +`<div class="bgrid">${ids.map(id=>{const c=CARD[id],own=Math.min(ownedN(id),maxCopies(c)),k=countIn(prey?COL.deck.pile:COL.deck.d,id);
+        return bcard(id,own?`${k}/${own}`:'🔒 brak','',(own?'':' locked')+(k&&k>=own?' full':''))}).join('')}</div>`;
+  }else{
+    const t=k=>D.d.filter(id=>CARD[id].type===k).length,ro=sk>=0;
+    const curve=[0,0,0,0,0,0];D.d.forEach(id=>curve[Math.max(0,Math.min(5,CARD[id].cost-1))]++);const mx=Math.max(1,...curve);
+    const grid=a=>`<div class="bgrid dgrid">${[...new Set(a)].sort(sortCards).map(id=>{const k=countIn(a,id);return bcard(id,'×'+k,ro?'data-ro="1"':`data-rm="${id}"`,' indeck'+(k>1?' dup':''))}).join('')}</div>`;
+    body.innerHTML=`<div class="dsum"><span>🦈 Drapieżniki: <b>${t('fish')}</b></span><span>✨ Sztuczki i zasadzki: <b>${t('spell')}</b></span><span>🌊 Otoczenia: <b>${t('env')}</b></span></div>
+      <div class="curve">${curve.map((n,i)=>`<div><i style="height:${n/mx*100}%"></i><b>${n||''}</b><span>${i===0?'≤1':i<5?i+1:'6+'}</span></div>`).join('')}</div>
+      <h3 class="bsec">🦈✨ Talia: ${D.d.length}/${DECK_N}</h3>${D.d.length?grid(D.d):'<p class="muted dhint">Pusto. Dodaj karty w zakładce „Drapieżniki i sztuczki”.</p>'}
+      <h3 class="bsec">🐟 Kupka rybek: ${D.pile.length}/${PILE_N} · ${pileKg(D.pile)}/${PILE_KG} kg</h3>${D.pile.length?grid(D.pile):'<p class="muted dhint">Pusto. Dodaj rybki w zakładce „Rybki”.</p>'}
+      ${ro?'':'<p class="muted dhint">Dotknij kartę, żeby ją wyjąć.</p>'}`;
+  }
+}
+function builderClick(e){
+  const ds=e.target.closest('[data-ds]');
+  if(ds){COL.sel=+ds.dataset.ds<0?-1:+ds.dataset.ds;saveCol();bmsg('');renderBuilder();return}
+  if(e.target.closest('[data-fclear]')){BV.f={};renderFilters();renderBuilder();return}
+  if(e.target.closest('[data-mine]')){BV.mine=!BV.mine;renderBuilder();return}
+  if(e.target.closest('#bFilters')||e.target.closest('[data-ro]'))return;
+  const y=$('#bBody').scrollTop,keep=()=>{renderBuilder();$('#bBody').scrollTop=y};
+  const rm=e.target.closest('[data-rm]');
+  if(rm){const id=rm.dataset.rm,a=CARD[id].type==='prey'?COL.deck.pile:COL.deck.d,i=a.lastIndexOf(id);if(i>=0){a.splice(i,1);saveCol();bmsg(`Wyjęto: ${CARD[id].name}.`)}hidePreview();keep();return}
+  const b=e.target.closest('.bc[data-card]');if(!b)return;
+  const id=b.dataset.card,c=CARD[id];
+  if(!ownedN(id)){bmsg(`Nie masz jeszcze tej karty. Szukaj jej w paczce ${REG[c.pack].ico} ${REG[c.pack].n}.`,true);keep();return}
+  const sw=selStarter()>=0;if(sw){COL.sel=-1;saveCol()}
+  const prey=c.type==='prey',a=prey?COL.deck.pile:COL.deck.d,err=prey?canAddP(a,id,COL):canAddD(a,id,COL);
+  if(err){bmsg((sw?'Grasz teraz swoją talią. ':'')+err+(/pełna|26 kg/.test(err)?' Wyjmij coś w zakładce „Talia”.':''),true);keep();return}
+  a.push(id);saveCol();bmsg(`Dodano: ${c.name}.`+(sw?' Grasz teraz swoją talią.':''));keep();
+  const nb=document.querySelector(`.bc[data-card="${id}"]`);if(nb){nb.classList.add('bump');const r=nb.getBoundingClientRect();particles(r.left+r.width/2,r.top+r.height/2,['#4fd88a','#fff'],8,34)}
+}
+$('#builder').addEventListener('click',e=>{if(!suppressClick)builderClick(e)});
+{const onF=e=>{const el=e.target.closest('[data-fk]');if(!el)return;BV.f[el.dataset.fk]=el.value;el.classList.toggle('on',!!el.value);
+  const hasClr=!!$('#bFilters [data-fclear]'),need=Object.values(BV.f).some(Boolean);if(hasClr!==need&&e.type==='change')renderFilters();renderBuilder()};
+ $('#bFilters').addEventListener('change',onF);$('#bFilters').addEventListener('input',e=>{if(e.target.dataset.fk==='q')onF(e)})}
+$('#bDone').addEventListener('click',closeBuilder);
+$('#tab_build').addEventListener('click',()=>{if(BV.tab==='col'){BV.tab='deck';BV.f={};renderFilters()}bmsg('');renderBuilder();$('#bBody').scrollTop=0});
+['col','pred','prey','deck'].forEach(t=>$('#tab_'+t).addEventListener('click',()=>{if(BV.tab!==t){BV.tab=t;BV.f={};renderFilters()}bmsg('');renderBuilder();$('#bBody').scrollTop=0}));
+$('#bAuto').addEventListener('click',()=>{const n=COL.deck.d.length+COL.deck.pile.length;COL.deck=autoDeck(ownedPool(COL),COL.deck);saveCol();const m=COL.deck.d.length+COL.deck.pile.length-n;bmsg(m>0?`Dodano kart: ${m}.`:'Talia i kupka są już pełne.');renderBuilder()});
+$('#bClear').addEventListener('click',()=>{if(BV.tab==='prey')COL.deck.pile=[];else if(BV.tab==='pred')COL.deck.d=[];else COL.deck={d:[],pile:[]};saveCol();bmsg(BV.tab==='prey'?'Kupka rybek wyczyszczona.':BV.tab==='pred'?'Talia wyczyszczona (rybki zostały).':'Talia i kupka wyczyszczone.');renderBuilder()});
+$('#bAll').addEventListener('change',e=>{COL.all=e.target.checked;saveCol();bmsg(COL.all?'Tryb testowy: masz wszystkie karty.':'Tryb testowy wyłączony.');renderBuilder()});
+$('#deckBtn').addEventListener('click',()=>openBuilder());
+$('#packBtn').addEventListener('click',()=>openPacks());
+$('#packs').addEventListener('click',e=>{if(!suppressClick)packsClick(e)});
+
+/* ---------- packs ---------- */
+function rollPack(region){
+  const pool=PLAYABLE.filter(c=>c.pack===region),out=[];
+  for(let i=0;i<5;i++){
+    let pick;
+    for(let t=0;t<8;t++){
+      const r=Math.random(),guar=i===4&&!out.some(id=>CARD[id].rar>1);
+      const rar=guar?(r<.8?2:3):(r<.7?1:r<.93?2:3);
+      let cands=pool.filter(c=>c.rar===rar);if(!cands.length)cands=pool;
+      pick=cands[Math.floor(Math.random()*cands.length)].id;
+      if((COL.owned[pick]||0)+countIn(out,pick)<maxCopies(CARD[pick]))break;
+    }
+    out.push(pick);
+  }
+  return out;
+}
+function openPacks(){
+  hidePreview();
+  ['#start','#end','#builder'].forEach(s=>$(s).classList.add('hidden'));
+  $('#packs').classList.remove('hidden');renderPackPick();
+}
+function renderPackPick(){
+  const n=COL.packs;
+  $('#packsBody').innerHTML=`<p class="endtxt" style="font-size:18px">Paczki</p>
+    <p class="rules" style="text-align:center">${n?`Masz <b>${n}</b> ${n===1?'paczkę':n<5?'paczki':'paczek'} do otwarcia. Wybierz region:`:`Nie masz paczek. Kup paczkę za ${MU(PACK_PRICE)} albo zdobywaj je w zawodach.`}</p>
+    <div class="regs">${Object.entries(REG).map(([k,r])=>{
+      const all=PLAYABLE.filter(c=>c.pack===k),got=all.filter(c=>COL.owned[c.id]).length;
+      return `<button class="reg pb" data-reg="${k}" ${n?'':'disabled'}><img class="rart" src="${ART[PACKART[k]]}" alt=""><span class="rico">${r.ico}</span><span><b>${r.n}</b><small>${r.d}</small><small class="muted">Zebrane: ${got}/${all.length}</small></span></button>`}).join('')}</div>
+    <div class="shop">${coinBar()}<button class="act pb alt" data-pk="buy" ${(COL.coins||0)>=PACK_PRICE?'':'disabled'}>🛒 Kup paczkę za ${MU(PACK_PRICE)}</button></div>
+    <button class="link" data-pk="menu">Wróć do menu</button>`;
+}
+let PK=null;
+const BAG={W:200,H:300};
+function bagHtml(region){
+  if(!BACKURI){const m=(document.getElementById('assets')||{}).textContent||'';const mm=m.match(/--back-fish:url\(([^)]+)\)/);BACKURI=mm?mm[1]:''}
+  const W=BAG.W,r=REG[region],pc=PACKCOL[region]||'#5aaec2',rnd=(a,b)=>a+Math.random()*(b-a);
+  // jagged "pixel" tear line
+  const ty=[];let y=34;for(let x=0;x<=W;x+=5){y=Math.max(29,Math.min(39,y+Math.round(rnd(-3,3))));ty.push(y)}
+  BAG.ty=ty;
+  let tear=`M0,${ty[0]}`;for(let i=1;i<ty.length;i++)tear+=` H${i*5} V${ty[i]}`;
+  let rev=`L${W},${ty[ty.length-1]}`;for(let i=ty.length-2;i>=0;i--)rev+=` V${ty[i]} H${i*5}`;
+  let crimpTop='M0,10';for(let x=0;x<=W;x+=8)crimpTop+=` L${x+4},${x%16?4:2} L${x+8},10`;
+  let crimpBot='';for(let x=W;x>=0;x-=8)crimpBot+=` L${x-4},${x%16?296:298} L${x-8},288`;
+  const body=`${tear} Q${W+5},150 ${W},288${crimpBot} Q-5,150 0,${ty[0]} Z`;
+  const strip=`${crimpTop} L${W},10 L${W},${ty[ty.length-1]} ${rev.replace(/^L[^ ]+ /,'')} Z`;
+  const peek=[0,1,2].map(k=>`<image class="pk pk${k}" href="${BACKURI}" x="${44+k*40}" y="${ty[Math.round((44+k*40+20)/5)]-24}" width="36" height="50" preserveAspectRatio="none" style="image-rendering:pixelated" transform="rotate(${[-8,2,10][k]} ${62+k*40} ${ty[10]+20})"/>`).join('');
+  const ridge=(y0,h)=>Array.from({length:W/4},(_,i)=>`<rect x="${i*4}" y="${y0}" width="2" height="${h}" fill="rgba(0,0,0,.18)"/>`).join('');
+  return `<div class="bag" id="booster" style="--pc:${pc}" tabindex="0" role="button" aria-label="Paczka ${r.n}. Przeciągnij wzdłuż górnego paska, żeby ją rozerwać.">
+  <svg viewBox="-6 -2 ${W+12} 304" class="bagsvg" overflow="visible">
+   <defs>
+    <linearGradient id="bgH" x1="0" x2="1"><stop offset="0" stop-color="${pc}" stop-opacity="1"/><stop offset=".12" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset=".88" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="bgV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="shineG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="clipBody"><path d="${body}"/></clipPath>
+    <clipPath id="clipStrip"><path d="${strip}"/></clipPath>
+    <clipPath id="clipPeel"><rect id="peelR" x="-10" y="-20" width="0" height="80"/></clipPath>
+    <clipPath id="clipBase"><rect id="baseR" x="0" y="-20" width="${W+10}" height="80"/></clipPath>
+    <g id="stripArt"><g clip-path="url(#clipStrip)">
+      <rect x="-6" y="0" width="${W+12}" height="44" fill="${pc}"/><rect x="-6" y="0" width="${W+12}" height="44" fill="url(#bgH)"/>
+      ${ridge(0,12)}
+      <rect x="0" y="12" width="${W}" height="2" fill="rgba(255,255,255,.35)"/>
+      <text x="16" y="25" class="bagtxt sm">▸▸ ODERWIJ TUTAJ</text>
+    </g><path d="${strip}" fill="none" stroke="#05080c" stroke-width="2.5"/></g>
+   </defs>
+   <g class="peekg">${peek}</g>
+   <g clip-path="url(#clipBody)">
+     <rect x="-6" y="0" width="${W+12}" height="304" fill="${pc}"/>
+     <rect x="-6" y="0" width="${W+12}" height="304" fill="url(#bgH)"/>
+     <rect x="-6" y="0" width="${W+12}" height="304" fill="url(#bgV)"/>
+     ${ridge(30,12)}${ridge(276,24)}
+     <path d="M20,70 L60,130 M150,60 L178,120 M30,240 L70,200 M140,250 L180,215" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+     <image href="${ART.logo}" x="${W/2-66}" y="38" width="132" height="50" style="image-rendering:pixelated"/>
+     <rect x="23" y="92" width="154" height="104" fill="#05080c"/>
+     <image href="${ART[PACKART[region]]||''}" x="25" y="94" width="150" height="100" preserveAspectRatio="none" style="image-rendering:pixelated"/>
+     <text x="${W/2+1.5}" y="224" class="bagtxt nm sh">${r.ico} ${r.n}</text><text x="${W/2}" y="222.5" class="bagtxt nm">${r.ico} ${r.n}</text>
+     <rect x="${W/2-34}" y="236" width="68" height="18" rx="2" fill="rgba(0,0,0,.4)"/><text x="${W/2}" y="249" class="bagtxt sm c">5 KART</text>
+     <rect class="bagshine" x="-80" y="-10" width="60" height="320" fill="url(#shineG)" transform="skewX(-18)"/>
+     <ellipse class="hole" cx="${W/2}" cy="${ty[20]+3}" rx="${W/2-6}" ry="9" fill="#05080c"/>
+   </g>
+   <path d="${body}" fill="none" stroke="#05080c" stroke-width="2.5"/>
+   <g clip-path="url(#clipPeel)"><path class="fringe" d="${tear}" transform="translate(0,1.5)"/></g>
+   <g id="baseG" clip-path="url(#clipBase)"><use href="#stripArt"/></g>
+   <g id="peelG"><g clip-path="url(#clipPeel)"><use href="#stripArt"/></g></g>
+  </svg></div>`;
+}
+let BACKURI='';
+function tearYAt(x){const ty=BAG.ty;return ty[Math.max(0,Math.min(ty.length-1,Math.round(x/5)))]}
+function setTear(t){
+  if(!PK)return;PK.torn=Math.max(0,Math.min(1,t));
+  const W=BAG.W,fx=PK.torn*W,fy=tearYAt(fx),svg=$('#booster svg');if(!svg)return;
+  svg.querySelector('#peelR').setAttribute('width',fx+10);
+  svg.querySelector('#baseR').setAttribute('x',fx);svg.querySelector('#baseR').setAttribute('width',W+10-fx);
+  svg.querySelector('#peelG').setAttribute('transform',`rotate(${(-PK.torn*32).toFixed(1)} ${fx.toFixed(1)} ${fy}) translate(0 ${(-PK.torn*4).toFixed(1)})`);
+}
+function setupTear(){
+  const bo=$('#booster');let drag=null;
+  bo.addEventListener('pointerdown',e=>{
+    if(!PK||PK.open)return;
+    drag={moved:0,x:e.clientX};bo.setPointerCapture(e.pointerId);bo.classList.add('dragging');
+  });
+  bo.addEventListener('pointermove',e=>{
+    if(!drag||PK.open)return;
+    const r=bo.getBoundingClientRect(),px=(e.clientX-r.left)/r.width;
+    drag.moved+=Math.abs(e.clientX-drag.x);drag.x=e.clientX;
+    // the tear front follows the cursor, but only forward and only a bit at a time
+    const nt=Math.max(PK.torn,Math.min(px+.04,PK.torn+.09));
+    if(nt>PK.torn){
+      if(Math.random()<.55)sfx('tear');
+      setTear(nt);
+      if(Math.random()<.45)particles(r.left+r.width*PK.torn,r.top+r.height*.11,['#ffffff','#e8e8f0','#ffe14a'],2,20);
+    }
+    if(PK.torn>=.985)completeTear();
+  });
+  const end=()=>{if(drag&&drag.moved>6)PK.dragged=Date.now();drag=null;bo.classList.remove('dragging')};
+  bo.addEventListener('pointerup',end);bo.addEventListener('pointercancel',end);
+  bo.addEventListener('click',()=>{if(PK.dragged&&Date.now()-PK.dragged<300)return;if(PK.open)eject()});
+  bo.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();PK.open?eject():openAll()}});
+}
+function completeTear(){
+  if(!PK||PK.open)return;
+  PK.open=true;setTear(1);sfx('rip');
+  const bo=$('#booster'),svg=bo.querySelector('svg'),peel=svg.querySelector('#peelG'),r=bo.getBoundingClientRect(),W=BAG.W;
+  svg.querySelector('#baseG').style.display='none';
+  const t0=performance.now();
+  (function fly(now){const k=Math.min(1,(now-t0)/650),e=1-(1-k)*(1-k);
+    peel.setAttribute('transform',`translate(${(-e*90).toFixed(1)} ${(-e*120).toFixed(1)}) rotate(${(-32-e*70).toFixed(1)} ${W} ${tearYAt(W)})`);
+    peel.style.opacity=1-k;if(k<1)requestAnimationFrame(fly)})(t0);
+  particles(r.left+r.width/2,r.top+r.height*.1,['#ffffff','#ffe14a','#bfefff'],20,70);
+  bo.classList.add('open');
+  bo.setAttribute('aria-label','Otwarta paczka. Dotknij, żeby wyciągnąć kartę.');
+  $('#pkHint').textContent='Paczka otwarta! Dotknij jej, żeby wyciągnąć kartę.';
+}
+function eject(){
+  if(!PK||!PK.open||PK.out>=PK.cards.length)return;
+  const i=PK.out++,id=PK.cards[i],c=CARD[id];sfx('eject');
+  const slot=document.querySelector(`[data-flip="${i}"]`),bo=$('#booster');
+  slot.classList.remove('empty');slot.classList.add('inflight');slot.innerHTML=`<div class="cback k-${c.type}"></div>`;
+  const left=PK.cards.length-PK.out;bo.querySelectorAll('.pk').forEach((el,k)=>el.classList.toggle('gonepk',k>=left));
+  const sr=slot.getBoundingClientRect(),br=bo.getBoundingClientRect();
+  const dx=(br.left+br.width/2)-(sr.left+sr.width/2),dy=(br.top+br.height*.12)-(sr.top+sr.height/2),rot=(Math.random()*24-12).toFixed(0);
+  const an=slot.animate([{transform:`translate(${dx}px,${dy+30}px) scale(.4) rotate(0deg)`,opacity:0},{transform:`translate(${dx}px,${dy-30}px) scale(.55) rotate(${rot/3}deg)`,opacity:1,offset:.25},
+    {transform:`translate(${dx*.4}px,${dy*.5-60}px) scale(1.06) rotate(${rot}deg)`,offset:.62},{transform:'none',opacity:1}],{duration:720,easing:'cubic-bezier(.25,.8,.35,1)'});
+  an.onfinish=()=>slot.classList.remove('inflight');
+  bo.classList.remove('bump');void bo.offsetWidth;bo.classList.add('bump');
+  particles(br.left+br.width/2,br.top+br.height*.12,['#ffffff','#e8f4ff'],6,40);
+  if(PK.out>=PK.cards.length){
+    setTimeout(()=>bo.classList.add('gone'),350);
+    setTimeout(()=>{bo.animate([{height:bo.offsetHeight+'px'},{height:'0px'}],{duration:300,easing:'ease-in',fill:'forwards'}).onfinish=()=>{bo.style.display='none'}},800);
+    $('#pkHint').textContent='Dotknij kart, żeby je odwrócić.';
+  }else $('#pkHint').textContent=`Dotknij paczki, żeby wyciągnąć kolejną kartę (zostało ${PK.cards.length-PK.out}).`;
+}
+function fxLayer(cls,html){const d=document.createElement('div');d.className=cls;if(html)d.innerHTML=html;$('#packs').appendChild(d);return d}
+function ringAt(x,y,col,size,dur){const d=fxLayer('pkring');d.style.cssText=`left:${x}px;top:${y}px;border-color:${col};--sz:${size}px`;
+  d.animate([{transform:'translate(-50%,-50%) scale(.1)',opacity:1},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],{duration:dur,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>d.remove()}
+function pkQuake(power){const el=$('#packsBody');el.animate([{transform:'none'},{transform:`translate(${-power}px,${power/2}px) rotate(${-power/8}deg)`},{transform:`translate(${power}px,${-power/2}px) rotate(${power/8}deg)`},
+  {transform:`translate(${-power/2}px,${power/3}px)`},{transform:`translate(${power/3}px,0)`},{transform:'none'}],{duration:450+power*20,easing:'ease-out'})}
+let FLIPPING=0;
+async function flipCard(i){
+  if(!PK)return false;const slot=document.querySelector(`[data-flip="${i}"]`);
+  if(!slot||slot.dataset.done||slot.classList.contains('empty')||slot.classList.contains('inflight'))return false;
+  slot.dataset.done=1;
+  const id=PK.cards[i],c=CARD[id],R0=slot.getBoundingClientRect(),cx=R0.left+R0.width/2,cy=R0.top+R0.height/2;
+  let dim=null,rays=null;
+  if(c.rar===2){
+    // a short, tense charge-up before a rare card
+    slot.classList.add('charge2');sfx('charge2');particles(cx,cy,['#9fd0ff'],6,30,true);
+    await sleep(520);slot.classList.remove('charge2');
+  }else if(c.rar===3){
+    FLIPPING++;
+    dim=fxLayer('pkdim');dim.style.setProperty('--x',cx+'px');dim.style.setProperty('--y',cy+'px');
+    rays=fxLayer('pkrays');rays.style.cssText=`left:${cx}px;top:${cy}px`;
+    requestAnimationFrame(()=>{dim.classList.add('on');rays.classList.add('on')});
+    slot.classList.add('charge3','lifted');sfx('charge3');
+    for(let k=0;k<6;k++){setTimeout(()=>particles(cx,cy,['#ffe14a','#fff6a8'],4,40+k*8,true),k*200)}
+    await sleep(1350);
+    slot.classList.remove('charge3');
+    sfx('boom3');fxLayer('pkflash').addEventListener('animationend',e=>e.target.remove());
+  }
+  PK.shown++;
+  slot.innerHTML=cardHtml(c,-1)+(PK.fresh[i]?'<span class="newtag">NOWA!</span>':'');
+  hidePreview();setTimeout(()=>{slot.dataset.card=id},[0,0,900,2300][c.rar]);slot.classList.add('flipped','fr'+c.rar);
+  if(c.rar===1){
+    sfx('flip1');particles(cx,cy,['#fff','#ffe6a0'],8,46);
+  }else if(c.rar===2){
+    sfx('burst2');ringAt(cx,cy,'#7fc0ff',R0.width*2.6,600);
+    particles(cx,cy,['#5f9fe0','#bfe0ff','#ffffff'],26,90);
+    pkQuake(5);
+    const t=fxLayer('pklabel r2','RZADKA!');t.style.cssText=`left:${cx}px;top:${R0.top}px`;setTimeout(()=>t.remove(),1300);
+  }else{
+    slot.classList.add('legend');
+    ringAt(cx,cy,'#ffe14a',R0.width*4,800);setTimeout(()=>ringAt(cx,cy,'#ffffff',R0.width*6,1000),140);
+    particles(cx,cy,['#ffc21a','#fff6a8','#ffffff','#ff9f43'],70,190);
+    setTimeout(()=>particles(cx,cy,['#ffc21a','#fff6a8'],40,140,true),250);
+    pkQuake(14);
+    const t=fxLayer('pklabel r3','LEGENDARNA!');t.style.cssText=`left:${cx}px;top:${R0.top-10}px`;setTimeout(()=>t.remove(),2200);
+    setTimeout(()=>{dim&&dim.classList.remove('on');rays&&rays.classList.add('fade')},1500);
+    setTimeout(()=>{dim&&dim.remove();rays&&rays.remove();slot.classList.remove('lifted');FLIPPING--},2300);
+  }
+  if(PK.shown>=PK.cards.length){
+    const b=document.querySelector('[data-pk="all"]');
+    if(b)b.parentElement.innerHTML=`${COL.packs?`<button class="act pb" data-pk="more">Otwórz kolejną (${COL.packs})</button>`:''}<button class="act pb alt" data-pk="deck">Zbuduj talię</button><button class="link" data-pk="menu">Wróć do menu</button>`;
+    $('#pkHint').textContent=PK.cards.some(x=>CARD[x].rar===3)?'Legendarna karta! Gratulacje!':'Wszystkie karty trafiły do kolekcji.';
+  }
+  return true;
+}
+/* ---------- nowe otwieranie paczki: cięcie nożyczkami, wysunięcie stosu, karty po jednej ---------- */
+function packSvg(region,uid){
+  const W=200,r=REG[region],pc=PACKCOL[region]||'#5aaec2';
+  let crimpTop='M0,12';for(let x=0;x<W;x+=8)crimpTop+=` L${x+4},${x%16?5:3} L${x+8},12`;
+  let crimpBot='';for(let x=W;x>0;x-=8)crimpBot+=` L${x-4},${x%16?295:297} L${x-8},288`;
+  const outline=`${crimpTop} L${W},12 Q${W+5},150 ${W},288${crimpBot} Q-5,150 0,12 Z`;
+  const ridge=(y0,h)=>Array.from({length:W/4},(_,i)=>`<rect x="${i*4}" y="${y0}" width="2" height="${h}" fill="rgba(0,0,0,.18)"/>`).join('');
+  return `<svg viewBox="-6 -2 212 304" class="opsvg" overflow="visible" aria-hidden="true"><defs>
+    <linearGradient id="oh${uid}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".14" stop-color="#fff" stop-opacity=".38"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset=".86" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="ov${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="os${uid}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="oc${uid}"><path d="${outline}"/></clipPath></defs>
+   <g clip-path="url(#oc${uid})">
+    <rect x="-6" y="0" width="212" height="304" fill="${pc}"/><rect x="-6" y="0" width="212" height="304" fill="url(#oh${uid})"/><rect x="-6" y="0" width="212" height="304" fill="url(#ov${uid})"/>
+    ${ridge(0,14)}${ridge(276,24)}
+    <text x="12" y="27" class="bagtxt sm">✂ TNIJ TUTAJ</text>
+    <path d="M20,70 L60,130 M150,60 L178,120 M30,240 L70,200 M140,250 L180,215" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+    <image href="${ART.logo}" x="${W/2-66}" y="42" width="132" height="50" style="image-rendering:pixelated"/>
+    <rect x="23" y="96" width="154" height="104" fill="#05080c"/>
+    <image href="${ART[PACKART[region]]||''}" x="25" y="98" width="150" height="100" preserveAspectRatio="none" style="image-rendering:pixelated"/>
+    <text x="${W/2+1.5}" y="228" class="bagtxt nm sh">${r.ico} ${r.n}</text><text x="${W/2}" y="226.5" class="bagtxt nm">${r.ico} ${r.n}</text>
+    <rect x="${W/2-34}" y="240" width="68" height="18" rx="2" fill="rgba(0,0,0,.4)"/><text x="${W/2}" y="253" class="bagtxt sm c">5 KART</text>
+    <rect class="bagshine" x="-80" y="-10" width="60" height="320" fill="url(#os${uid})" transform="skewX(-18)"/>
+   </g><path d="${outline}" fill="none" stroke="#05080c" stroke-width="2.5"/></svg>`;
+}
+const CUTY=11.6; // cut line position, % of the pack height
+function openPack(region){
+  if(COL.packs<=0)return;
+  const cards=rollPack(region).map((id,k)=>({id,k})).sort((x,y)=>CARD[x.id].rar-CARD[y.id].rar||x.k-y.k).map(x=>x.id);
+  const seen=new Set(),fresh=cards.map(id=>{const f=!COL.owned[id]&&!seen.has(id);seen.add(id);return f});
+  COL.packs--;cards.forEach(id=>{COL.owned[id]=(COL.owned[id]||0)+1});saveCol();
+  if(!BACKURI){const m=(document.getElementById('assets')||{}).textContent||'';const mm=m.match(/--back-fish:url\(([^)]+)\)/);BACKURI=mm?mm[1]:''}
+  $('#packs').classList.add('opening');
+  $('#packsBody').innerHTML=`<div class="op" id="op">
+    <div class="opstage" id="opStage">
+      <div class="opstack" id="opStack">${cards.map((id,i)=>`<div class="sb" style="--r:${(i-2)*2.5}deg;--dx:${(i-2)*3}px;--dy:${-i*2}px">${`<div class="cback k-${CARD[id].type}"></div>`}</div>`).join('')}</div>
+      <div class="oppack" id="opPack" role="button" tabindex="0" aria-label="Paczka ${REG[region].n}. Złap górny róg i przeciągnij w prawo, żeby oderwać pasek.">${tearPackSvg(region)}</div>
+    </div>
+    <div class="oprow" id="opRow">${cards.map((_,i)=>`<div class="oprc" data-oprc="${i}"></div>`).join('')}</div>
+    <p class="pkhint" id="pkHint">Złap paczkę za górny róg i oderwij pasek w prawo.</p>
+    <div class="btns" id="opBtns"><button class="act pb alt" data-pk="all">Otwórz wszystko</button></div>
+  </div>`;
+  PK={cards,fresh,region,stage:'cut',prog:0,cur:0,busy:false,flipped:false,el:null};
+  $('#opStage').animate([{transform:'scale(.55) translateY(12%)',opacity:0},{transform:'scale(1.04)',opacity:1,offset:.7},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.9,.3,1)'});
+  if(!BACKURI){const m=(document.getElementById('assets')||{}).textContent||'';const mm=m.match(/--back-fish:url\(([^)]+)\)/);BACKURI=mm?mm[1]:''}
+  TEAR.front=0;TEAR.s=1;TEAR.lift=0;setupTear2();renderTear();
+}
+function setCut(t){
+  PK.prog=Math.max(0,Math.min(1,t));const p=PK.prog;
+  $('#opCut').style.width=(p*96)+'%';$('#opSc').style.left=(2+p*96)+'%';
+  $('#opPct').textContent=Math.round((1-p)*100)+'%';
+  $('#opStrip').style.transform=`translateY(${-p*2}%) rotate(${-p*6}deg)`;
+}
+function setupCut(){
+  const pk=$('#opPack');let drag=null;
+  pk.addEventListener('pointerdown',e=>{if(!PK||PK.stage!=='cut')return;drag={x:e.clientX};pk.setPointerCapture(e.pointerId);pk.classList.add('cutting')});
+  pk.addEventListener('pointermove',e=>{
+    if(!drag||!PK||PK.stage!=='cut')return;
+    const r=pk.getBoundingClientRect(),px=(e.clientX-r.left)/r.width;
+    const nt=Math.max(PK.prog,Math.min(px+.03,PK.prog+.07));
+    if(nt>PK.prog){
+      if(Math.random()<.6)sfx('tear');setCut(nt);
+      const sc=$('#opSc').getBoundingClientRect();
+      if(Math.random()<.5)particles(sc.left+sc.width/2,sc.top+sc.height/2,['#ffffff','#ffe14a','#fff6c0'],2,18);
+    }
+    if(PK.prog>=.985){drag=null;ripStrip()}
+  });
+  const end=()=>{drag=null;pk.classList.remove('cutting')};
+  pk.addEventListener('pointerup',end);pk.addEventListener('pointercancel',end);
+  pk.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAll()}});
+}
+async function ripStrip(){
+  if(!PK||PK.stage!=='cut')return;PK.stage='rip';setCut(1);sfx('rip');
+  const st=$('#opStrip'),pk=$('#opPack'),r=pk.getBoundingClientRect();
+  $('#opSc').style.opacity=0;$('#opPct').classList.add('gone');pk.classList.add('ripped');
+  st.animate([{transform:'translateY(-2%) rotate(-6deg)'},{transform:'translate(35%,-90%) rotate(-28deg)',opacity:1,offset:.5},{transform:'translate(70%,-160%) rotate(-55deg)',opacity:0}],{duration:750,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'});
+  particles(r.left+r.width/2,r.top+r.height*CUTY/100,['#ffffff','#ffe14a','#bfefff'],26,90);
+  pkQuake(9);
+  await sleep(380);
+  // the pack body drops away and the stack of cards rises out of it
+  pk.animate([{transform:'rotate(-3deg)'},{transform:'translateY(6%) rotate(-2deg)',offset:.2},{transform:'translateY(130%) rotate(8deg)',opacity:.2}],{duration:720,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'});
+  const stk=$('#opStack');stk.classList.add('on');
+  stk.animate([{transform:'translate(-50%,-20%) scale(.82)',opacity:0},{transform:'translate(-50%,-62%) scale(1.04)',opacity:1,offset:.6},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:760,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+  sfx('eject');
+  await sleep(780);
+  pk.style.display='none';PK.stage='cards';$('#op').classList.add('cards');nextCard();
+}
+function nextCard(){
+  if(!PK)return;
+  const stk=$('#opStack'),left=PK.cards.length-PK.cur;
+  [...stk.children].forEach((el,k)=>el.style.display=k<left?'':'none');
+  if(PK.cur>=PK.cards.length){finishPack();return}
+  const i=PK.cur,id=PK.cards[i],c=CARD[id];
+  document.querySelectorAll('.opcard').forEach(x=>x.remove());
+  const el=document.createElement('div');el.className='opcard pslot';el.dataset.opcard=i;el.innerHTML=`<div class="cback k-${c.type}"></div>`;
+  $('#opStage').appendChild(el);PK.el=el;PK.flipped=false;
+  [...stk.children][left-1].style.display='none';
+  track(el.animate([{transform:'translate(-50%,-50%) scale(.86)'},{transform:'translate(-50%,-56%) scale(1.06)',offset:.55},{transform:'translate(-50%,-50%) scale(1)'}],{duration:240,easing:'cubic-bezier(.2,.8,.3,1)'}));
+  $('#pkHint').textContent=`Dotknij karty, żeby ją odwrócić (${i+1}/${PK.cards.length}).`;
+}
+function waitP(ms){return new Promise(r=>{if(!PK||PK.hurry){r();return}let t;const done=()=>{clearTimeout(t);PK&&PK.waits&&PK.waits.delete(done);r()};t=setTimeout(done,ms);(PK.waits||(PK.waits=new Set())).add(done)})}
+function track(a){if(!PK)return a;(PK.anims||(PK.anims=[])).push(a);a.addEventListener('finish',()=>{if(PK&&PK.anims)PK.anims=PK.anims.filter(x=>x!==a)});if(PK.hurry)try{a.finish()}catch(e){}return a}
+function hurry(){if(!PK)return;PK.hurry=true;(PK.anims||[]).slice().forEach(a=>{try{a.finish()}catch(e){}});[...(PK.waits||[])].forEach(f=>f())}
+function tapCard(){
+  if(!PK)return;
+  if(PK.stage!=='cards'&&PK.stage!=='rip')return;
+  PK.queue=Math.min(12,(PK.queue||0)+1);
+  if(PK.stage==='rip'||PK.busy||PK.running)hurry();
+  if(PK.stage==='cards')runQueue();
+}
+async function runQueue(){
+  if(!PK||PK.running)return;PK.running=true;
+  while(PK&&PK.stage==='cards'&&PK.queue>0){
+    PK.queue--;PK.hurry=PK.queue>0||!!PK.auto;
+    if(PK.flipped)await stashCard();else await revealCard();
+  }
+  if(PK){PK.running=false;PK.hurry=false}
+}
+async function revealCard(){
+  if(!PK||PK.busy||PK.flipped||!PK.el)return;PK.busy=true;
+  const el=PK.el,i=PK.cur,id=PK.cards[i],c=CARD[id],R0=el.getBoundingClientRect(),cx=R0.left+R0.width/2,cy=R0.top+R0.height/2;
+  let dim=null,rays=null;
+  if(c.rar===2){el.classList.add('charge2');sfx('charge2');particles(cx,cy,['#9fd0ff'],6,30,true);await waitP(520);el.classList.remove('charge2')}
+  else if(c.rar===3){
+    dim=fxLayer('pkdim');dim.style.setProperty('--x',cx+'px');dim.style.setProperty('--y',cy+'px');
+    rays=fxLayer('pkrays');rays.style.cssText=`left:${cx}px;top:${cy}px`;
+    requestAnimationFrame(()=>{dim.classList.add('on');rays.classList.add('on')});
+    el.classList.add('charge3','lifted');sfx('charge3');
+    for(let k=0;k<6;k++)setTimeout(()=>particles(cx,cy,['#ffe14a','#fff6a8'],4,40+k*8,true),k*200);
+    await waitP(1350);el.classList.remove('charge3');sfx('boom3');fxLayer('pkflash').addEventListener('animationend',e=>e.target.remove());
+  }
+  el.innerHTML=cardHtml(c,-1)+(PK.fresh[i]?'<span class="newtag">NOWA!</span>':'');
+  el.classList.add('flipped','fr'+c.rar);PK.flipped=true;
+  if(c.rar===1){sfx('flip1');particles(cx,cy,['#fff','#ffe6a0'],10,60)}
+  else if(c.rar===2){sfx('burst2');ringAt(cx,cy,'#7fc0ff',R0.width*2.4,600);particles(cx,cy,['#5f9fe0','#bfe0ff','#ffffff'],30,110);pkQuake(6);
+    const t=fxLayer('pklabel r2','RZADKA!');t.style.cssText=`left:${cx}px;top:${R0.top}px`;setTimeout(()=>t.remove(),1300)}
+  else{
+    el.classList.add('legend');ringAt(cx,cy,'#ffe14a',R0.width*3.6,800);setTimeout(()=>ringAt(cx,cy,'#ffffff',R0.width*5,1000),140);
+    particles(cx,cy,['#ffc21a','#fff6a8','#ffffff','#ff9f43'],80,220);setTimeout(()=>particles(cx,cy,['#ffc21a','#fff6a8'],40,160,true),250);
+    pkQuake(14);const t=fxLayer('pklabel r3','LEGENDARNA!');t.style.cssText=`left:${cx}px;top:${R0.top-10}px`;setTimeout(()=>t.remove(),2200);
+    setTimeout(()=>{dim&&dim.classList.remove('on');rays&&rays.classList.add('fade')},1500);
+    setTimeout(()=>{dim&&dim.remove();rays&&rays.remove();el.classList.remove('lifted')},2300);
+  }
+  $('#pkHint').textContent=PK.cur+1<PK.cards.length?'Dotknij jeszcze raz, żeby odłożyć kartę i wziąć następną.':'Dotknij, żeby zakończyć.';
+  await waitP([0,250,450,900][c.rar]);PK.busy=false;
+}
+async function stashCard(){
+  if(!PK||PK.busy||!PK.flipped||!PK.el)return;PK.busy=true;hidePreview();
+  const el=PK.el,i=PK.cur,id=PK.cards[i],c=CARD[id],slot=document.querySelector(`[data-oprc="${i}"]`);
+  const a=el.getBoundingClientRect(),b=slot.getBoundingClientRect();
+  const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2),s=b.width/a.width;
+  sfx('eject');
+  await track(el.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(${s}) rotate(${(Math.random()*10-5).toFixed(1)}deg)`}],{duration:260,easing:'cubic-bezier(.5,0,.4,1)',fill:'forwards'})).finished;
+  el.remove();slot.innerHTML=cardHtml(c,-1)+(PK.fresh[i]?'<span class="newtag">NOWA!</span>':'');slot.dataset.card=id;slot.classList.add('got','fr'+c.rar);
+  PK.cur++;PK.el=null;PK.busy=false;nextCard();
+}
+function finishPack(){
+  PK.stage='done';$('#opStack').style.display='none';$('#op').classList.add('done');
+  const legend=PK.cards.some(x=>CARD[x].rar===3),nw=PK.fresh.filter(Boolean).length;
+  $('#pkHint').textContent=(legend?'Legendarna karta! ':'')+(nw?`Nowych kart w kolekcji: ${nw}.`:'Wszystkie karty trafiły do kolekcji.');
+  $('#opBtns').innerHTML=`${COL.packs?`<button class="act pb" data-pk="more">Otwórz kolejną (${COL.packs})</button>`:''}<button class="act pb alt" data-pk="deck">Zbuduj talię</button><button class="link" data-pk="menu">Wróć do menu</button>`;
+}
+async function openAll(){
+  if(!PK)return;PK.auto=true;
+  if(PK.stage==='cut'){$('#tpHint').style.display='none';for(let t=TEAR.front;t<.72;t+=.06){TEAR.front=t;TEAR.s+=(-.9-TEAR.s)*.3;TEAR.lift+=(10-TEAR.lift)*.3;renderTear();if(Math.random()<.5)sfx('tear');await sleep(14)}finishTear({x:6,y:-8})}
+  PK.queue=12;if(PK.stage==='rip')hurry();if(PK.stage==='cards')runQueue();
+}
+async function packsClick(e){
+  const rg=e.target.closest('[data-reg]');if(rg&&!rg.disabled){openPack(rg.dataset.reg);return}
+  const oc=e.target.closest('[data-opcard],#opStage');if(oc&&PK&&(PK.stage==='cards'||PK.stage==='rip')){tapCard();return}
+  const a=e.target.closest('[data-pk]');if(!a)return;
+  const k=a.dataset.pk;
+  if(k==='buy'){if(buyPack())renderPackPick();return}
+  if(k==='all')openAll();
+  if(k==='more'){$('#packs').classList.remove('opening');renderPackPick()}
+  if(k==='deck'){$('#packs').classList.remove('opening');openBuilder()}
+  if(k==='menu'){$('#packs').classList.remove('opening');$('#packs').classList.add('hidden');toMenu()}
+}
+
+/* ---------- odrywanie paska: chwyć za róg i ciągnij; oderwany kawałek podąża za palcem ---------- */
+function tearPackSvg(region){
+  const W=200,r=REG[region],pc=PACKCOL[region]||'#5aaec2',rnd=(a,b)=>a+Math.random()*(b-a);
+  const TY=[];let y=33;for(let x=0;x<=W;x+=4){y=Math.max(29,Math.min(37,y+Math.round(rnd(-2.4,2.4))));TY.push(y)}
+  TEAR.TY=TY;
+  let crimpTop='M0,12';for(let x=0;x<W;x+=8)crimpTop+=` L${x+4},${x%16?5:3} L${x+8},12`;
+  let crimpBot='';for(let x=W;x>0;x-=8)crimpBot+=` L${x-4},${x%16?295:297} L${x-8},288`;
+  const outline=`${crimpTop} L${W},12 Q${W+5},150 ${W},288${crimpBot} Q-5,150 0,12 Z`;
+  let jag=`M0,${TY[0]}`;TY.forEach((v,i)=>{if(i)jag+=` L${i*4},${v}`});
+  const above=`M-10,-10 L${W+10},-10 L${W+10},${TY[TY.length-1]} `+TY.map((v,i)=>`L${(TY.length-1-i)*4},${TY[TY.length-1-i]}`).join(' ')+` L-10,${TY[0]} Z`;
+  const below=`M-10,${TY[0]} `+TY.map((v,i)=>`L${i*4},${v}`).join(' ')+` L${W+10},${TY[TY.length-1]} L${W+10},320 L-10,320 Z`;
+  const foil=dy=>`<path d="M0,${TY[0]+dy} `+TY.map((v,i)=>`L${i*4},${v+dy}`).join(' ')+`" fill="none" stroke="#f4f8fc" stroke-width="1.3" stroke-linejoin="round" opacity=".95"/>`;
+  const ridge=(y0,h)=>Array.from({length:W/4},(_,i)=>`<rect x="${i*4}" y="${y0}" width="2" height="${h}" fill="rgba(0,0,0,.18)"/>`).join('');
+  return `<svg viewBox="-6 -2 212 304" class="opsvg tearsvg" overflow="visible" aria-hidden="true"><defs>
+    <linearGradient id="tph" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".14" stop-color="#fff" stop-opacity=".38"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset=".86" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="tpv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="tps" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="tpin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05080c"/><stop offset="1" stop-color="#1a2230"/></linearGradient>
+    <linearGradient id="tpback" x1="0" x2="1"><stop offset="0" stop-color="#b8c4d0"/><stop offset=".5" stop-color="#f4f8fc"/><stop offset="1" stop-color="#9aa8b8"/></linearGradient>
+    <clipPath id="tpo"><path d="${outline}"/></clipPath>
+    <clipPath id="tpa"><path d="${above}"/></clipPath>
+    <clipPath id="tpb"><path d="${below}"/></clipPath>
+    <clipPath id="tpf"><rect id="tpfr" x="-12" y="-40" width="0" height="90"/></clipPath>
+    <clipPath id="tpr"><rect id="tprr" x="0" y="-40" width="${W+20}" height="90"/></clipPath>
+    <g id="tpart"><g clip-path="url(#tpo)">
+      <rect x="-6" y="0" width="212" height="304" fill="${pc}"/><rect x="-6" y="0" width="212" height="304" fill="url(#tph)"/><rect x="-6" y="0" width="212" height="304" fill="url(#tpv)"/>
+      ${ridge(0,14)}${ridge(276,24)}
+      <rect x="0" y="16" width="${W}" height="2" fill="rgba(255,255,255,.35)"/>
+      <path d="M20,70 L60,130 M150,60 L178,120 M30,240 L70,200 M140,250 L180,215" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+      <image href="${ART.logo}" x="${W/2-66}" y="42" width="132" height="50" style="image-rendering:pixelated"/>
+      <rect x="23" y="96" width="154" height="104" fill="#05080c"/>
+      <image href="${ART[PACKART[region]]||''}" x="25" y="98" width="150" height="100" preserveAspectRatio="none" style="image-rendering:pixelated"/>
+      <text x="${W/2+1.5}" y="228" class="bagtxt nm sh">${r.ico} ${r.n}</text><text x="${W/2}" y="226.5" class="bagtxt nm">${r.ico} ${r.n}</text>
+      <rect x="${W/2-34}" y="240" width="68" height="18" rx="2" fill="rgba(0,0,0,.4)"/><text x="${W/2}" y="253" class="bagtxt sm c">5 KART</text>
+      <rect class="bagshine" x="-80" y="-10" width="60" height="320" fill="url(#tps)" transform="skewX(-18)"/>
+    </g><path d="${outline}" fill="none" stroke="#05080c" stroke-width="2.5"/></g>
+   </defs>
+   <g id="tpRestFull" clip-path="url(#tpr)"><use href="#tpart"/></g>
+   <g clip-path="url(#tpb)"><use href="#tpart"/></g>
+   <g clip-path="url(#tpf)"><g clip-path="url(#tpo)"><path d="M0,${TY[0]} `+TY.map((v,i)=>`L${i*4},${v}`).join(' ')+` L${W},${TY[TY.length-1]+3.2} `+TY.slice().reverse().map((v,i)=>`L${(TY.length-1-i)*4},${v+3.2}`).join(' ')+` Z" fill="url(#tpin)"/></g>${foil(1.6)}<path d="${jag}" fill="none" stroke="#05080c" stroke-width="1" opacity=".7"/></g>
+   <g id="tpRest" clip-path="url(#tpr)"><g clip-path="url(#tpa)"><use href="#tpart"/></g></g>
+   <g id="tpFlap"><g id="tpFlapArt" clip-path="url(#tpf)"><g clip-path="url(#tpa)"><use href="#tpart"/><rect id="tpBack" x="-6" y="-2" width="212" height="40" fill="url(#tpback)" opacity="0"/><rect id="tpShade" x="-6" y="-2" width="212" height="40" fill="#000" opacity="0"/></g>${foil(-.6)}<path d="${jag}" fill="none" stroke="#05080c" stroke-width="1" opacity=".7"/></g></g>
+   <g id="tpFlapBack" style="display:none"><path id="tpBackPath" fill="url(#tpback)" stroke="#05080c" stroke-width="1.6" stroke-linejoin="round"/><path id="tpBackShade" fill="#000" opacity="0"/><path id="tpBackFr" fill="none" stroke="#fff" stroke-width="1.4" opacity=".8"/></g>
+   <g class="tphint" id="tpHint"><circle cx="6" cy="18" r="9" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="6" cy="18" r="3.5" fill="#fff"/><path d="M22,10 L44,10 M38,4 L44,10 L38,16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg>`;
+}
+const TEAR={TY:[],front:0,s:1,lift:0,grab:false};
+function tyAt(x){const T=TEAR.TY;return T[Math.max(0,Math.min(T.length-1,Math.round(x/4)))]}
+function renderTear(){
+  const W=200,fx=TEAR.front*W,fy=tyAt(fx);
+  $('#tpfr').setAttribute('width',fx+12);$('#tprr').setAttribute('x',fx);$('#tprr').setAttribute('width',W+20-fx);
+  placeFlap(fx,fy,0,0,0);
+  const done=TEAR.front>=.999;$('#tpRest').style.display=done?'none':'';$('#tpRestFull').style.display=done?'none':'';
+}
+function backPathD(fx){
+  // outline of the torn piece, mirrored around the tear front (we see the inside of the foil)
+  const T=TEAR.TY,n=Math.max(1,Math.round(fx/4));let top=[],bot=[];
+  for(let x=0;x<=fx+.1;x+=8)top.push([2*fx-x,(x/8)%2?5:11]);
+  for(let i=Math.min(n,T.length-1);i>=0;i--)bot.push([2*fx-i*4,T[i]]);
+  top.sort((p,q)=>p[0]-q[0]);bot.sort((p,q)=>q[0]-p[0]);
+  const pts=[...top,...bot];
+  return {d:'M'+pts.map(p=>p[0].toFixed(1)+','+p[1]).join(' L')+' Z',fr:'M'+bot.map(p=>p[0].toFixed(1)+','+(p[1]-1)).join(' L')};
+}
+function placeFlap(fx,fy,tx,ty,spin){
+  const art=$('#tpFlapArt'),bk=$('#tpFlapBack'),s=TEAR.s;
+  if(s>=0){
+    art.style.display='';bk.style.display='none';
+    $('#tpFlap').setAttribute('transform',`translate(${(tx+fx).toFixed(1)} ${(ty+fy).toFixed(1)}) rotate(${(TEAR.lift+spin).toFixed(1)}) scale(${Math.max(.04,s).toFixed(3)} 1) translate(${(-fx).toFixed(1)} ${-fy})`);
+    $('#tpBack').setAttribute('opacity',0);$('#tpShade').setAttribute('opacity',((1-s)*.5).toFixed(2));
+  }else{
+    art.style.display='none';bk.style.display='';
+    if(bk.dataset.fx!==fx.toFixed(1)){const b=backPathD(fx);$('#tpBackPath').setAttribute('d',b.d);$('#tpBackShade').setAttribute('d',b.d);$('#tpBackFr').setAttribute('d',b.fr);bk.dataset.fx=fx.toFixed(1)}
+    $('#tpFlap').setAttribute('transform','');
+    bk.setAttribute('transform',`translate(${(tx+fx).toFixed(1)} ${(ty+fy).toFixed(1)}) rotate(${(-TEAR.lift+spin).toFixed(1)}) scale(${Math.max(.04,-s).toFixed(3)} 1) translate(${(-fx).toFixed(1)} ${-fy})`);
+    $('#tpBackShade').setAttribute('opacity',((1+s)*.45).toFixed(2));
+  }
+}
+// the flap folds around the vertical tear front: s=1 flat, s=0 edge-on, s=-1 folded back over the strip
+function flapTf(fx,fy,tx,ty,spin){
+  const s=Math.abs(TEAR.s)<.04?(TEAR.s<0?-.04:.04):TEAR.s,R=(s>=0?1:-1)*TEAR.lift+spin;
+  return `translate(${(tx+fx).toFixed(1)} ${(ty+fy).toFixed(1)}) rotate(${R.toFixed(1)}) scale(${s.toFixed(3)} 1) translate(${(-fx).toFixed(1)} ${-fy})`;
+}
+function svgPt(svg,cx,cy){const p=svg.createSVGPoint();p.x=cx;p.y=cy;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function setupTear2(){
+  const pk=$('#opPack'),svg=pk.querySelector('svg');let drag=null;
+  pk.addEventListener('pointerdown',e=>{
+    if(!PK||PK.stage!=='cut')return;
+    const q=svgPt(svg,e.clientX,e.clientY);
+    if(q.y>70)return;                     // grab the top strip, not the middle of the pack
+    drag={vx:0,vy:0,lx:q.x,ly:q.y,lt:performance.now()};TEAR.grab=true;pk.setPointerCapture(e.pointerId);pk.classList.add('cutting');
+    $('#tpHint').style.display='none';sfx('tear');
+  });
+  pk.addEventListener('pointermove',e=>{
+    if(!drag||!PK||PK.stage!=='cut')return;
+    const q=svgPt(svg,e.clientX,e.clientY),now=performance.now(),dt=Math.max(8,now-drag.lt);
+    drag.vx=(q.x-drag.lx)/dt*16;drag.vy=(q.y-drag.ly)/dt*16;drag.lx=q.x;drag.ly=q.y;drag.lt=now;
+    // the tear front advances with the hand, a little at a time (paper resists)
+    const want=Math.max(0,Math.min(1,(q.x-6)/200*.8));
+    const nf=Math.max(TEAR.front,Math.min(want,TEAR.front+.04));
+    if(nf>TEAR.front+.004){if(Math.random()<.55)sfx('tear');
+      if(Math.random()<.35){const sp=svg.getScreenCTM(),pt=svg.createSVGPoint();pt.x=nf*200;pt.y=tyAt(nf*200);const s=pt.matrixTransform(sp);particles(s.x,s.y,['#ffffff','#e8eef4'],2,16)}}
+    TEAR.front=nf;
+    // the torn flap points from the tear front towards the hand
+    const fx=TEAR.front*200,fy=tyAt(fx),dx=q.x-fx,dy=Math.min(q.y-fy,0);
+    const ts=Math.max(-1,Math.min(1,-dx/Math.max(10,fx*.35)));
+    TEAR.s+=(ts-TEAR.s)*.5;
+    TEAR.lift+=(Math.min(18,Math.max(0,-Math.atan2(dy,Math.abs(dx)+30)*180/Math.PI*.4))-TEAR.lift)*.5;
+    renderTear();
+    if(TEAR.front>=.72){const v={x:drag.vx,y:drag.vy};drag=null;finishTear(v)}
+  });
+  const end=()=>{if(!drag)return;drag=null;TEAR.grab=false;pk.classList.remove('cutting');
+    if(PK&&PK.stage==='cut'){ // let go: the flap drops back a bit
+      const l0=TEAR.lift,t0=performance.now();(function back(n){const k=Math.min(1,(n-t0)/260);TEAR.lift=l0*(1-k*.7);renderTear();if(k<1&&!TEAR.grab&&PK&&PK.stage==='cut')requestAnimationFrame(back)})(t0)}};
+  pk.addEventListener('pointerup',end);pk.addEventListener('pointercancel',end);
+  pk.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAll()}});
+}
+async function finishTear(v){
+  if(!PK||PK.stage!=='cut')return;PK.stage='rip';sfx('rip');
+  // the rest of the strip rips off in one quick pull
+  for(let t=TEAR.front;t<1;t=Math.min(1,t+.07)){TEAR.front=t;TEAR.s+=(-1-TEAR.s)*.35;renderTear();await waitP(14);if(t>=1)break}
+  TEAR.front=1;renderTear();
+  const pk=$('#opPack'),svg=pk.querySelector('svg'),flap=$('#tpFlap');
+  pk.classList.remove('cutting');pk.classList.add('ripped');
+  // detached flap: keeps the throw velocity, spins and falls with gravity
+  let x=0,y=0,vx=Math.max(5,((v&&v.x)||5)*1.3),vy=Math.min(((v&&v.y)||-6)*1.2,-8),spin=0,va=-(1.2+Math.random()*1.4);
+  const W=200,fy=tyAt(W),t0=performance.now();let last=t0;
+  const sp=svg.getScreenCTM(),pt=svg.createSVGPoint();pt.x=W;pt.y=fy;const sc=pt.matrixTransform(sp);
+  particles(sc.x,sc.y,['#ffffff','#e8eef4','#ffe14a'],24,70);pkQuake(7);
+  flap.style.transition='opacity .5s';const bkg=$('#tpFlapBack');bkg.style.transition='opacity .5s';
+  (function fly(now){const dt=Math.min(32,now-last)/16;last=now;
+    vy+=.32*dt;x+=vx*dt;y+=vy*dt;spin+=va*dt;va*=.99;TEAR.s+=(-1-TEAR.s)*.08*dt;
+    placeFlap(W,fy,x,y,spin);
+    if(now-t0<1100&&y>-700)requestAnimationFrame(fly);else{flap.style.display='none';bkg.style.display='none'}})(t0);
+  // the pack pops a little as the seal breaks, the cards peek out
+  track(pk.animate([{transform:'rotate(-3deg)'},{transform:'rotate(-1deg) translateY(-2%) scale(1.02)',offset:.35},{transform:'rotate(-3deg)'}],{duration:420,easing:'ease-out'}));
+  await waitP(420);
+  track(pk.animate([{transform:'rotate(-3deg)'},{transform:'translateY(4%) rotate(-2deg)',offset:.2},{transform:'translateY(160%) rotate(6deg)'}],{duration:640,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'}));
+  const stk=$('#opStack');stk.classList.add('on');
+  track(stk.animate([{transform:'translate(-50%,-20%) scale(.82)',opacity:0},{transform:'translate(-50%,-62%) scale(1.04)',opacity:1,offset:.6},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:760,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'}));
+  sfx('eject');
+  await waitP(560);
+  pk.style.display='none';PK.stage='cards';$('#op').classList.add('cards');nextCard();
+  if(PK.queue>0)runQueue();
+}
+
+/* ================= gra online: gospodarz trzyma stan gry, obie strony odtwarzają te same ruchy ================= */
+let MODE={kind:'cpu'};
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NET={tx:null,peer:null,role:null,q:[],pumping:false,guestDeck:null,guestName:'',mull:[false,false],code:'',last:0};
+const LOCALNET=location.hash==='#lokal';
+const nick=()=>{try{return localStorage.getItem('fishezz-nick')||'Wędkarz'}catch(e){return'Wędkarz'}};
+const setNick=v=>{try{localStorage.setItem('fishezz-nick',v)}catch(e){}};
+const genCode=()=>Array.from({length:5},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
+function loadPeer(){return new Promise((res,rej)=>{if(window.Peer)return res();const s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js';s.onload=res;s.onerror=()=>rej(new Error('Nie udało się wczytać modułu online. Sprawdź połączenie z internetem.'));document.head.appendChild(s)})}
+function txPeer(c){return{send:o=>{try{c.send(o)}catch(e){}},onData:cb=>c.on('data',cb),onClose:cb=>c.on('close',cb),close:()=>{try{c.close()}catch(e){}}}}
+function txLocal(code,role){const bc=new BroadcastChannel('fishezz2-'+code);let closeCb=null;
+  return{send:o=>bc.postMessage({from:role,o}),onData:cb=>{bc.onmessage=e=>{if(e.data.from!==role){if(e.data.o&&e.data.o.t==='bye'&&closeCb)closeCb();cb(e.data.o)}}},onClose:cb=>{closeCb=cb},close:()=>bc.close()}}
+function openOnline(){
+  const v=deckCheck();
+  if(!v.ok){openBuilder('Najpierw popraw talię: '+v.msg);return}
+  $('#start').classList.add('hidden');onlShow('menu');$('#online').classList.remove('hidden');
+}
+function onlShow(st,x){
+  const b=$('#onlBody');
+  if(st==='menu')b.innerHTML=`<label class="onlnick">Twoje imię <input id="onlNick" maxlength="14" value="${escH(nick())}" autocomplete="off"></label>
+    <button class="act pb" id="onlHost">Stwórz pokój</button>
+    <div class="onljoin"><input id="onlCode" maxlength="5" placeholder="KOD" autocomplete="off" autocapitalize="characters" aria-label="Kod pokoju"><button class="act pb alt" id="onlJoin">Dołącz</button></div>`;
+  if(st==='wait')b.innerHTML=`<p>Podaj znajomemu ten kod:</p><div class="onlcode">${x}</div><p class="muted">Czekam, aż rywal dołączy…</p>`;
+  if(st==='conn')b.innerHTML=`<p>Łączę z pokojem <b>${escH(x)}</b>…</p>`;
+  if(st==='err')b.innerHTML=`<p class="warn">${escH(x)}</p><button class="act pb alt" id="onlRetry">Spróbuj ponownie</button>`;
+}
+function onlErr(t){netLeave();onlShow('err',t)}
+function readNick(){const i=$('#onlNick');if(i){const v=i.value.trim().slice(0,14)||'Wędkarz';setNick(v)}}
+async function hostRoom(){
+  readNick();netLeave();NET.role='host';NET.code=genCode();
+  if(LOCALNET){NET.tx=txLocal(NET.code,'host');NET.tx.onData(onNet);NET.tx.onClose(()=>netLost('Rywal wyszedł z gry.'));onlShow('wait',NET.code);return}
+  onlShow('conn',NET.code);
+  try{await loadPeer()}catch(e){onlErr(e.message);return}
+  const peer=new Peer('fishezz2-'+NET.code.toLowerCase());NET.peer=peer;
+  peer.on('open',()=>onlShow('wait',NET.code));
+  peer.on('error',e=>onlErr(e.type==='unavailable-id'?'Ten kod jest zajęty. Spróbuj jeszcze raz.':'Błąd połączenia ('+e.type+').'));
+  peer.on('connection',c=>{if(NET.tx){c.close();return}c.on('open',()=>{NET.tx=txPeer(c);NET.tx.onData(onNet);NET.tx.onClose(()=>netLost('Połączenie z rywalem zostało przerwane.'))})});
+}
+async function joinRoom(code){
+  readNick();code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(code.length!==5){onlErr('Kod ma 5 znaków, np. K7MPQ.');return}
+  netLeave();NET.role='guest';NET.code=code;onlShow('conn',code);
+  const hello=()=>NET.tx.send({t:'hello',deck:playDeck(),name:nick(),v:2});
+  if(LOCALNET){NET.tx=txLocal(code,'guest');NET.tx.onData(onNet);NET.tx.onClose(()=>netLost('Rywal wyszedł z gry.'));hello();return}
+  try{await loadPeer()}catch(e){onlErr(e.message);return}
+  const peer=new Peer();NET.peer=peer;
+  const to=setTimeout(()=>{if(!NET.tx)onlErr('Nie udało się połączyć. Sprawdź kod.')},15000);
+  peer.on('error',e=>{clearTimeout(to);onlErr(e.type==='peer-unavailable'?'Nie ma pokoju o takim kodzie.':'Błąd połączenia ('+e.type+').')});
+  peer.on('open',()=>{const c=peer.connect('fishezz2-'+code.toLowerCase(),{reliable:true});
+    c.on('open',()=>{clearTimeout(to);NET.tx=txPeer(c);NET.tx.onData(onNet);NET.tx.onClose(()=>netLost('Połączenie z rywalem zostało przerwane.'));hello()})});
+}
+function netLeave(){
+  if(NET.tx){NET.tx.send({t:'bye'});NET.tx.close()}
+  if(NET.peer){try{NET.peer.destroy()}catch(e){}}
+  Object.assign(NET,{tx:null,peer:null,role:null,q:[],pumping:false,mull:[false,false],last:0});
+}
+function netLost(t){
+  const inGame=G&&G.online&&!G.over;netLeave();
+  if(inGame){G.over=true;render();closeTurnSum();closeCatch();$('#mull').classList.add('hidden');
+    $('#endTxt').textContent='Koniec gry';$('#endSub').textContent=t;$('#reward').textContent='';$('#again').hidden=true;$('#menu').textContent='Wróć do menu';$('#end').classList.remove('hidden')}
+  else if(!$('#online').classList.contains('hidden'))onlShow('err',t);
+}
+function onNet(m){NET.last=Date.now();if(m&&m.t==='ping')return;NET.q.push(m);netPump()}
+setInterval(()=>{if(!NET.tx)return;NET.tx.send({t:'ping'});if(G&&G.online&&!G.over&&NET.last&&Date.now()-NET.last>15000)netLost('Rywal przestał odpowiadać. Połączenie zostało przerwane.')},4000);
+async function netPump(){if(NET.pumping)return;NET.pumping=true;
+  while(NET.q.length){const m=NET.q.shift();try{await netHandle(m)}catch(e){console.error(e)}}
+  NET.pumping=false}
+/* klucze celów: e<gracz><i>, v<gracz>_<i>, n<gracz>_<i> są zależne od strony stołu; f<uid> nie */
+const mk=k=>k&&/^[evn][01]/.test(k)?k[0]+(1-+k[1])+k.slice(2):k;
+const mirrorA=a=>Object.assign({},a,{p:1-a.p,t:mk(a.t)});
+function netExec(a){if(a.k==='start')startTurn(a.p);else execRaw(a)}
+const SNAPK=['turn','n','uid','first','over','win','byTime','guardHit','weather','p'];
+function snap(){const o={};SNAPK.forEach(k=>o[k]=G[k]);return JSON.parse(JSON.stringify(o))}
+function mirrorState(s){s.p=[s.p[1],s.p[0]];if(s.turn>=0)s.turn=1-s.turn;s.first=1-s.first;if(s.win!=null)s.win=1-s.win;
+  s.p.forEach(pl=>pl.board.forEach(f=>{if(f.markBy!=null)f.markBy=1-f.markBy}));return s}
+function applySync(s){const m=mirrorState(s);SNAPK.forEach(k=>G[k]=m[k]);render()}
+async function onlineAct(a){
+  if(NET.role==='guest'){busy=true;UI.sel=null;UI.tgt=null;render();NET.tx.send({t:'req',a});return}
+  return hostExec(a);
+}
+async function hostExec(a){
+  if(a.k==='mull'){const n=mulligan(a.p,a.idx||[]);if(a.p===1)say(n?`Rywal wymienia kart: ${n}.`:'Rywal zostawia karty startowe.');NET.mull[a.p]=true;
+    NET.tx.send({t:'sync',s:snap()});render();await maybeStart();return}
+  NET.tx.send({t:'act',a});await act(()=>netExec(a));if(NET.tx)NET.tx.send({t:'sync',s:snap()});
+}
+async function maybeStart(){
+  if(!(NET.mull[0]&&NET.mull[1]))return;NET.mull=[false,false];
+  const a={k:'start',p:G.first};NET.tx.send({t:'act',a});await act(()=>netExec(a));NET.tx.send({t:'sync',s:snap()});
+}
+function onlineIntro(){return G.first===0?'Zaczynasz! Masz 3 karty i +1 przynętę w pierwszej turze.':'Zaczyna rywal, więc masz 5 kart.'}
+function netStart(){
+  MODE={kind:'online'};['#online','#end','#start','#builder','#packs'].forEach(s=>$(s).classList.add('hidden'));
+  UI.sel=null;UI.tgt=null;UI.info=null;UI.drag=null;busy=false;NET.mull=[false,false];
+  const first=newGame(playDeck(),NET.guestDeck,{human:true});G.online=true;G.oppName=NET.guestName;
+  G.logs=[{h:onlineIntro(),t:-1}];
+  render();NET.tx.send({t:'start',s:snap(),name:nick()});showMull(first);
+}
+function cleanDeck(D){const d=((D&&D.d)||[]).filter(id=>CARD[id]&&CARD[id].type!=='prey').slice(0,DECK_N),pile=((D&&D.pile)||[]).filter(id=>CARD[id]&&CARD[id].type==='prey').slice(0,PILE_N);
+  return d.length&&pile.length?{d,pile,ico:String(D.ico||'🃏').slice(0,8),n:'Talia rywala'}:Object.assign({},STARTERS[0])}
+async function netHandle(m){
+  if(m.t==='hello'&&NET.role==='host'){if(G&&G.online&&!G.over)return;NET.guestDeck=cleanDeck(m.deck);NET.guestName=String(m.name||'Rywal').slice(0,14);netStart();return}
+  if(m.t==='bye'){netLost('Rywal wyszedł z gry.');return}
+  if(NET.role==='guest'){
+    if(m.t==='start'){
+      MODE={kind:'online'};['#online','#end','#start','#builder','#packs'].forEach(s=>$(s).classList.add('hidden'));
+      UI.sel=null;UI.tgt=null;UI.info=null;UI.drag=null;busy=false;
+      newGame(0,0,{human:true});G.online=true;G.oppName=String(m.name||'Rywal').slice(0,14);applySync(m.s);
+      G.logs=[{h:onlineIntro(),t:-1}];
+      render();showMull(G.first);return}
+    if(!G||!G.online)return;
+    if(m.t==='act'){await act(()=>netExec(mirrorA(m.a)));return}
+    if(m.t==='sync'){applySync(m.s);if(!G.over)busy=false;render();if(G.over&&$('#end').classList.contains('hidden'))setTimeout(showEnd,600);return}
+  }
+  if(NET.role==='host'&&m.t==='req'&&G&&G.online){
+    const a=mirrorA(m.a);
+    if(a.k!=='mull'&&(G.turn!==1||busy||G.over)){NET.tx.send({t:'sync',s:snap()});return}
+    await hostExec(a);
+  }
+}
+$('#onlBtn').addEventListener('click',openOnline);
+$('#onlBack').addEventListener('click',()=>{netLeave();toMenu()});
+$('#online').addEventListener('click',e=>{
+  if(e.target.closest('#onlHost'))hostRoom();
+  else if(e.target.closest('#onlJoin'))joinRoom($('#onlCode').value);
+  else if(e.target.closest('#onlRetry'))onlShow('menu');
+});
+$('#online').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='onlCode')joinRoom(e.target.value)});
+window.addEventListener('beforeunload',()=>{if(NET.tx)NET.tx.send({t:'bye'})});
+
+/* ---------- start ---------- */
+$('#go').addEventListener('click',()=>{MODE={kind:'cpu'};tryBegin()});
+$('#again').addEventListener('click',()=>{if(MODE.kind==='online'){if(NET.role==='host'&&NET.tx)netStart();return}tryBegin()});
+$('#menu').addEventListener('click',()=>{if(MODE.kind==='online'){netLeave();MODE={kind:'cpu'}}toMenu()});
+$('#openPack').addEventListener('click',()=>{$('#end').classList.add('hidden');openPacks()});
+toMenu();
 
 </script>
 </body>
