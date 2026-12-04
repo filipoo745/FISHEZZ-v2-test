@@ -1001,9 +1001,26 @@ button.link:hover{color:#ffe14a}
 #bDeckHead{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 #bDeckHead[hidden]{display:none}
 
+.quitbtn{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);right:48px;z-index:96;width:34px;height:34px;border-radius:50%;border:2px solid var(--line,#10343a);background:#7a2318;color:#fff;font:700 16px/1 sans-serif;cursor:pointer;opacity:.85;box-shadow:0 2px 0 #000}
+.quitbtn:hover{opacity:1;background:#a32e1f}
+body.ingame .quitbtn{display:block}
+@media (min-width:1000px){.quitbtn{top:auto;bottom:12px;right:auto;left:12px;width:40px;height:40px;font-size:18px}}
+.backbtn{position:fixed;top:12px;left:12px;z-index:120;font:400 11px/1 'Press Start 2P',monospace;color:#fff;background:#10343a;border:2px solid #05080c;box-shadow:0 3px 0 #05080c;padding:10px 14px;cursor:pointer}
+.backbtn:hover{background:#1a4a52}
+#quit{z-index:400}
+#quit{background:rgba(4,16,28,.85)}
+
+#blk{z-index:390;background:rgba(4,16,28,.82)}
+#blkFish{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+#blkFish .bk{cursor:pointer;border-radius:10px;padding:4px;outline:2px dashed transparent;transition:transform .12s}
+#blkFish .bk:hover,#blkFish .bk:focus{transform:translateY(-4px);outline-color:#ffd34a}
+#blkFish .bk .fish{pointer-events:none}
+#blk .tgtln{display:block;margin-top:6px;color:#ffd34a}
+
 </style>
 </head>
 <body>
+<button class="quitbtn" id="quitBtn" aria-label="Wyjdź z gry" title="Wyjdź z gry">✕</button>
 <button class="sndbtn" id="sndBtn" aria-label="Wycisz dźwięki" title="Dźwięk">🔊</button>
 <div class="rays"></div>
 <div class="bubbles" id="bubbles"></div>
@@ -1056,7 +1073,7 @@ button.link:hover{color:#ffe14a}
   <div class="bbody" id="bBody"></div>
   <label class="btest"><input type="checkbox" id="bAll"> Tryb testowy: wszystkie karty odblokowane</label>
 </div>
-<div class="screen hidden" id="packs"><div class="pbody" id="packsBody"></div></div>
+<div class="screen hidden" id="packs"><button class="backbtn" id="packBack">◂ Wstecz</button><div class="pbody" id="packsBody"></div></div>
 <svg class="arrow" id="arrow"><path id="arrowPath"/><circle id="arrowEnd" r="12"/></svg>
 
 <div class="overlay" id="start">
@@ -1068,6 +1085,7 @@ button.link:hover{color:#ffe14a}
       <li>🎣 <b>Rybki</b> łowisz z własnej kupki: widzisz 2 na wierzchu, płacisz przynętą, maks. 2 połowy na turę.</li>
       <li>🦈 <b>Drapieżniki</b> walczą ze sobą albo <b>zjadają rybki z siatki rywala</b> (atak ≥ opór rybki).</li>
       <li>🛡️ Dopóki rywal ma <b>Strażnika</b>, nie zjesz jego rybki, zanim nie zaatakujesz strażnika w swojej turze.</li>
+      <li>✋ <b>Blok:</b> raz na turę rywala możesz zasłonić atakowanego drapieżnika innym swoim. Blokujący walczy zamiast celu. Nie blokują ryby wystawione w poprzedniej turze ani zamrożone, a Rekina młota nie da się zablokować. Zjadania rybek nie blokujesz.</li>
       <li>🪱 Co turę +1 przynęty (maks. 8). Otoczenia dają drapieżnikom ze swojej wody +1 ataku, a rybkom +1 oporu. Pogoda działa na obu graczy.</li>
     </ul>
   </div>
@@ -1083,6 +1101,7 @@ button.link:hover{color:#ffe14a}
       <li>🃏 Własna talia: 25 kart (drapieżniki, sztuczki, otoczenia) + kupka 12 rybek do 26 kg. Nowe karty zdobywasz z paczek.</li></ul></div>
   </aside>
   <div class="btns">
+    <div class="decksel" id="deckSel"></div>
     <p class="rules" id="deckInfo" style="text-align:center;font-size:13px;max-width:520px;margin:4px auto"></p>
     <button class="act pb" id="go">Graj z komputerem</button>
     <div class="menu-row"><button class="act pb alt" id="onlBtn">🌐 Online</button></div>
@@ -1096,6 +1115,17 @@ button.link:hover{color:#ffe14a}
   <p class="rules" style="text-align:center">Zagraj ze znajomym przez internet. Jeden gracz tworzy pokój i podaje kod, drugi go wpisuje. Każdy gra swoją talią.</p>
   <div class="onl" id="onlBody"></div>
   <div class="btns"><button class="link" id="onlBack">Wróć do menu</button></div>
+</div>
+<div class="overlay hidden" id="quit">
+  <p class="endtxt" style="font-size:18px">Wyjść z gry?</p>
+  <p class="rules" id="quitTxt" style="text-align:center;max-width:460px"></p>
+  <div class="btns"><button class="act pb" id="quitNo">Graj dalej</button><button class="act pb alt" id="quitYes">Wyjdź do menu</button></div>
+</div>
+<div class="overlay hidden" id="blk">
+  <p class="endtxt" style="font-size:18px">Blok?</p>
+  <p class="rules" id="blkInfo" style="text-align:center;max-width:520px"></p>
+  <div class="mullrow" id="blkFish"></div>
+  <div class="btns"><button class="act pb alt" id="blkNo">Nie blokuj</button></div>
 </div>
 <div class="overlay hidden" id="mull">
   <p class="endtxt" style="font-size:18px">Wymiana kart</p>
@@ -1125,46 +1155,46 @@ const HABN={rafa:'Rafa',glebiny:'Głębiny',rzeka:'Rzeka',jezioro:'Jezioro',spec
 
 const CARDS=[
  // ---------- DRAPIEŻNIKI: rafa ----------
- {id:'murena',type:'fish',name:'Murena',hab:'rafa',cost:2,atk:3,hp:2,rar:1,tags:['Łup'],txt:'Łup: +1 przynęty.',
+ {id:'murena',type:'fish',name:'Murena',hab:'rafa',cost:2,atk:2,hp:1,rar:1,tags:['Łup'],txt:'Łup: +1 przynęty.',
   s:{rx:11,ry:2,m:'#6a7a2a',b:'#c8c86a',f:'#4a5a1a',o:'#1a200a',spots:1,teeth:1}},
- {id:'tunczyk',type:'fish',name:'Tuńczyk',hab:'rafa',cost:3,atk:3,hp:3,rar:1,rush:1,tags:['Pęd'],txt:'Pęd: może atakować i zjadać od razu.'},
- {id:'barrakuda',type:'fish',name:'Barrakuda',hab:'rafa',cost:3,atk:4,hp:3,rar:1,tags:[],txt:''},
- {id:'napoleon',type:'fish',name:'Napoleon',hab:'rafa',cost:5,atk:5,hp:4,rar:3,tags:['Król rafy'],txt:'Król rafy: twoje inne drapieżniki z rafy mają +1 ataku.'},
- {id:'rekin',type:'fish',name:'Rekin',hab:'rafa',cost:5,atk:4,hp:3,rar:2,tags:['Szał'],txt:'Szał: po Łupie może zaatakować jeszcze raz.'},
- {id:'manta',type:'fish',name:'Manta',hab:'rafa',cost:5,atk:3,hp:6,rar:3,guard:1,tags:['Strażnik'],txt:'Strażnik: rywal musi najpierw atakować tę mantę. Zanim jej nie zaatakuje w swojej turze, nie zje twojej rybki.'},
+ {id:'tunczyk',type:'fish',name:'Tuńczyk',hab:'rafa',cost:3,atk:3,hp:2,rar:1,rush:1,tags:['Pęd'],txt:'Pęd: może atakować i zjadać od razu.'},
+ {id:'barrakuda',type:'fish',name:'Barrakuda',hab:'rafa',cost:3,atk:4,hp:2,rar:1,tags:[],txt:''},
+ {id:'napoleon',type:'fish',name:'Napoleon',hab:'rafa',cost:5,atk:5,hp:4,rar:3,tags:['Król rafy'],txt:'Król rafy: twoje inne drapieżniki mają +1 ataku.'},
+ {id:'rekin',type:'fish',name:'Rekin',hab:'rafa',cost:5,atk:5,hp:4,rar:2,tags:['Szał'],txt:'Szał: po Łupie może zaatakować jeszcze raz.'},
+ {id:'manta',type:'fish',name:'Manta',hab:'rafa',cost:5,atk:3,hp:5,rar:3,guard:1,tags:['Strażnik','Opiekunka'],txt:'Strażnik. Opiekunka: twoje inne drapieżniki dostają o 1 mniej obrażeń w walce.'},
  {id:'rekin_mlot',type:'fish',name:'Rekin młot',hab:'rafa',cost:5,atk:5,hp:4,rar:2,tags:['Tropiciel'],txt:'Tropiciel: ignoruje Strażników, Osłonę i Kamuflaż.'},
  // ---------- głębiny ----------
- {id:'latarnik',type:'fish',name:'Latarnik',hab:'glebiny',cost:2,atk:2,hp:2,rar:1,tags:['Wejście'],txt:'Wejście: najsilniejszy drapieżnik rywala traci następny atak.'},
- {id:'matwa',type:'fish',name:'Mątwa',hab:'glebiny',cost:3,atk:3,hp:2,rar:1,ink:1,tags:['Atrament'],txt:'Atrament: pierwsze obrażenia w każdej turze znikają.'},
- {id:'kalmar',type:'fish',name:'Kałamarnica',hab:'glebiny',cost:4,atk:2,hp:5,rar:2,guard:1,tags:['Strażnik'],txt:'Strażnik: rywal musi najpierw atakować tego drapieżnika. Zanim go nie zaatakuje w swojej turze, nie zje twojej rybki.'},
- {id:'wielkogeb',type:'fish',name:'Wielkogęb',hab:'glebiny',cost:3,atk:3,hp:3,rar:2,tags:['Wejście'],txt:'Wejście: zjada rybkę rywala z oporem 1.'},
- {id:'rekin_wielkogeb',type:'fish',name:'Rekin wielkogębowy',hab:'glebiny',cost:4,atk:4,hp:4,rar:2,tags:['Filtrator'],txt:'Filtrator: na początku twojej tury najcięższa widoczna rybka rywala idzie na spód jego kupki.'},
- {id:'wampirzyca',type:'fish',name:'Wampirzyca',hab:'glebiny',cost:4,atk:5,hp:4,rar:3,tags:['Łup'],txt:'Łup: w następnej turze masz +2 przynęty.'},
- {id:'latimeria',type:'fish',name:'Latimeria',hab:'glebiny',cost:5,atk:4,hp:4,rar:3,tags:['Wejście'],txt:'Wejście: górna rybka z twojej kupki trafia do siatki.'},
- {id:'rekin_goblin',type:'fish',name:'Rekin goblin',hab:'glebiny',cost:5,atk:5,hp:4,rar:2,tags:[],txt:''},
+ {id:'latarnik',type:'fish',name:'Latarnik',hab:'glebiny',cost:2,atk:1,hp:2,rar:1,tags:['Wejście'],txt:'Wejście: najsilniejszy drapieżnik rywala traci następny atak.'},
+ {id:'matwa',type:'fish',name:'Mątwa',hab:'glebiny',cost:3,atk:2,hp:1,rar:1,ink:1,tags:['Atrament'],txt:'Atrament: pierwsze obrażenia w każdej turze znikają.'},
+ {id:'kalmar',type:'fish',name:'Kałamarnica',hab:'glebiny',cost:3,atk:2,hp:3,rar:2,guard:1,tags:['Strażnik'],txt:'Strażnik: rywal musi najpierw atakować tego drapieżnika. Zanim go nie zaatakuje w swojej turze, nie zje twojej rybki.'},
+ {id:'wielkogeb',type:'fish',name:'Wielkogęb',hab:'glebiny',cost:3,atk:3,hp:2,rar:2,tags:['Wejście'],txt:'Wejście: zjada rybkę rywala z oporem 1.'},
+ {id:'rekin_wielkogeb',type:'fish',name:'Rekin wielkogębowy',hab:'glebiny',cost:4,atk:4,hp:3,rar:2,tags:['Filtrator'],txt:'Filtrator: na początku twojej tury najcięższa widoczna rybka rywala idzie na spód jego kupki.'},
+ {id:'wampirzyca',type:'fish',name:'Wampirzyca',hab:'glebiny',cost:5,atk:4,hp:3,rar:3,tags:['Wejście','Łup'],txt:'Wejście: każdy drapieżnik rywala dostaje 1 obrażeń. Łup: w następnej turze +2 przynęty.'},
+ {id:'latimeria',type:'fish',name:'Latimeria',hab:'glebiny',cost:5,atk:4,hp:4,rar:3,tags:['Wejście','Gdy zginie'],txt:'Wejście: górna rybka z twojej kupki trafia do siatki. Gdy zginie pierwszy raz: wraca na rękę.'},
+ {id:'rekin_goblin',type:'fish',name:'Rekin goblin',hab:'glebiny',cost:5,atk:5,hp:3,rar:2,tags:['Wyrzut szczęk'],txt:'Wyrzut szczęk: atakując drapieżnika, nie dostaje obrażeń.'},
  // ---------- rzeka ----------
- {id:'pirania',type:'fish',name:'Pirania',hab:'rzeka',cost:1,atk:2,hp:2,rar:1,tags:[],txt:''},
+ {id:'pirania',type:'fish',name:'Pirania',hab:'rzeka',cost:1,atk:1,hp:2,rar:1,tags:[],txt:''},
  {id:'pstrag',type:'fish',name:'Pstrąg',hab:'rzeka',cost:2,atk:2,hp:2,rar:1,rushF:1,tags:['Skok'],txt:'Skok: od razu może atakować drapieżniki (ale nie zjadać).'},
  {id:'bojownik',type:'fish',name:'Bojownik',hab:'rzeka',cost:2,atk:3,hp:2,rar:1,noEat:1,tags:['Pojedynek'],txt:'Pojedynek: atakuje tylko drapieżniki, nie zjada rybek.'},
- {id:'strzelczyk',type:'fish',name:'Strzelczyk',hab:'rzeka',cost:2,atk:2,hp:1,rar:1,tags:['Wejście'],txt:'Wejście: 2 obrażeń drapieżnikowi rywala.'},
+ {id:'strzelczyk',type:'fish',name:'Strzelczyk',hab:'rzeka',cost:3,atk:1,hp:1,rar:1,tags:['Wejście'],txt:'Wejście: 2 obrażeń drapieżnikowi rywala.'},
  {id:'niszczuka',type:'fish',name:'Niszczuka',hab:'rzeka',cost:3,atk:4,hp:2,rar:1,tags:[],txt:''},
  {id:'potokowy',type:'fish',name:'Pstrąg potokowy',hab:'rzeka',cost:3,atk:3,hp:3,rar:1,tags:['Łup'],txt:'Łup: dobierz kartę.'},
  {id:'wegorz',type:'fish',name:'Węgorz',hab:'rzeka',cost:3,atk:3,hp:3,rar:2,tags:['Prąd'],txt:'Prąd: atakując drapieżnika, razi też inne drapieżniki rywala za 1.'},
- {id:'wegorz_w',type:'fish',name:'Węgorz wędrowny',hab:'rzeka',hab2:'glebiny',cost:3,atk:4,hp:3,rar:1,tags:[],txt:''},
+ {id:'wegorz_w',type:'fish',name:'Węgorz wędrowny',hab:'rzeka',hab2:'glebiny',cost:3,atk:3,hp:3,rar:1,tags:[],txt:''},
  {id:'plaszczka',type:'fish',name:'Płaszczka',hab:'rzeka',cost:3,atk:2,hp:2,rar:2,tags:['Jad'],txt:'Jad: drapieżnik, którego zrani, ginie.'},
- {id:'szczupak',type:'fish',name:'Szczupak',hab:'rzeka',hab2:'jezioro',cost:4,atk:5,hp:3,rar:2,tags:[],txt:''},
- {id:'arapaima',type:'fish',name:'Arapaima',hab:'rzeka',cost:5,atk:5,hp:4,rar:3,imm:1,tags:['Łuska'],txt:'Łuska: odporna na sztuczki i zasadzki rywala.'},
- {id:'arowana',type:'fish',name:'Arowana',hab:'rzeka',cost:5,atk:5,hp:4,rar:3,tags:['Wejście'],txt:'Wejście: dobierz kartę.'},
- {id:'jesiotr',type:'fish',name:'Jesiotr',hab:'rzeka',cost:6,atk:5,hp:5,rar:3,tags:['Pancerz'],txt:'Pancerz: dostaje o 1 mniej obrażeń.'},
+ {id:'szczupak',type:'fish',name:'Szczupak',hab:'rzeka',hab2:'jezioro',cost:4,atk:5,hp:3,rar:2,tags:['Łowca'],txt:'Łowca: +2 obrażeń przeciw drapieżnikom z atakiem 3 lub mniej.'},
+ {id:'arapaima',type:'fish',name:'Arapaima',hab:'rzeka',cost:5,atk:5,hp:4,rar:3,imm:1,tags:['Łuska','Wejście'],txt:'Łuska: odporna na sztuczki i zasadzki rywala. Wejście: niszczy wszystkie zasadzki rywala.'},
+ {id:'arowana',type:'fish',name:'Arowana',hab:'rzeka',cost:5,atk:4,hp:3,rar:3,rushF:1,tags:['Skok','Wejście'],txt:'Skok. Wejście: dobierz 2 karty.'},
+ {id:'jesiotr',type:'fish',name:'Jesiotr',hab:'rzeka',cost:7,atk:4,hp:5,rar:3,tags:['Pancerz','Wejście'],txt:'Pancerz: dostaje o 1 mniej obrażeń. Wejście: zniszcz drapieżnika rywala z atakiem 2 lub mniej.'},
  // ---------- jezioro ----------
- {id:'okon',type:'fish',name:'Okoń',hab:'jezioro',cost:2,atk:3,hp:2,rar:1,tags:[],txt:''},
- {id:'bolen',type:'fish',name:'Boleń',hab:'jezioro',hab2:'rzeka',cost:2,atk:3,hp:2,rar:1,tags:[],txt:'',
+ {id:'okon',type:'fish',name:'Okoń',hab:'jezioro',cost:2,atk:2,hp:2,rar:1,tags:[],txt:''},
+ {id:'bolen',type:'fish',name:'Boleń',hab:'jezioro',hab2:'rzeka',cost:2,atk:2,hp:2,rar:1,tags:[],txt:'',
   s:{rx:10,ry:3,m:'#7a8a9a',b:'#e8eef2',f:'#5a6a7a',o:'#1a2228',fin:2,teeth:1}},
- {id:'mietus',type:'fish',name:'Miętus',hab:'jezioro',cost:4,atk:4,hp:4,rar:2,tags:[],txt:''},
+ {id:'mietus',type:'fish',name:'Miętus',hab:'jezioro',cost:4,atk:3,hp:4,rar:2,tags:['Wejście'],txt:'Wejście: drapieżniki rywala z atakiem 2 lub mniej nie zaatakują w następnej turze.'},
  {id:'sum',type:'fish',name:'Sum',hab:'jezioro',hab2:'rzeka',cost:5,atk:4,hp:4,rar:2,tags:['Łup'],txt:'Łup: złów za darmo swoją widoczną rybkę o koszcie do 2.'},
- {id:'sandacz',type:'fish',name:'Sandacz',hab:'jezioro',cost:5,atk:4,hp:4,rar:3,tags:['Łup'],txt:'Łup: górna rybka z twojej kupki trafia do siatki.'},
- {id:'sum_olbrzym',type:'fish',name:'Sum olbrzym',hab:'jezioro',cost:6,atk:5,hp:4,rar:3,tags:['Wejście'],txt:'Wejście: złów za darmo najcięższą swoją widoczną rybkę.'},
- {id:'okon_nil',type:'fish',name:'Okoń nilowy',hab:'jezioro',cost:6,atk:5,hp:4,rar:2,tags:[],txt:'',
+ {id:'sandacz',type:'fish',name:'Sandacz',hab:'jezioro',cost:5,atk:3,hp:3,rar:3,rush:1,tags:['Pęd','Łup'],txt:'Pęd. Łup: górna rybka z twojej kupki trafia do siatki.'},
+ {id:'sum_olbrzym',type:'fish',name:'Sum olbrzym',hab:'jezioro',cost:6,atk:5,hp:4,rar:3,tags:['Wejście'],txt:'Wejście: połyka drapieżnika rywala z atakiem 2 lub mniej i łowi za darmo twoją najcięższą widoczną rybkę.'},
+ {id:'okon_nil',type:'fish',name:'Okoń nilowy',hab:'jezioro',cost:6,atk:5,hp:5,rar:2,tags:['Żarłok'],txt:'Żarłok: po zjedzeniu rybki może jeszcze zaatakować drapieżnika.',
   s:{rx:10,ry:4,m:'#8a8a5a',b:'#e8e4c0',f:'#5a5a3a',st:'#c8c080',o:'#1e1e10',fin:3,spots:1}},
  {id:'blystka_t',type:'fish',token:1,art:'blystka',name:'Błystka',hab:'spec',cost:0,atk:0,hp:3,rar:1,guard:1,noEat:1,tags:['Strażnik'],txt:'Strażnik: rywal musi najpierw atakować ją.'},
 
@@ -1182,36 +1212,39 @@ const CARDS=[
  {id:'dumbo',type:'prey',name:'Dumbo',hab:'glebiny',cost:3,kg:3,res:1,rar:1,eff:'eaten_draw',tags:['Gdy zjedzona'],txt:'Gdy zjedzona: dobierz 2 karty.'},
  {id:'brzana',type:'prey',name:'Brzana',hab:'rzeka',cost:3,kg:3,res:1,rar:1,eff:'cover',tags:['Osłona'],txt:'Osłona: rywal musi najpierw zjeść tę rybkę.'},
  {id:'lin',type:'prey',name:'Lin',hab:'jezioro',cost:3,kg:3,res:2,rar:1,eff:'none',tags:[],txt:''},
- {id:'koi',type:'prey',name:'Złota koi',hab:'rzeka',cost:3,kg:3,res:2,rar:2,eff:'none',tags:[],txt:''},
+ {id:'koi',type:'prey',name:'Złota koi',hab:'rzeka',cost:3,kg:3,res:2,rar:2,eff:'none',tags:['Szczęście'],txt:'Szczęście: dopóki jest w twojej siatce, masz co turę +1 przynęty.'},
  {id:'karp',type:'prey',name:'Karp',hab:'jezioro',cost:4,kg:4,res:1,rar:1,eff:'cover',tags:['Osłona'],txt:'Osłona: rywal musi najpierw zjeść tę rybkę.'},
- {id:'zloty_karp',type:'prey',name:'Złoty karp',hab:'jezioro',cost:5,kg:5,res:2,rar:3,eff:'draw',tags:['Połów'],txt:'Połów: dobierz kartę.'},
+ {id:'zloty_karp',type:'prey',name:'Złoty karp',hab:'jezioro',cost:5,kg:5,res:2,rar:3,eff:'draw2',tags:['Połów'],txt:'Połów: dobierz 2 karty.'},
 
  // ---------- OTOCZENIA ----------
- {id:'env_rafa',type:'env',name:'Rafa',hab:'rafa',cost:2,rar:1,txt:'Twoje drapieżniki z rafy: +1 ataku. Twoje rybki z rafy: +1 oporu (nie sumuje się).'},
- {id:'env_glebiny',type:'env',name:'Głębiny',hab:'glebiny',cost:2,rar:1,txt:'Twoje drapieżniki z głębin: +1 ataku. Twoje rybki z głębin: +1 oporu (nie sumuje się).'},
- {id:'env_rzeka',type:'env',name:'Rzeka',hab:'rzeka',cost:2,rar:1,txt:'Twoje drapieżniki z rzeki: +1 ataku. Twoje rybki z rzeki: +1 oporu (nie sumuje się).'},
- {id:'env_jezioro',type:'env',name:'Jezioro',hab:'jezioro',cost:2,rar:1,txt:'Twoje drapieżniki z jeziora: +1 ataku. Twoje rybki z jeziora: +1 oporu (nie sumuje się).'},
+ {id:'env_rafa',type:'env',name:'Rafa',hab:'rafa',cost:0,rar:1,txt:'Twoje drapieżniki z rafy: +1 ataku. Twoje rybki z rafy: +1 oporu (nie sumuje się).'},
+ {id:'env_glebiny',type:'env',name:'Głębiny',hab:'glebiny',cost:1,rar:1,txt:'Twoje drapieżniki z głębin: +1 ataku. Twoje rybki z głębin: +1 oporu (nie sumuje się).'},
+ {id:'env_rzeka',type:'env',name:'Rzeka',hab:'rzeka',cost:1,rar:1,txt:'Twoje drapieżniki z rzeki: +1 ataku. Twoje rybki z rzeki: +1 oporu (nie sumuje się).'},
+ {id:'env_jezioro',type:'env',name:'Jezioro',hab:'jezioro',cost:0,rar:1,txt:'Twoje drapieżniki z jeziora: +1 ataku. Twoje rybki z jeziora: +1 oporu (nie sumuje się).'},
 
  // ---------- SZTUCZKI ----------
- {id:'zaneta',type:'spell',name:'Zanęta',hab:'spec',cost:0,rar:1,txt:'Twój następny połów w tej turze kosztuje 1 mniej.'},
- {id:'siec',type:'spell',name:'Sieć',hab:'spec',cost:1,rar:1,tgt:'enemy',txt:'Drapieżnik rywala nie zaatakuje w jego następnej turze.'},
+ {id:'zaneta',type:'spell',name:'Zanęta',hab:'spec',cost:0,rar:1,txt:'Twój następny połów w tej turze kosztuje 2 mniej.'},
+ {id:'siec',type:'spell',name:'Sieć',hab:'spec',cost:0,rar:1,tgt:'enemy',txt:'Drapieżnik rywala nie zaatakuje w jego następnej turze.'},
  {id:'haczyk',type:'spell',name:'Ostry haczyk',hab:'spec',cost:1,rar:1,tgt:'own',txt:'Twój drapieżnik ma +2 ataku do końca tury.'},
  {id:'ciezarek',type:'spell',name:'Ciężarek',hab:'spec',cost:1,rar:1,tgt:'own',txt:'Twój drapieżnik ma na stałe +2 życia.'},
- {id:'podbierak',type:'spell',name:'Podbierak',hab:'spec',cost:1,rar:1,tgt:'own',txt:'Weź swojego drapieżnika na rękę. Dobierz kartę.'},
+ {id:'podbierak',type:'spell',name:'Podbierak',hab:'spec',cost:1,rar:1,txt:'Złów za darmo swoją widoczną rybkę o koszcie do 3.'},
  {id:'sloik',type:'spell',name:'Słoik robaków',hab:'spec',cost:1,rar:1,txt:'W następnej turze masz +2 przynęty.'},
- {id:'halas',type:'spell',name:'Hałas na wodzie',hab:'spec',cost:2,rar:1,txt:'Obie widoczne rybki rywala idą na spód jego kupki.'},
- {id:'sadzyk',type:'spell',name:'Sadzyk',hab:'spec',cost:2,rar:2,txt:'Górna rybka z twojej kupki trafia prosto do siatki.'},
- {id:'nocne',type:'spell',name:'Nocne łowy',hab:'spec',cost:2,rar:2,txt:'Dobierz kartę. Twój następny połów w tej turze kosztuje 1 mniej.'},
- {id:'ciemnosc',type:'spell',name:'Ciemność',hab:'spec',cost:1,rar:2,txt:'Do twojej następnej tury nie można zjadać twoich rybek.'},
- {id:'wedka',type:'spell',name:'Wędka',hab:'spec',cost:2,rar:2,tgt:'enemy',txt:'Zniszcz drapieżnika rywala z atakiem 3 lub mniej.'},
- {id:'harpun',type:'spell',name:'Harpun',hab:'spec',cost:3,rar:2,tgt:'enemy',txt:'Zadaj 5 obrażeń drapieżnikowi rywala.'},
- {id:'trolling',type:'spell',name:'Trolling',hab:'spec',cost:4,rar:3,tgt:'enemy',txt:'Przejmij drapieżnika rywala z atakiem 3 lub mniej.'},
+ {id:'halas',type:'spell',name:'Hałas na wodzie',hab:'spec',cost:0,rar:1,txt:'Ryby się płoszą: w następnej turze rywal nie złowi żadnej rybki. Dobierz kartę.'},
+ {id:'sadzyk',type:'spell',name:'Sadzyk',hab:'spec',cost:1,rar:2,txt:'Górna rybka z twojej kupki trafia prosto do siatki.'},
+ {id:'nocne',type:'spell',name:'Nocne łowy',hab:'spec',cost:0,rar:2,txt:'Dobierz kartę. Twój następny połów w tej turze kosztuje 1 mniej.'},
+ {id:'ciemnosc',type:'spell',name:'Ciemność',hab:'spec',cost:2,rar:2,txt:'Do twojej następnej tury nie można zjadać twoich rybek.'},
+ {id:'wedka',type:'spell',name:'Wędka',hab:'spec',cost:3,rar:2,tgt:'enemy',txt:'Zniszcz drapieżnika rywala z atakiem 3 lub mniej.'},
+ {id:'siec_ryb',type:'spell',name:'Sieć rybacka',hab:'spec',cost:2,rar:2,txt:'Drapieżniki rywala nie zaatakują w jego następnej turze.'},
+ {id:'wir',type:'spell',art:'sztorm',name:'Wir',hab:'spec',cost:4,rar:3,txt:'Wszystkie drapieżniki rywala o koszcie 3 lub mniej wracają mu na rękę.'},
+ {id:'przyducha',type:'spell',name:'Przyducha',hab:'spec',cost:3,rar:2,txt:'Zadaj 2 obrażeń każdemu drapieżnikowi rywala.',fl:'Za mało tlenu: słabsze ryby nie wytrzymują.'},
+ {id:'harpun',type:'spell',name:'Harpun',hab:'spec',cost:4,rar:2,tgt:'enemy',txt:'Zadaj 4 obrażenia drapieżnikowi rywala.'},
+ {id:'trolling',type:'spell',name:'Trolling',hab:'spec',cost:5,rar:3,tgt:'enemy',txt:'Przejmij drapieżnika rywala z atakiem 3 lub mniej.'},
  // ---------- ZASADZKI ----------
- {id:'cisza',type:'spell',trap:1,ev:'eat',name:'Cisza',hab:'spec',cost:1,rar:1,txt:'Gdy drapieżnik rywala chce zjeść twoją rybkę: nie udaje mu się.'},
- {id:'wiecierz',type:'spell',trap:1,ev:'eat',name:'Więcierz',hab:'spec',cost:3,rar:2,txt:'Gdy drapieżnik rywala chce zjeść twoją rybkę: zostaje złowiony i ginie.'},
+ {id:'cisza',type:'spell',trap:1,ev:'eat',name:'Cisza',hab:'spec',cost:0,rar:1,txt:'Gdy drapieżnik rywala chce zjeść twoją rybkę: nie udaje mu się.'},
+ {id:'wiecierz',type:'spell',trap:1,ev:'eat',name:'Więcierz',hab:'spec',cost:2,rar:2,txt:'Gdy drapieżnik rywala chce zjeść twoją rybkę: zostaje złowiony i ginie. Dobierasz kartę.'},
  {id:'zastawka',type:'spell',trap:1,ev:'attack',name:'Zastawka',hab:'spec',cost:1,rar:1,txt:'Gdy drapieżnik rywala zaatakuje twojego drapieżnika: atak przepada, a on traci następny atak.'},
  {id:'ukryty_haczyk',type:'spell',trap:1,ev:'summon',name:'Ukryty haczyk',hab:'spec',cost:1,rar:1,txt:'Gdy rywal wystawi drapieżnika: dostaje on 3 obrażeń.'},
- {id:'klusownik',type:'spell',trap:1,ev:'catch',art:'podbierak',name:'Kłusownik',hab:'spec',cost:2,rar:2,txt:'Gdy rywal złowi rybkę: wraca ona na spód jego kupki.'},
+ {id:'klusownik',type:'spell',trap:1,ev:'catch',art:'podbierak',name:'Kłusownik',hab:'spec',cost:1,rar:2,txt:'Gdy rywal złowi rybkę: wraca ona na spód jego kupki.'},
 
  // ---------- POGODA (wspólna) ----------
  {id:'w_slonecznie',type:'weather',name:'Słonecznie',hab:'spec',cost:0,rar:1,txt:'Spokojny dzień. Brak dodatkowych efektów.'},
@@ -1232,28 +1265,28 @@ const isPrey=id=>CARD[id]&&CARD[id].type==='prey';
 const STARTERS=[
  {n:'Rafa i jezioro',ico:'🪸🪷',
   d:['env_rafa','env_rafa','env_jezioro','murena','murena','tunczyk','tunczyk','barrakuda','okon','okon','bolen','bolen','rekin','napoleon','sandacz','mietus','okon_nil',
-     'harpun','haczyk','halas','wedka','cisza','zastawka','sloik','siec'],
+     'harpun','haczyk','przyducha','wedka','cisza','zastawka','sloik','siec'],
   pile:['plotka','blazenek','losos','fugu','rozdymka','sledz','sledz','leszcz','leszcz','brzana','karp','lin']},
  {n:'Głębiny i rzeka',ico:'🌑🌿',
   d:['env_glebiny','env_glebiny','env_rzeka','latarnik','latarnik','matwa','kalmar','potokowy','rekin_wielkogeb','wampirzyca','bolen','bolen','niszczuka','latimeria','szczupak','arowana','rekin_goblin',
-     'siec','harpun','sadzyk','ciemnosc','wiecierz','klusownik','nocne','haczyk'],
+     'siec','harpun','sadzyk','ciemnosc','wiecierz','klusownik','przyducha','haczyk'],
   pile:['topor','topor','kielb','kielb','losos','losos','dumbo','dumbo','brzana','brzana','lin','koi']},
  {n:'Rafa i rzeka',ico:'🪸🌿',
-  d:['env_rafa','env_rzeka','env_rzeka','pirania','pirania','strzelczyk','potokowy','tunczyk','murena','niszczuka','barrakuda','wegorz','szczupak','rekin_mlot','manta','arapaima','sum',
-     'siec','wedka','sadzyk','haczyk','zastawka','ukryty_haczyk','zaneta','sloik'],
+  d:['env_rafa','env_rzeka','env_rzeka','tunczyk','potokowy','wegorz','potokowy','tunczyk','murena','niszczuka','barrakuda','wegorz','szczupak','rekin_mlot','manta','arapaima','sum',
+     'siec','wedka','sadzyk','rekin_goblin','zastawka','ukryty_haczyk','harpun','przyducha'],
   pile:['sledz','sledz','plotka','fugu','rozdymka','rozdymka','blazenek','kielb','brzana','brzana','karp','koi']},
  {n:'Głębiny i jezioro',ico:'🌑🪷',
   d:['env_glebiny','env_jezioro','env_jezioro','latarnik','okon','okon','bolen','kalmar','wielkogeb','wegorz_w','sum','sum_olbrzym','rekin_wielkogeb','mietus','matwa',
-     'ciezarek','podbierak','wedka','ciemnosc','cisza','klusownik','trolling','sloik','nocne','wampirzyca'],
+     'ciezarek','podbierak','wedka','ciemnosc','cisza','klusownik','trolling','sloik','przyducha','wampirzyca'],
   pile:['topor','topor','plotka','plotka','kielb','leszcz','leszcz','losos','dumbo','lin','karp','zloty_karp']},
 ];
 
 /* ================= silnik ================= */
 let G=null;
 /* karty bez efektów (vanilla) i usunięte efekty */
-let NOFX={pirania:1,okon:1,manta:1,szczupak:1,rekin_goblin:1,mietus:1,okon_nil:1,wegorz_w:1,arowana_esc:1,blazenek:1,leszcz:1,koi:1,zloty_karp:1};const on=id=>!NOFX[id];
-const RULES={belly:0,target:0,guardNet:'once',trophy:'',envHp:false,sated:false,rounds:12,eaten:'bottom',fh:3,sh:5,catches:CATCHES,secondBait:0,firstBait:1,ciez:2};
-let RNG=Math.random;
+let NOFX={pirania:1,okon:1,wegorz_w:1,arowana_esc:1,blazenek:1,leszcz:1,zloty_karp:1};const on=id=>!NOFX[id];
+const RULES={block:'pred',noFresh:1,belly:0,target:0,guardNet:'once',trophy:'',envHp:false,sated:false,rounds:12,eaten:'bottom',fh:3,sh:5,catches:CATCHES,secondBait:0,firstBait:1,ciez:2};
+let RNG=Math.random;var LOFF={};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(RNG()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 function mkPlayer(si){
@@ -1274,16 +1307,15 @@ function newGame(d0,d1,o={}){
 /* ---------- pomocnicze ---------- */
 const WX=()=>G.weather.cur;
 const envN=(p,h)=>G.p[p].env.filter(e=>CARD[e].hab===h).length;
-const envF=(p,c)=>HABS(c).reduce((a,h)=>a+envN(p,h),0);
+const envF=(p,c)=>{const s=HABS(c).reduce((a,h)=>a+envN(p,h),0);return RULES.envCap?Math.min(RULES.envCap,s):s};
 const alive=p=>G.p[p].board.filter(f=>!f.dead);
 function find(uid){for(const p of [0,1]){const f=G.p[p].board.find(x=>x.uid===uid);if(f)return{f,p}}return{}}
 function fAtk(f,p){
   const c=CARD[f.id];if(c.token)return Math.max(0,c.atk+(f.ta||0));
   const w=WX();let a=c.atk+envF(p,c)+(f.ta||0)+(w==='w_upal'?1:0);
-  if(f.id==='mietus'&&on('mietus')&&(w==='w_pelnia'||w==='w_mgla'||w==='w_burza'))a+=2;
   if(f.id==='pirania'&&on('pirania'))a+=alive(p).filter(x=>x!==f&&x.id==='pirania').length;
   if(f.id==='okon'&&on('okon')&&G.p[p].net.some(id=>CARD[id].hab==='jezioro'))a+=1;
-  if(on('napoleon')&&f.id!=='napoleon'&&inHab(c,'rafa')&&alive(p).some(x=>x!==f&&x.id==='napoleon'))a+=1;
+  if(f.id!=='napoleon'&&(!LOFF.napoleon||inHab(c,'rafa'))&&alive(p).some(x=>x!==f&&x.id==='napoleon'))a+=1;
   return Math.max(0,a);
 }
 function fMax(f,p){
@@ -1336,6 +1368,7 @@ function markDead(){
       f.dead=true;any=true;
       if(!f.dr){f.dr=true;G.st.kills++;
         if(f.id==='wegorz_w'&&on('wegorz_w')){f.reshuffle=true;say(`${nm(f.id)} wraca do talii.`,f.id)}
+        if(f.id==='latimeria'&&!LOFF.latimeria&&!G.p[p].lati){G.p[p].lati=1;f.escape=true;say(`${nm(f.id)} przeżywa i wraca na rękę.`,f.id)}
         if(f.id==='arowana'&&on('arowana_esc')){f.escape=true;say(`${nm(f.id)} ucieka i wraca na rękę.`,f.id)}}
     }
   });
@@ -1358,14 +1391,14 @@ function checkWin(){
 
 /* ---------- tura ---------- */
 function startTurn(p){
-  G.turn=p;G.n++;G.banner=p;G.guardHit=false;
+  G.turn=p;G.n++;G.banner=p;G.guardHit=false;G.p[1-p].blocked=false;
   const pl=G.p[p],o=1-p;
   pl.max=Math.min(MAXMANA+pl.ramp,pl.max+1);
   const koi=on('koi')?pl.net.filter(id=>id==='koi').length:0;
   pl.mana=pl.max+(G.n===2?RULES.secondBait:0)+(G.n===1?(RULES.firstBait||0):0)+pl.nextBait+koi;
   if(pl.nextBait)say(`${p===0?'Masz':'Rywal ma'} +${pl.nextBait} przynęty z poprzedniej tury.`);
   if(koi)say(`Złota koi: ${p===0?'masz':'rywal ma'} +${koi} przynęty.`,'koi');
-  pl.nextBait=0;pl.disc=0;pl.catches=0;pl.catchMax=RULES.catches;pl.wx=false;pl.dark=false;pl.monsun=false;
+  pl.eats=0;if(RULES.upkeep){const up=Math.max(0,alive(p).length-RULES.upkeep);if(up){pl.mana=Math.max(0,pl.mana-up);say(`Karmienie drapieżników: −${up} przynęty.`)}}pl.nextBait=0;pl.disc=0;pl.catches=0;pl.catchMax=RULES.catches;if(pl.noisy){pl.catchMax=0;pl.noisy=false}pl.wx=false;pl.dark=false;pl.monsun=false;
   pl.board.forEach(f=>{f.sick=false;f.attacked=false;f.again=false;f.feast=false;f.feastUsed=false});
   G.p[o].board.forEach(f=>{if(f.markBy===p&&!f.dead){f.markBy=null;
     if(fHp(f,o)<=5){kill(f,'spławik!');say(`Spławik! ${nm(f.id)} zostaje złowiony.`,'splawik')}else say(`Spławik: ${nm(f.id)} jest za silny i się zrywa.`,'splawik')}});
@@ -1379,7 +1412,7 @@ function endTurn(p){
   const zk=on('zloty_karp')?pl.net.filter(id=>id==='zloty_karp').length:0;
   if(zk){pl.bonuskg+=zk;fx('net'+p,`+${zk} kg`,'h');say(`Złoty karp: ${p===0?'twoja':'rywala'} siatka +${zk} kg.`,'zloty_karp')}
   pl.board.forEach(f=>{f.frozen=false;f.ta=0;if(f.net){f.net=false;f.frozen=true}});
-  for(const q of [0,1])G.p[q].board.forEach(f=>{f.dmg=0;f.ink=!!CARD[f.id].ink});
+  for(const q of [0,1])G.p[q].board.forEach(f=>{if(!RULES.keepDmg)f.dmg=0;f.ink=!!CARD[f.id].ink});
   pl.disc=0;
   if(checkWin())return;
   if(RULES.rounds&&G.n>=RULES.rounds*2){G.over=true;const a=kg(0),b=kg(1);G.win=a===b?null:(a>b?0:1);G.byTime=true;say(`<b>Koniec zawodów!</b> Siatki: ${a} kg kontra ${b} kg.`);return}
@@ -1399,6 +1432,7 @@ function catchPrey(p,i,free){
   if(e==='refund'){pl.mana++;fx('mana'+p,'+1 🪱','h')}
   if(e==='extra')pl.catchMax++;
   if(e==='draw')draw(p,1);
+  if(e==='draw2')draw(p,2);
   refill(p);
   if(e==='pair'){const j=pl.vis.indexOf('sledz');if(j>=0)catchPrey(p,j,true)}
 }
@@ -1425,7 +1459,7 @@ function attackTargets(p,f){
     const b=alive(o),g=f.id==='rekin_mlot'?[]:b.filter(isGuard);
     (g.length?g:b).forEach(x=>keys.push('f'+x.uid));
   }
-  if(!c.noEat&&!fresh(f)&&!netGuarded(p,f))eatTargets(p,f,fAtk(f,p)).forEach(i=>keys.push('n'+o+'_'+i));
+  if(!c.noEat&&!fresh(f)&&!netGuarded(p,f)&&!(RULES.eatMax&&(G.p[p].eats||0)>=RULES.eatMax))eatTargets(p,f,fAtk(f,p)).forEach(i=>keys.push('n'+o+'_'+i));
   return keys;
 }
 function netGuarded(p,f){
@@ -1440,8 +1474,9 @@ function canAtk(f,p){
 }
 function predict(A,p,T,o){
   const aa=fAtk(A,p),ta=fAtk(T,o);
-  let dT=aa+(A.id==='szczupak'&&on('szczupak')&&ta<=3?2:0),dA=A.id==='rekin_goblin'&&on('rekin_goblin')?0:ta;
-  if(on('manta')&&T.id!=='manta'&&alive(o).some(x=>x.id==='manta'))dT=Math.max(0,dT-1);
+  let dT=aa+(A.id==='szczupak'&&ta<=3?2:0),dA=A.id==='rekin_goblin'&&!LOFF.rekin_goblin?0:ta;
+  if(T.id!=='manta'&&alive(o).some(x=>x.id==='manta'))dT=Math.max(0,dT-1);
+  if(!LOFF.manta&&A.id!=='manta'&&alive(p).some(x=>x.id==='manta'))dA=Math.max(0,dA-1);
   return{dT,dA};
 }
 function outcome(A,p,T,o){
@@ -1449,20 +1484,41 @@ function outcome(A,p,T,o){
   const dT=T.ink?0:Math.max(0,pr.dT-(T.id==='jesiotr'?1:0)-(G.p[o].monsun?1:0)),dA=A.ink?0:Math.max(0,pr.dA-(A.id==='jesiotr'?1:0)-(G.p[p].monsun?1:0));
   return{kill:dT>=fHp(T,o)||(A.id==='plaszczka'&&dT>0),die:dA>=fHp(A,p)||(T.id==='plaszczka'&&dA>0),dT,dA};
 }
-function attack(p,uid,key){
+const fVal=(f,p)=>CARD[f.id].cost+fAtk(f,p)*.8+fHp(f,p)*.4;
+function blockers(p,A,key){
+  const o=1-p;if(!RULES.block||G.p[o].blocked||!A||A.id==='rekin_mlot'||A.feast)return [];
+  if(RULES.block==='pred'&&key[0]==='n'||RULES.block==='prey'&&key[0]==='f')return [];
+  const tgt=key[0]==='f'?find(+key.slice(1)).f:null;
+  return alive(o).filter(B=>B!==tgt&&!B.frozen&&!(RULES.noFresh&&B.sick));
+}
+function chooseBlock(p,A,key){
+  const o=1-p;if(!RULES.block||G.p[o].blocked||A.id==='rekin_mlot')return null;
+  let saved=0,tgt=null;
+  if(RULES.block==='pred'&&key[0]==='n'||RULES.block==='prey'&&key[0]==='f')return null;
+  if(key[0]==='n'){const id=G.p[o].net[+key.split('_')[1]];if(!id)return null;saved=CARD[id].kg*2.6+(CARD[id].eff==='poison'?-99:0)}
+  else{tgt=find(+key.slice(1)).f;if(!tgt)return null;const oc=outcome(A,p,tgt,o);if(!oc.kill)return null;saved=fVal(tgt,o)+(oc.die?-fVal(A,p):0)}
+  let best=null,bs=0;
+  for(const B of blockers(p,A,key)){
+    const oc=outcome(A,p,B,o);const s=saved+(oc.die?fVal(A,p):0)-(oc.kill?fVal(B,o):0);
+    if(s>bs+.5){bs=s;best=B}}
+  return best;
+}
+function attack(p,uid,key,blk){
   const o=1-p,A=find(uid).f;if(!A)return;
-  G.lunge={uid,to:key};A.attacked=true;
+  A.attacked=true;
+  const B=blk===undefined?chooseBlock(p,A,key):(blk?blockers(p,A,key).find(x=>x.uid===blk):null);if(B){G.p[1-p].blocked=true;fx('f'+B.uid,'blok!','h');say(`${nm(B.id)} blokuje ${nm(A.id)}.`,B.id);key='f'+B.uid;A.feast=false;A.blockedBy=1}
+  G.lunge={uid,to:key};
   const imm=!!CARD[A.id].imm;
   if(key[0]==='n'){
     const i=+key.split('_')[1],id=G.p[o].net[i];if(!id)return;
     A.feast=false;
     const tr=imm?null:trapFire(o,'eat');
     if(tr==='cisza'){say(`Cisza: ${nm(A.id)} nie zjada rybki.`,'cisza');return}
-    if(tr==='wiecierz'){kill(A,'złowiony!');say(`${nm(A.id)} wpływa do więcierza.`,'wiecierz');return}
+    if(tr==='wiecierz'){kill(A,'złowiony!');draw(o,1);say(`${nm(A.id)} wpływa do więcierza.`,'wiecierz');return}
     eatPrey(p,A,o,i);return;
   }
   const T=find(+key.slice(1)).f;if(!T)return;
-  const tr=imm?null:trapFire(o,'attack');
+  const tr=imm||A.blockedBy?null:trapFire(o,'attack');A.blockedBy=0;
   if(tr){A.net=true;fx('f'+A.uid,'zastawka!','i');say(`Atak przepada: ${nm(A.id)} wpada w zastawkę i traci następny atak.`,'zastawka');return}
   if(isGuard(T))G.guardHit=true;G.st.fights=(G.st.fights||0)+1;
   const pr=predict(A,p,T,o);
@@ -1477,7 +1533,7 @@ function attack(p,uid,key){
     else{G.p[p].nextBait++;fx('mana'+p,'+1 🪱 za turę','h');say(`Trofeum: ${p===0?'masz':'rywal ma'} +1 przynęty w następnej turze.`)}}
   if(T.dead&&!A.dead)loot(p,A,false);
 }
-function eatPrey(p,A,o,i){
+function eatPrey(p,A,o,i){G.p[p].eats=(G.p[p].eats||0)+1;
   const pl=G.p[o],id=pl.net.splice(i,1)[0],c=CARD[id];
   if(c.eff==='back_top')pl.pile.push(id);else if(RULES.eaten!=='out')pl.pile.unshift(id);else pl.grave.push(id);
   if(RULES.sated&&A.id!=='okon_nil'||RULES.sated&&A.feastUsed)A.net=true;
@@ -1496,7 +1552,7 @@ function loot(p,A,ate){
   const pl=G.p[p],o=1-p;
   if(A.id==='murena'){pl.mana++;fx('mana'+p,'+1 🪱','h')}
   if(A.id==='rekin'&&!A.again){A.again=true;A.attacked=false;fx('f'+A.uid,'szał!','h')}
-  if(A.id==='okon_nil'&&on('okon_nil')&&ate&&!A.feastUsed){A.feastUsed=true;A.feast=true;A.attacked=false;fx('f'+A.uid,'żarłok!','h')}
+  if(A.id==='okon_nil'&&ate&&!A.feastUsed){A.feastUsed=true;A.feast=true;A.attacked=false;fx('f'+A.uid,'żarłok!','h')}
   if(A.id==='wampirzyca'){pl.nextBait+=2;fx('mana'+p,'+2 🪱 za turę','h')}
   if(A.id==='sandacz')toNet(p,'Sandacz łowi','sandacz');
   if(A.id==='potokowy')draw(p,1);
@@ -1505,7 +1561,7 @@ function loot(p,A,ate){
 
 /* ---------- zagrywanie ---------- */
 function summon(p,id){
-  const c=CARD[id],pl=G.p[p];if(pl.board.length>=BOARD)return null;
+  const c=CARD[id],pl=G.p[p];if(pl.board.length>=(RULES.board||BOARD))return null;
   const f={uid:G.uid++,id,dmg:0,hb:0,ta:0,sick:true,attacked:false,frozen:false,net:false,ink:!!c.ink,grd:false,dead:false,markBy:null,again:false,feast:false,feastUsed:false};
   pl.board.push(f);G.entered.push(f.uid);return f;
 }
@@ -1514,17 +1570,24 @@ function enterFx(p,id,f){
   const o=1-p;
   if(id==='latarnik'){const T=enemyPick(o,x=>!CARD[x.id].imm&&!x.frozen&&fAtk(x,o)>0,x=>fAtk(x,o)*2+CARD[x.id].cost);
     if(T){T.frozen=true;fx('f'+T.uid,'hipnoza!','i');say(`Latarnik hipnotyzuje ${nm(T.id)}: nie zaatakuje w następnej turze.`,'latarnik')}}
-  if(id==='strzelczyk'){const T=enemyPick(o,x=>!CARD[x.id].imm,x=>(fHp(x,o)<=2&&!x.ink?20:0)+CARD[x.id].cost+fAtk(x,o));
-    if(T){dmgFish(T,o,2);say(`Strzelczyk strzela w ${nm(T.id)}.`,'strzelczyk')}}
+  if(id==='strzelczyk'){const T=enemyPick(o,x=>!CARD[x.id].imm,x=>(fHp(x,o)<=(RULES.strzDmg||2)&&!x.ink?20:0)+CARD[x.id].cost+fAtk(x,o));
+    if(T){dmgFish(T,o,RULES.strzDmg||2);say(`Strzelczyk strzela w ${nm(T.id)}.`,'strzelczyk')}}
   if(id==='wielkogeb'){const t=eatTargets(p,f,1);
     if(t.length){const net=G.p[o].net,i=t.reduce((a,x)=>CARD[net[x]].kg>CARD[net[a]].kg?x:a,t[0]);
       const tr=trapFire(o,'eat');
       if(tr==='cisza')say('Cisza: Wielkogęb nic nie połyka.','cisza');
-      else if(tr==='wiecierz'){kill(f,'złowiony!');say('Wielkogęb wpływa do więcierza.','wiecierz')}
+      else if(tr==='wiecierz'){kill(f,'złowiony!');draw(o,1);say('Wielkogęb wpływa do więcierza.','wiecierz')}
       else eatPrey(p,f,o,i)}}
   if(id==='latimeria')toNet(p,'Latimeria wyprowadza rybkę','latimeria');
+  if(id==='sum_olbrzym'&&!LOFF.sum_olbrzym){const T=enemyPick(o,x=>!CARD[x.id].imm&&fAtk(x,o)<=2,x=>CARD[x.id].cost+fAtk(x,o));
+    if(T){kill(T,'połknięty!');say(`Sum olbrzym połyka ${nm(T.id)}.`,'sum_olbrzym')}}
+  if(id==='wampirzyca'&&!LOFF.wampirzyca){alive(o).filter(x=>!CARD[x.id].imm).forEach(x=>dmgFish(x,o,1));say('Wampirzyca kąsa: drapieżniki rywala dostają po 1 obrażeń.','wampirzyca')}
+  if(id==='arapaima'&&!LOFF.arapaima&&G.p[o].traps.length){const n=G.p[o].traps.length;G.p[o].grave.push(...G.p[o].traps.splice(0));say(`Arapaima rozrywa zasadzki rywala (${n}).`,'arapaima')}
+  if(id==='jesiotr'&&!LOFF.jesiotr){const T=enemyPick(o,x=>!CARD[x.id].imm&&fAtk(x,o)<=2,x=>CARD[x.id].cost+fAtk(x,o)+fHp(x,o));
+    if(T){kill(T,'zmiażdżony!');say(`Jesiotr miażdży ${nm(T.id)}.`,'jesiotr')}}
+  if(id==='mietus'){const h=alive(o).filter(x=>!CARD[x.id].imm&&fAtk(x,o)<=2);h.forEach(x=>{x.frozen=true;fx('f'+x.uid,'zimno!','i')});if(h.length)say(`Miętus schładza wodę: ${h.length} drapieżn. rywala nie zaatakuje w następnej turze.`,'mietus')}
   if(id==='sum_olbrzym'){const v=G.p[p].vis;if(v.length){const j=v.reduce((a,x,k)=>CARD[x].kg>CARD[v[a]].kg?k:a,0);catchPrey(p,j,true)}}
-  if(id==='arowana')draw(p,1);
+  if(id==='arowana')draw(p,LOFF.arowana?1:2);
 }
 function spellTargets(p,id){
   const o=1-p,k=f=>'f'+f.uid,en=alive(o).filter(f=>!CARD[f.id].imm),own=alive(p).filter(f=>!CARD[f.id].token);
@@ -1532,10 +1595,10 @@ function spellTargets(p,id){
     case 'siec':case 'harpun':return en.map(k);
     case 'wedka':return en.filter(f=>fAtk(f,o)<=3).map(k);
     case 'splawik':return en.filter(f=>f.markBy==null).map(k);
-    case 'trolling':return G.p[p].board.length<BOARD?en.filter(f=>fAtk(f,o)<=3&&!CARD[f.id].token).map(k):[];
-    case 'haczyk':case 'ciezarek':case 'podbierak':return own.map(k);
+    case 'trolling':return G.p[p].board.length<(RULES.board||BOARD)?en.filter(f=>fAtk(f,o)<=3&&!CARD[f.id].token).map(k):[];
+    case 'haczyk':case 'ciezarek':return own.map(k);
     case 'boja':return own.filter(f=>!isGuard(f)).map(k);
-    case 'tarlo':return G.p[p].board.length<BOARD?own.filter(f=>CARD[f.id].cost<=3).map(k):[];
+    case 'tarlo':return G.p[p].board.length<(RULES.board||BOARD)?own.filter(f=>CARD[f.id].cost<=3).map(k):[];
     case 'sztorm':return G.p[o].env.map((e,i)=>'e'+o+i);
     case 'echosonda':return G.p[p].vis.map((x,i)=>'v'+p+'_'+i);
   }
@@ -1548,13 +1611,15 @@ function needTargets(p,c){
 }
 function playable(p,c){
   const pl=G.p[p];
-  if(c.type==='fish')return pl.board.length<BOARD;
+  if(c.type==='fish')return pl.board.length<(RULES.board||BOARD);
   if(c.trap)return pl.traps.length<TRAPMAX&&!pl.traps.includes(c.id);
   if(c.type==='env')return true;
   if(c.tgt)return spellTargets(p,c.id).length>0;
-  if(c.id==='blystka')return pl.board.length<BOARD;
+  if(c.id==='blystka')return pl.board.length<(RULES.board||BOARD);
   if(c.id==='sadzyk')return pl.pile.length>0;
-  if(c.id==='halas')return G.p[1-p].vis.length>0;
+  if(c.id==='podbierak')return pl.vis.some(x=>CARD[x].cost<=3);
+  if(c.id==='halas')return !G.p[1-p].noisy;
+  if(c.id==='wir'||c.id==='siec_ryb'||c.id==='przyducha')return alive(1-p).length>0;
   return true;
 }
 function playCard(p,hi,t){
@@ -1579,27 +1644,30 @@ function playCard(p,hi,t){
   if(trapFire(o,'spell')){say(`Sztuczka ${nm(id)} nie działa.`,id);return}
   const T=t&&t[0]==='f'?find(+t.slice(1)).f:null,tn=T?nm(T.id):'';
   switch(id){
-    case 'zaneta':pl.disc+=1;say(`${W} <b>Zanętę</b>: następny połów kosztuje 1 mniej.`,id);break;
+    case 'zaneta':pl.disc+=2;say(`${W} <b>Zanętę</b>: następny połów kosztuje 2 mniej.`,id);break;
     case 'nocne':draw(p,1);pl.disc+=1;say(`${W} <b>Nocne łowy</b>: karta i tańszy połów.`,id);break;
     case 'siec':T.frozen=true;fx('f'+T.uid,'sieć!','i');say(`${W} <b>Sieć</b> na ${tn}: nie zaatakuje w następnej turze.`,id);break;
     case 'haczyk':T.ta+=2;fx('f'+T.uid,'+2 atk','h');say(`${W} <b>Ostry haczyk</b>: ${tn} ma +2 ataku w tej turze.`,id);break;
     case 'ciezarek':{const hb=RULES.ciez||3;T.hb+=hb;fx('f'+T.uid,`+${hb} życia`,'h');say(`${W} <b>Ciężarek</b>: ${tn} ma +${hb} życia.`,id);break}
     case 'boja':T.grd=true;fx('f'+T.uid,'strażnik!','h');say(`${W} <b>Boję</b>: ${tn} zostaje Strażnikiem.`,id);break;
-    case 'podbierak':pl.board=pl.board.filter(x=>x!==T);if(pl.hand.length<HANDMAX)pl.hand.push(T.id);draw(p,1);say(`${W} <b>Podbierak</b>: ${tn} wraca na rękę.`,id);break;
+    case 'podbierak':{let j=-1;pl.vis.forEach((x,k)=>{if(CARD[x].cost<=3&&(j<0||CARD[x].kg>CARD[pl.vis[j]].kg))j=k});say(`${W} <b>Podbierak</b>.`,id);if(j>=0)catchPrey(p,j,true);break}
     case 'sloik':pl.nextBait+=2;fx('mana'+p,'+2 🪱 za turę','h');say(`${W} <b>Słoik robaków</b>: w następnej turze +2 przynęty.`,id);break;
     case 'echosonda':{draw(p,1);const i=+t.split('_')[1],x=pl.vis.splice(i,1)[0];if(x){pl.pile.unshift(x)}refill(p);say(`${W} <b>Echosondę</b>: ${x?nm(x)+' odpływa na spód kupki':'nowa rybka'}.`,id);break}
     case 'splawik':T.markBy=p;fx('f'+T.uid,'spławik!','i');say(`${W} <b>Spławik</b> przy ${tn}: zginie na początku tury, jeśli będzie miał do 5 życia.`,id);break;
     case 'blystka':summon(p,'blystka_t');say(`${W} <b>Błystkę</b>.`,id);break;
-    case 'halas':{const v=G.p[o].vis.splice(0);G.p[o].pile.unshift(...v);refill(o);say(`${W} <b>Hałas na wodzie</b>: widoczne rybki ${o===0?'twoje':'rywala'} uciekają na spód kupki.`,id);break}
+    case 'halas':{G.p[o].noisy=true;draw(p,1);say(`${W} <b>Hałas na wodzie</b>: w następnej turze ${o===0?'nie złowisz':'rywal nie złowi'} żadnej rybki.`,id);break}
     case 'sadzyk':toNet(p,`${W} <b>Sadzyk</b>`,id);break;
     case 'kopanie':pl.ramp++;pl.max=Math.min(10,pl.max+1);draw(p,1);fx('mana'+p,'+1 maks.','h');say(`${W} <b>Kopanie robaków</b>: na stałe +1 przynęty.`,id);break;
     case 'ciemnosc':pl.dark=true;fx('net'+p,'ciemność','i');say(`${W} <b>Ciemność</b>: do ${p===0?'twojej':'jego'} następnej tury nikt nie zje ${p===0?'twoich':'jego'} rybek.`,id);break;
     case 'monsun':pl.monsun=true;say(`${W} <b>Monsun</b>: drapieżniki dostają o 1 mniej obrażeń, rybki mają +1 oporu.`,id);break;
-    case 'siec_ryb':{const h=alive(o).filter(x=>fAtk(x,o)<=2&&!CARD[x.id].imm);h.forEach(x=>{x.frozen=true;fx('f'+x.uid,'sieć!','i')});say(`${W} <b>Sieć rybacką</b>: złapane drapieżniki: ${h.length}.`,id);break}
+    case 'siec_ryb':{const h=alive(o).filter(x=>!CARD[x.id].imm);h.forEach(x=>{x.frozen=true;fx('f'+x.uid,'sieć!','i')});say(`${W} <b>Sieć rybacką</b>: złapane drapieżniki: ${h.length}.`,id);break}
+    case 'wir':{const op=G.p[o],h=alive(o).filter(x=>!CARD[x.id].imm&&CARD[x.id].cost<=3);op.board=op.board.filter(x=>!h.includes(x));
+      h.forEach(x=>{if(!CARD[x.id].token){if(op.hand.length<HANDMAX)op.hand.push(x.id);else op.grave.push(x.id)}});say(`${W} <b>Wir</b>: ${h.length} drapieżn. ${o===0?'twoich':'rywala'} wraca na rękę.`,id);break}
     case 'sztorm':{const i=+t.slice(2),old=G.p[o].env[i];G.p[o].grave.push(old);G.p[o].env.splice(i,1);say(`${W} <b>Sztorm</b>: niszczy otoczenie ${nm(old)}.`,id);break}
     case 'wedka':kill(T,'złowiony!');say(`${W} <b>Wędkę</b>: ${tn} zostaje złowiony.`,id);break;
     case 'tarlo':if(summon(p,T.id))say(`${W} <b>Tarło</b>: wypływa drugi ${tn}.`,id);break;
-    case 'harpun':dmgFish(T,o,5);say(`${W} <b>Harpun</b> w ${tn}.`,id);break;
+    case 'przyducha':alive(o).filter(f=>!CARD[f.id].imm).forEach(f=>dmgFish(f,o,RULES.przDmg||2));say(`${W} <b>Przyduchę</b>: drapieżniki ${o===0?'twoje':'rywala'} dostają po ${RULES.przDmg||2} obrażeń.`,id);break;
+    case 'harpun':dmgFish(T,o,RULES.harpDmg||4);say(`${W} <b>Harpun</b> w ${tn}.`,id);break;
     case 'trolling':G.p[o].board=G.p[o].board.filter(x=>x!==T);Object.assign(T,{sick:true,attacked:false,frozen:false,markBy:null,net:false,dmg:0});pl.board.push(T);G.entered.push(T.uid);say(`${W} <b>Trolling</b>: ${tn} zmienia stronę!`,id);break;
   }
 }
@@ -1621,14 +1689,14 @@ function cpuMull(p){
 function execRaw(a){
   if(a.k==='catch')catchPrey(a.p,a.i);
   else if(a.k==='play')playCard(a.p,a.hi,a.t);
-  else if(a.k==='attack')attack(a.p,a.uid,a.t);
+  else if(a.k==='attack')attack(a.p,a.uid,a.t,a.blk);
   else if(a.k==='wx')changeWeather(a.p);
   else if(a.k==='end')endTurn(a.p);
 }
 function execA(a){execRaw(a);markDead();sweep();checkWin()}
 
 /* ================= komputer (zachłanny, ocenia skutki każdego ruchu na kopii stołu) ================= */
-const AIW={kg:2.6,kq:.09,thr:.9,mythr:1,atk:1.8,hp:.9,guard:1.2,cost:.45,hand:.8,ohand:.5,env:1,trap:1.3,otrap:1,ramp:1,bait:.45,disc:.5,koi:0};
+const AIW={kg:2.6,kq:.09,thr:.9,mythr:1,atk:1.8,hp:.9,guard:1.2,cost:.45,hand:.8,ohand:.5,env:1,trap:1.3,otrap:1,ramp:1,bait:.6,ovis:.2,disc:.5,koi:.6};
 function cloneFor(p){
   const c=structuredClone({...G,logs:[],fx:[],sfx:[],sprung:[],entered:[]});
   c.silent=true;c.p[1-p].traps=[];return c;
@@ -1658,7 +1726,7 @@ function threat(att,def,ready){
 function boardVal(p){
   let v=0;
   alive(p).forEach(f=>{const c=CARD[f.id];
-    v+=AIW.atk*(fAtk(f,p)-(f.ta||0))+AIW.hp*fMax(f,p)+(isGuard(f)?AIW.guard:0)+AIW.cost*c.cost-(f.frozen&&f.markBy==null?.6:0)-(f.markBy!=null&&fMax(f,p)<=5?2:0)});
+    v+=AIW.atk*(fAtk(f,p)-(f.ta||0))+AIW.hp*(fMax(f,p)-(RULES.keepDmg?f.dmg:0))+(isGuard(f)?AIW.guard:0)+AIW.cost*c.cost-(f.frozen&&f.markBy==null?.6:0)-(f.markBy!=null&&fMax(f,p)<=5?2:0)});
   return v;
 }
 function evalFor(p){
@@ -1675,6 +1743,8 @@ function evalFor(p){
   if(pl.disc>0&&pl.catches<pl.catchMax&&pl.vis.length)v+=AIW.disc*Math.min(pl.disc,2);
   v+=AIW.koi*pl.net.filter(id=>id==='koi').length;
   if(pl.dark)v+=.3;
+  if(op.noisy)v+=2;
+  v-=AIW.ovis*op.vis.reduce((s,id)=>s+CARD[id].kg,0);
   return v;
 }
 let RACE=[false,false];
@@ -1921,11 +1991,11 @@ const KW={'Strażnik':'Rywal musi najpierw atakować tego drapieżnika. Dopóki 
   'Łuska':'Odporna na sztuczki i zasadzki rywala.','Wejście':'Działa raz, gdy drapieżnika wystawisz na stół.','Gdy zginie':'Działa, gdy ten drapieżnik zginie.',
   'Łup':'Działa, gdy ten drapieżnik zje rybkę albo zabije drapieżnika.','Ławica':'Liczy twoje inne pasujące ryby.','Kamuflaż':'Nie można jej zjeść, dopóki masz w siatce rybkę innego gatunku.',
   'Jad':'Drapieżnik, którego zrani, ginie.','Trucizna':'Drapieżnik, który ją zje, ginie.','Osłona':'Rywal musi najpierw zjeść tę rybkę.','Kolce':'Drapieżnik, który ją zje, dostaje 2 obrażeń.',
-  'Połów':'Działa, gdy złowisz tę rybkę.','Drobnica':'Zjedzona wraca na wierzch kupki, a nie na spód.','Żarłok':'Po zjedzeniu rybki może od razu zjeść drugą.','Szał':'Po Łupie może zaatakować jeszcze raz.',
+  'Połów':'Działa, gdy złowisz tę rybkę.','Drobnica':'Zjedzona wraca na wierzch kupki, a nie na spód.','Żarłok':'Po zjedzeniu rybki może jeszcze zaatakować drapieżnika.','Szał':'Po Łupie może zaatakować jeszcze raz.',
   'Tropiciel':'Ignoruje Strażników, Osłonę i Kamuflaż.','Filtrator':'Na początku twojej tury płoszy najcięższą widoczną rybkę rywala.','Pancerz':'Dostaje o 1 mniej obrażeń.',
-  'Atrament':'Pierwsze obrażenia w każdej turze znikają.','Prąd':'Razi inne drapieżniki rywala za 1.','Kumpel':'+1 ataku, gdy masz w siatce rybkę z jeziora.','Opiekunka':'Ataki na twoje inne drapieżniki są słabsze o 1.',
-  'Łowca':'+2 obrażeń przeciw drapieżnikom z atakiem do 3.','Pojedynek':'Atakuje tylko drapieżniki.','Wyrzut szczęk':'Atakując drapieżnika, nie obrywa.','Król rafy':'Twoje inne drapieżniki z rafy mają +1 ataku.',
-  'Nocny łowca':'Przy Pełni, Mgle i Burzy ma +2 ataku.','Przyjaciel':'Twoje drapieżniki z rafy mają +1 życia.','Szczęście':'Daje coś co turę.','Gdy zjedzona':'Działa, gdy rywal zje tę rybkę.'};
+  'Atrament':'Pierwsze obrażenia w każdej turze znikają.','Prąd':'Razi inne drapieżniki rywala za 1.','Kumpel':'+1 ataku, gdy masz w siatce rybkę z jeziora.','Opiekunka':'Twoje inne drapieżniki dostają o 1 mniej obrażeń w walce.',
+  'Łowca':'+2 obrażeń przeciw drapieżnikom z atakiem do 3.','Pojedynek':'Atakuje tylko drapieżniki.','Wyrzut szczęk':'Atakując drapieżnika, nie obrywa.','Król rafy':'Twoje inne drapieżniki mają +1 ataku.',
+  'Nocny łowca':'Przy Pełni, Mgle i Burzy ma +2 ataku.','Przyjaciel':'Twoje drapieżniki z rafy mają +1 życia.','Szczęście':'Dopóki jest w twojej siatce, daje +1 przynęty co turę.','Gdy zjedzona':'Działa, gdy rywal zje tę rybkę.'};
 const KWRE=new RegExp('('+Object.keys(KW).sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}])','gu');
 const kwHtml=t=>t.replace(KWRE,'<b class="kwb">$1</b>');
 function kwGloss(c){const t=(c.tags||[]).filter(k=>KW[k]);return t.length?`<div class="pvst kwg">${t.map(k=>`<b>${k}</b>: ${KW[k]}`).join('<br>')}</div>`:''}
@@ -1935,7 +2005,7 @@ const center=r=>({x:r.left+r.width/2,y:r.top+r.height/2});
 const RIV='<i class="rv a"></i><i class="rv b"></i><i class="rv c"></i><i class="rv d"></i>';
 
 /* nowe karty: przebarwione sprite'y */
-const RECOLOR={murena:['wegorz_w',95,1.25],bolen:['pstrag',-150,.9],okon_nil:['okon',165,1.1],klusownik:['podbierak',-60,1]};
+const RECOLOR={murena:['wegorz_w',95,1.25],bolen:['pstrag',-150,.9],okon_nil:['okon',165,1.1],klusownik:['podbierak',-60,1],przyducha:['halas',75,1.4]};
 function recolorArt(){return Promise.all(Object.entries(RECOLOR).map(([id,[src,hue,sat]])=>new Promise(res=>{
   if(typeof ART==='undefined'||!ART[src]||ART[id])return res();
   const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
@@ -2327,16 +2397,35 @@ async function cpuShow(a){
       {duration:300,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'}).finished}
   w.remove();
 }
+/* ---------- blok: raz na turę rywala ---------- */
+let BLK=null;
+function askBlock(A,key,ap){
+  const dp=1-ap,T=key[0]==='f'?find(+key.slice(1)).f:null,bl=blockers(ap,A,key);
+  if(!bl.length)return Promise.resolve(0);
+  $('#blkInfo').innerHTML=`${nm(A.id)} rywala (${fAtk(A,ap)} atk) atakuje twojego ${T?nm(T.id):'drapieżnika'}.`
+    +`<span class="tgtln">Raz na turę rywala możesz zasłonić go innym drapieżnikiem: walczy on zamiast celu.</span>`;
+  $('#blkFish').innerHTML=bl.map(f=>{const oc=outcome(A,ap,f,dp);
+    return `<div class="bk" data-blk="${f.uid}" role="button" tabindex="0" aria-label="Blokuj: ${CARD[f.id].name}">${fishHtml(f,dp).replace(/data-key="[^"]*"/g,'')}`
+     +`<div class="rules" style="text-align:center;margin:4px 0 0">${oc.kill?'zginie':'przeżyje'}${oc.die?', zabije atakującego':''}</div></div>`}).join('');
+  $('#blk').classList.remove('hidden');
+  return new Promise(res=>{BLK=v=>{BLK=null;$('#blk').classList.add('hidden');res(v)}});
+}
+$('#blkFish').addEventListener('click',e=>{const b=e.target.closest('[data-blk]');if(b&&BLK)BLK(+b.dataset.blk)});
+$('#blkFish').addEventListener('keydown',e=>{const b=e.target.closest('[data-blk]');if(b&&BLK&&(e.key==='Enter'||e.key===' ')){e.preventDefault();BLK(+b.dataset.blk)}});
+$('#blkNo').addEventListener('click',()=>{if(BLK)BLK(0)});
 async function cpuTurn(){
+  const g=G,gone=()=>G!==g||g.over;
   await sleep(1000);
-  for(let k=0;k<30&&!G.over;k++){
+  for(let k=0;k<30&&!gone();k++){
     const a=aiStep(1);if(!a)break;
     if(a.k==='play')await cpuShow(a);
     if(a.k==='catch'){const el=keyEl('v1_'+a.i);if(el){el.classList.add('hooked');await sleep(800)}}
     if(a.k==='wx'){const el=keyEl('x1');if(el){el.classList.add('hooked');await sleep(600)}}
+    if(gone())return;
+    if(a.k==='attack'){const A=find(a.uid).f;if(A&&blockers(1,A,a.t).length){const el=keyEl(a.t);if(el)el.classList.add('hooked');a.blk=await askBlock(A,a.t,1);if(gone())return}}
     await doAct(a);await sleep(a.k==='attack'?420:520);
   }
-  if(!G.over)await doAct({k:'end',p:1});
+  if(!gone())await doAct({k:'end',p:1});
 }
 
 /* ---------- klikanie ---------- */
@@ -2621,7 +2710,7 @@ function begin(){
   ['#start','#end','#builder','#packs','#online'].forEach(s=>$(s).classList.add('hidden'));
   UI.sel=null;UI.tgt=null;UI.info=null;UI.drag=null;busy=false;MODE={kind:'cpu'};
   const opp=Math.floor(Math.random()*STARTERS.length);
-  const first=newGame(playDeck(),opp,{human:true});G.oppName='Komputer';
+  const first=newGame(playDeck(),opp,{human:true});G.oppName='Komputer';document.body.classList.add('ingame');
   G.logs=[{h:first===0?'Zaczynasz! Masz 3 karty i +1 przynętę w pierwszej turze. Rywal ma 5 kart.':'Zaczyna rywal, więc masz 5 kart.',t:-1}];
   const cm=cpuMull(1);if(cm)say(`Rywal wymienia kart: ${cm}.`);
   render();showMull(first);
@@ -2653,7 +2742,7 @@ $('#mullGo').addEventListener('click',async()=>{
   if(G.first===1&&!G.over)cpuTurn();
 });
 function showEnd(){
-  if(!G||G.endShown)return;G.endShown=true;
+  if(!G||G.endShown)return;G.endShown=true;document.body.classList.remove('ingame');
   closeTurnSum();closeCatch();hidePreview();
   const won=G.win===0,draw=G.win==null,st=loadStats();
   sfx(won?'win':'lose');if(!draw){if(won)st.w++;else st.l++;saveStats(st)}
@@ -2687,7 +2776,7 @@ const PACKCOL={rafa:'#ff7a6b',glebiny:'#5b5bd6',rzeka:'#3fae6a',jezioro:'#d0943a
 const PACKART={rafa:'blazenek',glebiny:'dumbo',rzeka:'losos',jezioro:'sandacz',sklep:'podbierak'};
 const PACK_PRICE=100;
 const MU=n=>`${n} 🐚`;
-const maxCopies=c=>c.rar===3?1:2;
+const LEG_MAX=3,maxCopies=c=>c.rar===3?1:2;
 const ownedN=(id,c)=>{c=c||COL;return c.all?maxCopies(CARD[id]):(c.owned[id]||0)};
 const countIn=(a,id)=>a.filter(x=>x===id).length;
 const envWaters=d=>[...new Set(d.filter(id=>CARD[id].type==='env').map(id=>CARD[id].hab))];
@@ -2700,6 +2789,8 @@ function canAddD(d,id,c){
   if(d.length>=DECK_N)return `Talia jest pełna (${DECK_N} kart).`;
   if(k>=maxCopies(card))return card.rar===3?'Karta legendarna: tylko 1 kopia w talii.':'Maksymalnie 2 kopie tej samej karty.';
   if(k>=ownedN(id,c))return 'Nie masz więcej kopii tej karty.';
+  if(card.rar===3&&card.type==='fish'&&d.filter(x=>CARD[x].rar===3&&CARD[x].type==='fish').length>=LEG_MAX)return `W talii mogą być najwyżej ${LEG_MAX} legendarne drapieżniki.`;
+  if(card.rar===3&&card.type!=='fish'&&d.some(x=>CARD[x].rar===3&&CARD[x].type!=='fish'))return 'W talii może być tylko 1 legendarna sztuczka lub zasadzka.';
   if(card.type==='env'){const w=envWaters(d);if(!w.includes(card.hab)&&w.length>=2)return `Masz już otoczenia dwóch wód (${w.map(h=>ICON[h]+' '+HABN[h]).join(', ')}). Trzecia woda nie wejdzie.`}
   return null;
 }
@@ -2784,8 +2875,9 @@ function deckSelHtml(lab){const k=selStarter();
   return `${lab?`<span class="dslab">${lab}</span>`:''}<button class="chip dk${k<0?' on':''}" data-ds="-1">🃏 Moja talia<i>${deckWaters(COL.deck.d)}</i></button>`
     +STARTERS.map((s,i)=>`<button class="chip dk${k===i?' on':''}" data-ds="${i}" title="Talia startowa">${s.n}<i>${s.ico}</i></button>`).join('')}
 function renderDeckSel(){
+  $('#deckSel').innerHTML=deckSelHtml('Twoja talia:');
   const D=playDeck(),v=deckCheck(),t=k=>D.d.filter(id=>CARD[id].type===k).length;
-  $('#deckInfo').innerHTML=v.ok?`Grasz talią <b>${D.ico} ${D.n}</b>. Zmienisz ją w „🃏 Talia”.<br>`+`${t('fish')} drapieżników, ${t('spell')} sztuczek i zasadzek, ${t('env')} otoczenia. Kupka: ${D.pile.length} rybek, razem ${pileKg(D.pile)} kg.`
+  $('#deckInfo').innerHTML=v.ok?`<b>${D.ico} ${D.n}</b>: ${t('fish')} drapieżników, ${t('spell')} sztuczek i zasadzek, ${t('env')} otoczenia. Kupka: ${D.pile.length} rybek, razem ${pileKg(D.pile)} kg.`
     :`<span class="warn">Twoja talia nie jest gotowa: ${v.msg}</span>`;
   const st=loadStats();$('#stats').textContent=st.w+st.l?`Wygrane: ${st.w} · porażki: ${st.l}`:'';
   renderMenuStat();
@@ -2801,8 +2893,9 @@ function renderMenuStat(){
   $('#packBtn').textContent=COL.packs?`🎁 Paczki (${COL.packs})`:'🎁 Paczki';$('#packBtn').classList.toggle('pulse',COL.packs>0);
 }
 function toMenu(){
-  ['#end','#builder','#packs','#online','#mull'].forEach(s=>$(s).classList.add('hidden'));
-  closeTurnSum();closeCatch();hidePreview();
+  if(typeof BLK!=='undefined'&&BLK)BLK(0);
+  ['#end','#builder','#packs','#online','#mull','#blk'].forEach(s=>$(s).classList.add('hidden'));
+  closeTurnSum();closeCatch();hidePreview();document.body.classList.remove('ingame');$('#quit').classList.add('hidden');
   renderDeckSel();$('#start').classList.remove('hidden');
 }
 function tryBegin(){const v=deckCheck();if(!v.ok){openBuilder('Najpierw popraw talię: '+v.msg);return}begin()}
@@ -2907,6 +3000,20 @@ $('#tab_build').addEventListener('click',()=>{if(BV.tab==='col'){BV.tab='deck';B
 $('#bAuto').addEventListener('click',()=>{const n=COL.deck.d.length+COL.deck.pile.length;COL.deck=autoDeck(ownedPool(COL),COL.deck);saveCol();const m=COL.deck.d.length+COL.deck.pile.length-n;bmsg(m>0?`Dodano kart: ${m}.`:'Talia i kupka są już pełne.');renderBuilder()});
 $('#bClear').addEventListener('click',()=>{if(BV.tab==='prey')COL.deck.pile=[];else if(BV.tab==='pred')COL.deck.d=[];else COL.deck={d:[],pile:[]};saveCol();bmsg(BV.tab==='prey'?'Kupka rybek wyczyszczona.':BV.tab==='pred'?'Talia wyczyszczona (rybki zostały).':'Talia i kupka wyczyszczone.');renderBuilder()});
 $('#bAll').addEventListener('change',e=>{COL.all=e.target.checked;saveCol();bmsg(COL.all?'Tryb testowy: masz wszystkie karty.':'Tryb testowy wyłączony.');renderBuilder()});
+$('#deckSel').addEventListener('click',e=>{const b=e.target.closest('[data-ds]');if(!b)return;COL.sel=+b.dataset.ds<0?-1:+b.dataset.ds;saveCol();renderDeckSel()});
+$('#packBack').addEventListener('click',e=>{e.stopPropagation();hidePreview();
+  if($('#packs').classList.contains('opening')){if(PK){PK.auto=true;try{hurry()}catch(er){}}PK=null;
+    document.querySelectorAll('#packs .pkdim,#packs .pkrays,#packs .pkring,#packs .pklabel,#packs .pkflash').forEach(x=>x.remove());
+    $('#packs').classList.remove('opening');renderPackPick()}
+  else toMenu()});
+/* wyjście z gry */
+$('#quitBtn').addEventListener('click',e=>{e.stopPropagation();if(!G||G.over)return;closeCatch();hidePreview();
+  $('#quitTxt').textContent=G.online?'Wyjdziesz z pokoju i partia zostanie przerwana. Rywal zobaczy, że wyszedłeś.':'Partia zostanie przerwana. Nie dostaniesz muszelek ani wyniku za tę grę.';
+  $('#quit').classList.remove('hidden')});
+$('#quitNo').addEventListener('click',()=>$('#quit').classList.add('hidden'));
+$('#quitYes').addEventListener('click',()=>{$('#quit').classList.add('hidden');if(!G)return;
+  const onl=G.online;G.over=true;G.endShown=true;busy=false;
+  if(onl){netLeave();MODE={kind:'cpu'}}toMenu()});
 $('#deckBtn').addEventListener('click',()=>openBuilder());
 $('#packBtn').addEventListener('click',()=>openPacks());
 $('#packs').addEventListener('click',e=>{if(!suppressClick)packsClick(e)});
@@ -3499,7 +3606,7 @@ function netLeave(){
 }
 function netLost(t){
   const inGame=G&&G.online&&!G.over;netLeave();
-  if(inGame){G.over=true;render();closeTurnSum();closeCatch();$('#mull').classList.add('hidden');
+  if(inGame){G.over=true;G.endShown=true;document.body.classList.remove('ingame');$('#quit').classList.add('hidden');render();closeTurnSum();closeCatch();$('#mull').classList.add('hidden');
     $('#endTxt').textContent='Koniec gry';$('#endSub').textContent=t;$('#reward').textContent='';$('#again').hidden=true;$('#menu').textContent='Wróć do menu';$('#end').classList.remove('hidden')}
   else if(!$('#online').classList.contains('hidden'))onlShow('err',t);
 }
@@ -3524,7 +3631,13 @@ async function onlineAct(a){
 async function hostExec(a){
   if(a.k==='mull'){const n=mulligan(a.p,a.idx||[]);if(a.p===1)say(n?`Rywal wymienia kart: ${n}.`:'Rywal zostawia karty startowe.');NET.mull[a.p]=true;
     NET.tx.send({t:'sync',s:snap()});render();await maybeStart();return}
+  if(a.k==='attack'&&a.blk===undefined){const A=find(a.uid).f;
+    if(A&&blockers(a.p,A,a.t).length){busy=true;a.blk=a.p===1?await askBlock(A,a.t,1):await askRemoteBlock(a);if(!G||!G.online||G.over)return}else a.blk=0}
   NET.tx.send({t:'act',a});await act(()=>netExec(a));if(NET.tx)NET.tx.send({t:'sync',s:snap()});
+}
+function askRemoteBlock(a){
+  return new Promise(res=>{const id=Math.random().toString(36).slice(2,8);NET.blkWait={id,res};
+    NET.tx.send({t:'blockq',id,a});setTimeout(()=>{if(NET.blkWait&&NET.blkWait.id===id){NET.blkWait=null;res(0)}},30000)});
 }
 async function maybeStart(){
   if(!(NET.mull[0]&&NET.mull[1]))return;NET.mull=[false,false];
@@ -3534,7 +3647,7 @@ function onlineIntro(){return G.first===0?'Zaczynasz! Masz 3 karty i +1 przynęt
 function netStart(){
   MODE={kind:'online'};['#online','#end','#start','#builder','#packs'].forEach(s=>$(s).classList.add('hidden'));
   UI.sel=null;UI.tgt=null;UI.info=null;UI.drag=null;busy=false;NET.mull=[false,false];
-  const first=newGame(playDeck(),NET.guestDeck,{human:true});G.online=true;G.oppName=NET.guestName;
+  const first=newGame(playDeck(),NET.guestDeck,{human:true});G.online=true;document.body.classList.add('ingame');G.oppName=NET.guestName;
   G.logs=[{h:onlineIntro(),t:-1}];
   render();NET.tx.send({t:'start',s:snap(),name:nick()});showMull(first);
 }
@@ -3547,13 +3660,15 @@ async function netHandle(m){
     if(m.t==='start'){
       MODE={kind:'online'};['#online','#end','#start','#builder','#packs'].forEach(s=>$(s).classList.add('hidden'));
       UI.sel=null;UI.tgt=null;UI.info=null;UI.drag=null;busy=false;
-      newGame(0,0,{human:true});G.online=true;G.oppName=String(m.name||'Rywal').slice(0,14);applySync(m.s);
+      newGame(0,0,{human:true});G.online=true;document.body.classList.add('ingame');G.oppName=String(m.name||'Rywal').slice(0,14);applySync(m.s);
       G.logs=[{h:onlineIntro(),t:-1}];
       render();showMull(G.first);return}
     if(!G||!G.online)return;
     if(m.t==='act'){await act(()=>netExec(mirrorA(m.a)));return}
+    if(m.t==='blockq'){const a=mirrorA(m.a),A=find(a.uid).f;const v=A?await askBlock(A,a.t,a.p):0;if(NET.tx)NET.tx.send({t:'blocka',id:m.id,uid:v});return}
     if(m.t==='sync'){applySync(m.s);if(!G.over)busy=false;render();if(G.over&&$('#end').classList.contains('hidden'))setTimeout(showEnd,600);return}
   }
+  if(NET.role==='host'&&m.t==='blocka'){if(NET.blkWait&&NET.blkWait.id===m.id){const w=NET.blkWait;NET.blkWait=null;w.res(+m.uid||0)}return}
   if(NET.role==='host'&&m.t==='req'&&G&&G.online){
     const a=mirrorA(m.a);
     if(a.k!=='mull'&&(G.turn!==1||busy||G.over)){NET.tx.send({t:'sync',s:snap()});return}
